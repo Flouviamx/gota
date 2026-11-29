@@ -2125,15 +2125,16 @@ const icons = {
   },
   'chart-bar-stacked-percent': {
     tags: ['barras apiladas al 100 %', 'proporciones', 'porcentaje', 'participación', '100% stacked bar chart', 'proportions', 'percent'],
-    // chart-bar-stacked's columns, all at full height (each one is the whole), split into their
-    // shares at different heights
+    // chart-bar-stacked's columns, all the same height (each one is the whole), split into their
+    // shares at different heights. 13 tall, not the canvas's 17.5: three full columns went past QA's
+    // 28 % ink, and what says 100 % is that they are equal
     d: [
-      bar(BX[0], 3.25),
-      bar(BX[1], 3.25),
-      bar(BX[2], 3.25),
-      line([BX[0], 13.75], [BX[0] + BW, 13.75]),
-      line([BX[1], 8.75], [BX[1] + BW, 8.75]),
-      line([BX[2], 11.25], [BX[2] + BW, 11.25]),
+      bar(BX[0], 7.75),
+      bar(BX[1], 7.75),
+      bar(BX[2], 7.75),
+      line([BX[0], 15.5], [BX[0] + BW, 15.5]),
+      line([BX[1], 11.5], [BX[1] + BW, 11.5]),
+      line([BX[2], 13.75], [BX[2] + BW, 13.75]),
     ],
   },
   'database-minus': {

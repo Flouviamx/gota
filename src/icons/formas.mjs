@@ -769,9 +769,6 @@ const icons = {
   heptagon: { tags: ['heptágono', 'polígono', 'siete lados', 'heptagon', 'polygon'], d: [HEPTAGON] },
   octagon: { tags: ['octágono', 'polígono', 'alto', 'octagon', 'polygon'], d: [OCTAGON] },
   rectangle: { tags: ['rectángulo', 'forma', 'marco', 'rectangle', 'shape'], d: [RECT] },
-  // Circle: the keyline's circle and its center, the point it is drawn from (the bare ring is sistema's
-  // radio-unselected)
-  circle: { tags: ['círculo', 'forma', 'circunferencia', 'circle', 'shape', 'round'], d: [circ(12, 12, 9), dot(12, 12)] },
   square: { tags: ['cuadrado', 'forma', 'cuatro lados', 'square', 'shape'], d: [SQUARE] },
   squircle: { tags: ['squircle', 'superelipse', 'ícono de app', 'squircle', 'superellipse', 'app icon shape'], d: [SQUIRCLE] },
   rhombus: { tags: ['rombo', 'diamante', 'decisión', 'rhombus', 'diamond'], d: [RHOMBUS] },
@@ -1052,7 +1049,6 @@ const FILL = {
   'dimension-height': { solid: [0], wire: [1, 2, 3] },
   'dimension-depth': { solid: [0], cut: [1, 2], wire: [3, 4, 5] },
   'dimension-diagonal': { solid: [0], cut: [1, 2, 3] },
-  circle: { solid: [0], cut: [1] },
   square: { solid: [0] },
   squircle: { solid: [0] },
   dodecahedron: { solid: [0], cut: [1, 2, 3, 4, 5, 6] },
@@ -1126,7 +1122,6 @@ const PARTS = {
   'dimension-height': { shape: [0], dimension: [1, 2, 3] },
   'dimension-depth': { shape: [0, 1, 2], dimension: [3, 4, 5] },
   'dimension-diagonal': { shape: [0], dimension: [1, 2, 3] },
-  circle: { shape: [0], center: [1] },
   'acute-angle': { rays: [0], arc: [1] },
   'symmetry-radial': { petals: [0, 1, 2, 3, 4, 5] },
   'line-end-dot': { line: [0], marker: [1] },
@@ -1225,7 +1220,7 @@ const off = (names, v) => {
   for (const name of names) icons[name].variants = { ...icons[name].variants, ...v };
 };
 // Round already, on the circle keyline: they aren't enclosed in a circle again
-off(['annulus', 'circle-dotted', 'sphere', 'grid-polar', 'seal', 'starburst', 'radius', 'diameter', 'circle'], { circle: false });
+off(['annulus', 'circle-dotted', 'sphere', 'grid-polar', 'seal', 'starburst', 'radius', 'diameter'], { circle: false });
 // Square swatches: they aren't enclosed in a square again
 off(['square', 'grid', 'checkerboard', 'stripes', 'crosshatch'], { square: false });
 // Line styles and dots on their own: a slash through them says nothing

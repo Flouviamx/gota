@@ -1496,6 +1496,18 @@ function dashedDrop(cx, cy, r, n) {
   return d;
 }
 /**
+ * A dashed drop under the engine's pencil (its axis runs from the tip at 12.5, 21 up at 45°, along
+ * x + y = 33.5): the dashes with an end past the axis are left out whole (round 12, message-draft).
+ */
+const underPencil = (dashes) =>
+  dashes
+    .split(/(?=M)/)
+    .filter((s) => {
+      const n = s.match(/-?[\d.]+/g).map(Number);
+      return n[0] + n[1] < 33 && n.at(-2) + n.at(-1) < 33;
+    })
+    .join('');
+/**
  * A cloud of scallops: the outer arcs of circles given clockwise, each running between the points
  * where it meets its neighbors.
  */
@@ -1577,10 +1589,13 @@ Object.assign(icons, {
     d: [dashedDrop(12, 11.75, 8.75, 10)],
   },
   // Round 12: written and not sent yet, Núcleo's message with its text and its bubble still dashed
-  // (empty, the dashed bubble is message-disappearing)
+  // (empty, the dashed bubble is message-disappearing), and the engine's pencil still writing it, as
+  // mail-draft (dashed with its text alone, it was soporte's internal-note). The dashes the pencil
+  // stands on are left out: under its clearance, the corner's L and the ends beside it were specks.
   'message-draft': {
     tags: ['borrador de mensaje', 'sin enviar', 'mensaje pendiente', 'redactando', 'draft message', 'unsent message', 'draft'],
-    d: [dashedDrop(12, 11.75, 8.75, 10), ...N.message.d.slice(1)],
+    d: [underPencil(dashedDrop(12, 11.75, 8.75, 10)), ...N.message.d.slice(1)],
+    badge: badge('edit'),
   },
   'message-image': {
     tags: ['foto', 'mensaje con imagen', 'mms', 'photo message', 'image'],
@@ -2324,8 +2339,9 @@ for (const name of Object.keys(icons).filter((n) => n.startsWith('message-') && 
 }
 // Disappearing messages: the small bubble's outline in eight dashes (ten fell under a pixel apart)
 icons['message-disappearing'].small = { d: [dashedDrop(12, 12, 8.25, 8)] };
-// The draft: the same eight dashes and the message's two lines on pixel centers
-icons['message-draft'].small = { d: [dashedDrop(12, 12, 8.25, 8), line([8.25, 9.75], [15.75, 9.75]), line([8.25, 12.75], [12.75, 12.75])] };
+// The draft: the same eight dashes (less those under the pencil), the message's two lines on pixel
+// centers and the engine's pixel pencil
+icons['message-draft'].small = { d: [underPencil(dashedDrop(12, 12, 8.25, 8)), line([8.25, 9.75], [15.75, 9.75]), line([8.25, 12.75], [12.75, 12.75])], badge: badge('edit', { size: 16 }) };
 // Rotary phone: without the dial's hub (at 16 px it ran into the ring)
 {
   const [hand, body] = icons['rotary-phone'].d;
@@ -2536,7 +2552,7 @@ variants(['reply-all', 'dialpad', 'hashtag', 'at-sign'], { slash: false });
 variants(['dialpad'], { circle: false, square: false });
 
 // ── Mirroring (DESIGN.md › Mirroring): anything with a reading direction ──
-for (const name of ['message-reply', 'reply-all', 'mail-send', 'mail-draft', 'phone-forward', 'person-edit', 'person-arrow', 'person-speaking', 'megaphone', 'id-card']) icons[name].mirror = true;
+for (const name of ['message-reply', 'reply-all', 'mail-send', 'mail-draft', 'message-draft', 'phone-forward', 'person-edit', 'person-arrow', 'person-speaking', 'megaphone', 'id-card']) icons[name].mirror = true;
 
 // ── Motion (DESIGN.md › Motion): each icon's own gesture ──
 icons['message-heart'].motion = { effect: 'beat', parts: ['mark'], origin: [12, 12.75] };
@@ -2546,6 +2562,7 @@ icons['message-reply'].motion = { effect: 'slide', parts: ['arrow'], vector: [-1
 icons['reply-all'].motion = { effect: 'slide', vector: [-2, 0] };
 icons['mail-send'].motion = { effect: 'slide', parts: ['badge'], vector: [2, 0] };
 icons['mail-draft'].motion = { effect: 'wiggle', parts: ['badge'], origin: [13, 21.25] };
+icons['message-draft'].motion = { effect: 'wiggle', parts: ['badge'], origin: [12.5, 21] };
 icons['person-edit'].motion = { effect: 'wiggle', parts: ['badge'], origin: [12.5, 21] };
 icons['person-arrow'].motion = { effect: 'slide', parts: ['badge'], vector: [2, 0] };
 icons['phone-incoming'].motion = { effect: 'slide', parts: ['arrow'], vector: [-1.5, 1.5] };

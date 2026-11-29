@@ -970,7 +970,9 @@ addIcon('burn-rate', ['tasa de quema', 'gasto mensual', 'consumo de efectivo', '
 });
 // Cost cutting: the same banknote and edicion's scissors at 0.6, turned to cut up and to the left into
 // its lower right, a piece in front the engine clears the note around. At this size the blades simply
-// cross, as arte's cut line and ciencia's gene editing draw them (a knockout left pieces under 2)
+// cross, as arte's cut line and ciencia's gene editing draw them (a knockout left pieces under 2).
+// Each half opens 4.5° on the pivot (closed as edicion draws them, at 0.6 the eyes stood 2.4 apart and
+// merged at bold), and the pivot sits 0.4 up and left, so the eyes stay in the live area
 const SCISSORS_B = (() => {
   const [eyeL, eyeR, bladeA, b1, b2] = edicion.icons.scissors.d;
   const nums = (d) => d.match(/-?[\d.]+/g).map(Number);
@@ -979,7 +981,8 @@ const SCISSORS_B = (() => {
   const [ex, ey] = nums(b2).slice(-2);
   // The blades cross at x 12, on blade A
   const X = [12, ay + ((12 - ax) / (tx - ax)) * (ty - ay)];
-  return [eyeL, eyeR, bladeA, line([bx, by], [ex, ey])].map((d) => place(turnPath(d, -45, X), 0.6, X, [15, 15]));
+  const open = (d, deg) => turnPath(d, deg, X);
+  return [open(eyeL, 4.5), open(eyeR, -4.5), open(bladeA, 4.5), open(line([bx, by], [ex, ey]), -4.5)].map((d) => place(turnPath(d, -45, X), 0.6, X, [14.6, 14.6]));
 })();
 addIcon('cost-cutting', ['recorte de costos', 'reducir gastos', 'ahorro', 'cost cutting', 'cost reduction', 'spending cuts'], NOTE_B, {
   badge: own(SCISSORS_B, SCISSORS_B.join(''), { solid: SCISSORS_B.slice(0, 2), wire: SCISSORS_B.slice(2) }),
@@ -1412,6 +1415,17 @@ for (const name of ['target-plus', 'target-alert', 'target-x']) {
 {
   const d = [circ(...g(7, 4), 4.5), dot(...g(7, 4), 0.1), pl([7, 7], [7, 12]), pl([5, 12], [9, 12]), circ(...g(3, 12), 3), circ(...g(11, 12), 3)];
   icons['target-cascade'].small = { d, fill: { solid: [d[0], d[4], d[5]], cut: [d[1]], wire: [d[2], d[3]] } };
+}
+// Acquisition and spin-off: the pixel tower (two rows of two windows and its door, as the branches')
+// and the small company, five pixels square with its one window, the elbow arrow a pixel clear of both
+{
+  const tower = (c) => [poly([c, 3], [c + 6, 3], [c + 6, 14], [c, 14]), ...[5, 8].flatMap((r) => [dot(...g(c + 2, r), 0.1), dot(...g(c + 4, r), 0.1)]), pl([c + 3, 14], [c + 3, 11])];
+  const company = (c) => [poly([c, 10], [c + 4, 10], [c + 4, 14], [c, 14]), dot(...g(c + 2, 12), 0.1)];
+  const fill = (d) => ({ solid: [d[0], d[6]], cut: [...d.slice(1, 6), d[7]], wire: d.slice(8) });
+  const acquisition = [...tower(8), ...company(1), pl([3, 8], [3, 6], [6, 6]), pl([5, 5], [6, 6], [5, 7])];
+  icons.acquisition.small = { d: acquisition, fill: fill(acquisition) };
+  const spinOff = [...tower(1), ...company(10), pl([9, 6], [12, 6], [12, 8]), pl([11, 7], [12, 8], [13, 7])];
+  icons['spin-off'].small = { d: spinOff, fill: fill(spinOff) };
 }
 
 

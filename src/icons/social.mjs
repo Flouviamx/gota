@@ -13,6 +13,7 @@ import comunicacion from './comunicacion.mjs';
 import datos from './datos.mjs';
 import dispositivos from './dispositivos.mjs';
 import lugares from './lugares.mjs';
+import navegacion from './navegacion.mjs';
 import nucleo from './nucleo.mjs';
 
 // ── Paths as segments ─────────────────────────────────────────────────────────────────────────
@@ -1085,9 +1086,10 @@ const icons = {
     tags: ['carrusel', 'varias fotos', 'deslizar', 'publicación de fotos', 'carousel post', 'multiple photos', 'swipe'],
     // The post whose media swipes: the media block moves up to 3 under the name and the carousel's
     // three page dots sit under it (calendario's day dots, 3.5 apart), 2.85 from the bottom edge.
-    // The media between the slivers of the next slides (navegacion's view-carousel) read as "101",
-    // and two stacked squares in the corner as a copy
-    d: [CARD, AVATAR, NAME, sq(6.25, 10.75, 11.5, 4.25, 1.5), dot(8.5, 17.9, 0.3), dot(12, 17.9, 0.3), dot(15.5, 17.9, 0.3)],
+    // The media is 10 by 3.75, a little smaller than the post's: as wide, the dots took it past QA's
+    // 28 % ink. The media between the slivers of the next slides (navegacion's view-carousel) read as
+    // "101", and two stacked squares in the corner as a copy
+    d: [CARD, AVATAR, NAME, sq(7, 10.75, 10, 3.75, 1.5), dot(8.5, 17.9, 0.3), dot(12, 17.9, 0.3), dot(15.5, 17.9, 0.3)],
   },
   'story-highlight': {
     tags: ['historias destacadas', 'destacados', 'guardar historia', 'perfil', 'story highlights', 'highlights', 'saved stories'],
@@ -1096,20 +1098,15 @@ const icons = {
   },
   'friend-suggestions': {
     tags: ['personas que quizás conozcas', 'sugerencias', 'a quién seguir', 'descubrir', 'people you may know', 'suggested accounts', 'who to follow'],
-    // A row of two profile cards, each with its person (profile-deck's, head and shoulders on the
-    // card's foot): one card is profile-card, a single follow suggestion. With profile-card's avatar
-    // and button, two cards read as a pair of speakers
-    d: [2.5, 13.5].flatMap((x) => [box(x, 6.5, 8, 13.25, 2.75), ...bust(x + 4, 12.8, 1.75, 19.75, 2.75)]),
+    // The row of suggested profiles as it scrolls: navegacion's view-carousel, the card in the middle
+    // with its person (head and shoulders on the card's foot) and the next ones peeking at the sides.
+    // Two cards side by side, each with its person, read as a pair of speakers
+    d: [...navegacion.icons['view-carousel'].d, ...bust(12, 10, 2.25, 19.75, 4)],
   },
   'member-requests': {
     tags: ['solicitudes de unión', 'aprobar miembros', 'pendientes', 'moderar grupo', 'join requests', 'member requests', 'approve members'],
     // member-list's rows: each request with its avatar and name, approved or declined at its end
-    d: [circ(5.5, 7, 2.25), hl(10.75, 13.5, 7), check(18.75, 7, 5), circ(5.5, 17, 2.25), hl(10.75, 13.5, 17), line([16.75, 15], [20.75, 19]), line([20.75, 15], [16.75, 19])],
-  },
-  'person-alert': {
-    tags: ['cuenta reportada', 'usuario en revisión', 'denunciar', 'marcado', 'flagged account', 'reported user', 'under review'],
-    d: PERSON_L,
-    badge: badge('alert'),
+    d: [circ(5.5, 7, 2.25), hl(10.75, 13.25, 7), check(18.75, 7, 5), circ(5.5, 17, 2.25), hl(10.75, 13.25, 17), line([16.75, 15], [20.75, 19]), line([20.75, 15], [16.75, 19])],
   },
   'people-globe': {
     tags: ['grupo público', 'comunidad abierta', 'cualquiera puede unirse', 'público', 'public group', 'open community', 'anyone can join'],
@@ -1120,10 +1117,12 @@ const icons = {
   'review-reply': {
     tags: ['responder reseña', 'respuesta del negocio', 'contestar opinión', 'reply to review', 'owner response', 'respond'],
     d: [CARD, star(8.6, 8.9, 3.75), hl(14.5, 17.75, 8.25), hl(6.25, 17.75, 14.25), hl(7.25, 12.75, 17.75)],
-    // comunicacion's message-reply arrow at badge size: up the side and back over the review
+    // The reply as a status badge on review-edit's base: the disc with the reply's hook cut out of it,
+    // up from the bottom and back to the left. The bare arrow ran up the card's own side (their
+    // clearances split the side differently at each weight)
     badge: (() => {
-      const d = [rline([[20.75, 21.25], [20.75, 16.25], [14.25, 16.25]], [0, 2.5, 0]), head([14.25, 16.25], [-1, 0], 2.75)];
-      return glyph(d, knockOf(...d));
+      const sign = [rline([[19, 19.25], [19, 16.5], [15.25, 16.5]], [0, 1.25, 0]), head([15.25, 16.5], [-1, 0], 1.6)];
+      return own([RING, ...sign], RING, { solid: [RING], cut: sign });
     })(),
   },
 };
@@ -1134,7 +1133,7 @@ const icons = {
 // stroke width; `lines` stays a line with a gap of paper; `wire` stays a line flush with the body.
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const POSTS = ['post', 'post-quote', 'post-collab', 'post-pin', 'post-sparkle', 'post-shield', 'post-bag', 'post-location', 'post-plus', 'post-clock', 'post-check', 'post-lock', 'post-hide', 'post-embed'];
-const PERSONS = ['creator', 'person-crown', 'person-gem', 'person-bell', 'person-eye', 'person-link', 'person-mute', 'person-star', 'person-arrow-up', 'person-alert'];
+const PERSONS = ['creator', 'person-crown', 'person-gem', 'person-bell', 'person-eye', 'person-link', 'person-mute', 'person-star', 'person-arrow-up'];
 const FILL = {
   // The post: the card filled, the author and the content knocked out
   ...Object.fromEntries(POSTS.map((n) => [n, { solid: [0], cut: [1, 2, 3] }])),
@@ -1206,7 +1205,7 @@ const FILL = {
   // Round 12
   'post-carousel': { solid: [0], cut: [1, 2, 3, 4, 5, 6] },
   'story-highlight': { solid: [4], lines: [0, 1, 2, 3] },
-  'friend-suggestions': { solid: [0, 3], cut: [1, 2, 4, 5] },
+  'friend-suggestions': { solid: [0], lines: [1, 2], cut: [3, 4] },
   'member-requests': { solid: [0, 3], lines: [1, 2, 4, 5, 6] },
   'people-globe': { solid: [4, 5], lines: [0, 1, 2, 3] },
   'review-reply': { solid: [0], cut: [1, 2, 3, 4] },
@@ -1293,6 +1292,15 @@ small('mutual-friends', [circ(9.75, 12, 6.75), circ(14.25, 12, 6.75), dot(12, 12
   const people = [...person16(13.5, 14.25), ...person16(19.5, 14.25)];
   small('crosspost', [card, ...arrow, ...people], { solid: [card, ...people], lines: arrow });
 }
+{
+  // The reply's hook as the engine's pixel signs are, without the disc: up from the bottom and left,
+  // its head two pixels each way; the review as the engine snaps it
+  const { d, fill } = icons['review-reply'];
+  const sn = snapper([...d, ...Object.values(fill).flat()]);
+  const at = (dx, dy) => [0.75 + 1.5 * (11 + dx), 0.75 + 1.5 * (11 + dy)];
+  const sign = [line(at(1, 2), at(1, -1), at(-2, -1)), line(at(-1, -2), at(-2, -1), at(-1, 0))];
+  small('review-reply', d.map(sn), Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, v.map(sn)])), { d: sign, knock: `${RING}${sign.join('')}` });
+}
 
 // ── Named parts (DESIGN.md › Named parts): what animates, changes level or sits under a badge ──
 const PARTS = {
@@ -1355,7 +1363,7 @@ const PARTS = {
   // Round 12
   'post-carousel': { card: [0], author: [1, 2], media: [3], pages: [4, 5, 6] },
   'story-highlight': { ring: [0, 1, 2, 3], star: [4] },
-  'friend-suggestions': { cards: [0, 3], avatars: [1, 4], buttons: [2, 5] },
+  'friend-suggestions': { card: [0], next: [1, 2], person: [3, 4] },
   'member-requests': { avatars: [0, 3], names: [1, 4], accept: [2], decline: [5, 6] },
   'people-globe': { back: [0, 1, 2, 3], front: [4, 5] },
   'review-reply': { card: [0], star: [1], text: [2, 3, 4] },
@@ -1383,7 +1391,7 @@ variants(['trending'], { slash: false });
 
 // ── Mirroring (DESIGN.md › Mirroring): lists and threads that read from the start of the line,
 // arrows and trails that run in the reading direction, charts that grow ──
-for (const name of ['post-thread', 'comment-thread', 'member-list', 'member-list-block', 'forum', 'poll', 'poll-results', 'repost', 'crosspost', 'trending', 'followers', 'friend-suggestions', 'member-requests', 'review-reply'])
+for (const name of ['post-thread', 'comment-thread', 'member-list', 'member-list-block', 'forum', 'poll', 'poll-results', 'repost', 'crosspost', 'trending', 'followers', 'member-requests', 'review-reply'])
   icons[name].mirror = true;
 
 // ── Motion (DESIGN.md › Motion): each icon's own gesture ──
@@ -1406,7 +1414,6 @@ icons.memories.motion = { effect: 'spin', parts: ['badge'], origin: BC };
 icons.challenge.motion = { effect: 'wiggle', origin: [12, 21.25] };
 icons.fundraiser.motion = { effect: 'beat', parts: ['heart'], origin: [12, 7.5] };
 icons['eye-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
-icons['person-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
 icons['story-highlight'].motion = { effect: 'spin', parts: ['ring'], origin: [12, 12] };
 icons['review-reply'].motion = { effect: 'slide', parts: ['badge'], vector: [-1.5, 0] };
 // The carousel's media swipes to the next photo

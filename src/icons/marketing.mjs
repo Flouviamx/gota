@@ -1151,12 +1151,6 @@ const icons = {
     tags: ['atribución en u', 'basada en posición', 'atribución', 'position-based attribution', 'u-shaped'],
     d: attribution([10.25, 4.5, 10.25]),
   },
-  'feather-flag': {
-    tags: ['bandera pluma', 'bandera publicitaria', 'banderola', 'feather flag', 'sail flag', 'swooper flag'],
-    // The flexible pole bending over at its top, on its foot, and the tall sail-shaped flag hung
-    // from it: its free edge leaves the pole's tip, swells out and comes back to the pole low down
-    d: ['M8.75 21.25V9C8.75 5.5 11 3.25 14.25 3.25', hl(5.75, 11.75, 21.25), 'M14.25 3.25C18.25 5.25 19.25 11 17 16.25H8.75'],
-  },
   'advertising-column': {
     tags: ['columna publicitaria', 'columna morris', 'carteles', 'advertising column', 'morris column', 'poster pillar'],
     // The round pillar: its domed cap with a short spire, its sides down to the plinth, and the band of
@@ -1167,13 +1161,46 @@ const icons = {
     tags: ['anuncio impreso', 'publicidad en prensa', 'anuncio en periódico', 'print ad', 'newspaper ad'],
     // archivos' newspaper (its page, the fold and the headline) with the ad in place of the photo and
     // its lines: one framed block across the page, its corner folded as display-ad marks its ad
-    d: [...archivos.icons.newspaper.d.slice(0, 3), box(9.75, 11, 8.5, 4.75, 1.5), line([15.5, 11], [18.25, 13.75])],
+    d: [...archivos.icons.newspaper.d.slice(0, 3), box(9.75, 11.25, 8.5, 4.5, 1.5), line([15.75, 11.25], [18.25, 13.75])],
   },
   'upsell': {
     tags: ['venta adicional', 'mejorar plan', 'producto superior', 'upsell', 'upgrade', 'upsale'],
     // Núcleo's box small at the bottom left, the arrow rising from it, and the same box larger at the
     // top right: the bigger product it is offered
     d: [...N.box.d.map((d) => place(d, 0.38, [12, 12], [5.75, 17.5])), ...arrow([5.75, 11.1], [5.75, 3.25], 2.75), ...N.box.d.map((d) => place(d, 0.6, [12, 12], [15.75, 8.25]))],
+  },
+  // A grand opening: the ribbon stretched across with comercio's gift bow tied on it and its two tails,
+  // and edicion's scissors at 0.62, open and upright, the ribbon running into their jaws: a piece in
+  // front the engine clears the ribbon around. Each half of the scissors opens 4.5° on its pivot (closed
+  // as edicion draws them, at this size the eyes stood 2.5 apart and merged at bold), and the ribbon
+  // ends between the blades (carried past the far blade, it left a stub beyond it)
+  'ribbon-cutting': (() => {
+    const y = 10.5;
+    const [eyeL, eyeR, bladeA, b1, b2] = edicion.icons.scissors.d;
+    const nums = (d) => d.match(/-?[\d.]+/g).map(Number);
+    const [ax, ay, tx, ty] = nums(bladeA);
+    // The blades cross at x 12, on blade A
+    const X = [12, ay + ((12 - ax) / (tx - ax)) * (ty - ay)];
+    const bladeB = line(nums(b1).slice(0, 2), nums(b2).slice(-2));
+    const scissors = [
+      [eyeL, 4.5],
+      [eyeR, -4.5],
+      [bladeA, 4.5],
+      [bladeB, -4.5],
+    ].map(([d, deg]) => place(turnPath(d, deg, X), 0.62, X, [16.5, y + 2.5]));
+    const bow = comercio.icons.gift.d.slice(3, 5).map((d) => place(d, 1, [12, 7.75], [7.5, y]));
+    return {
+      tags: ['inauguración', 'corte de listón', 'apertura', 'grand opening', 'ribbon cutting', 'launch event'],
+      d: [hl(2.5, 17, y), ...bow, line([6, y + 3.75], [7.5, y], [9, y + 3.75])],
+      badge: own(scissors, undefined, { solid: scissors.slice(0, 2), wire: scissors.slice(2) }),
+    };
+  })(),
+  // A free trial: comercio's gift at 0.9 from its top left, so its ribbon runs on into the box past the
+  // lid before the engine's clock clears it (at full size the cut fell on the lid's edge)
+  'gift-clock': {
+    tags: ['prueba gratis', 'periodo de prueba', 'regalo por tiempo limitado', 'free trial', 'trial period', 'limited-time offer'],
+    d: comercio.icons.gift.d.map((d) => place(d, 0.9, [3, 3.6])),
+    badge: badge('clock'),
   },
 };
 
@@ -1258,8 +1285,8 @@ const FILL = {
   'trade-show-booth': { solid: [0, 3], wire: [1, 2], cut: [4] },
   // The ear closes along its front edge; the antihelix is knocked out
   'social-listening': { solid: [2], closed: [0], cut: [1] },
-  // Round 12. The flag closes along its pole; pole and foot attached
-  'feather-flag': { closed: [2], wire: [0, 1] },
+  // Round 12. The bow's loops filled, the ribbon and the tails attached
+  'ribbon-cutting': { solid: [1, 2], wire: [0, 3] },
   // The ad's folded corner stays out of the fill (cut, it left an island of ink, as display-ad's)
   'print-ad': { solid: [0], closed: [1], cut: [2, 3] },
   // The boxes as Núcleo's fills them (the outline filled, its edges knocked out); the arrow a line
@@ -1277,6 +1304,8 @@ icons['mobile-billboard'].fill.cut.unshift('M14.5 7.5V14');
 // The ribbon runs through the whole gift, lid, bow knot and all, and the lid is parted from the box:
 // cuts that go through at every weight
 icons['rewarded-ad'].fill.cut = [vl(12, 7.25, 17), hl(7, 17, 12.15)];
+// The gift as comercio fills it, at its size here
+icons['gift-clock'].fill = Object.fromEntries(Object.entries(comercio.icons.gift.fill).map(([k, v]) => [k, v.map((d) => place(d, 0.9, [3, 3.6]))]));
 // The column: its cap and its pillar filled as one body down to the plinth (a fill-only outline between
 // its sides), the edges of its band of posters knocked out, the spire and the plinth attached
 {
@@ -1388,6 +1417,19 @@ const badgeOf = (name) => {
   const news = [hl(8.25, 15.75, 6.75), sq(8.25, 9.75, 3, 4.5, 0.5), hl(14.25, 15.75, 9.75), hl(14.25, 15.75, 12.75)];
   small('press-clipping', [clip, ...news], { solid: [clip], cut: news });
 }
+{
+  // The ribbon cutting from pixel center to pixel center (g(column, row)): the ribbon on row 7 up to the
+  // scissors' jaws, the bow's two loops above its knot and the tails below it, each a 45° line; the
+  // scissors' eyes rings of three pixels a pixel apart and their blades two 45° diagonals crossing
+  const g = (c, r) => [0.75 + 1.5 * c, 0.75 + 1.5 * r];
+  const pl = (...pts) => line(...pts.map(([c, r]) => g(c, r)));
+  const ribbon = pl([1, 7], [8, 7]);
+  const loops = [`${pl([4, 7], [2, 5], [2, 7])}Z`, `${pl([4, 7], [6, 5], [6, 7])}Z`];
+  const tails = pl([2, 9], [4, 7], [6, 9]);
+  const eyes = [circ(...g(9, 12), 1.5), circ(...g(13, 12), 1.5)];
+  const blades = [pl([10, 10], [14, 6]), pl([12, 10], [8, 6])];
+  small('ribbon-cutting', [ribbon, ...loops, tails], { solid: loops, wire: [ribbon, tails] }, own([...eyes, ...blades], undefined, { solid: eyes, wire: blades }));
+}
 
 // ── Named parts (DESIGN.md › Named parts): what animates, changes or sits under a badge ──
 const PARTS = {
@@ -1454,7 +1496,8 @@ const PARTS = {
   webinar: { screen: [0], presenter: [1, 2], audience: [3, 4, 5] },
   'trade-show-booth': { header: [0], posts: [1, 2], counter: [3, 4] },
   'social-listening': { ear: [0, 1], bubble: [2] },
-  'feather-flag': { pole: [0, 1], flag: [2] },
+  'ribbon-cutting': { ribbon: [0], bow: [1, 2, 3] },
+  'gift-clock': { body: [0], lid: [1], ribbon: [2], bow: [3, 4] },
   'advertising-column': { cap: [0, 1], pillar: [2, 3, 4], posters: [5, 6] },
   'print-ad': { page: [0, 1], headline: [2], ad: [3, 4] },
   upsell: { product: [0, 1, 2], arrow: [3, 4], upgrade: [5, 6, 7] },
@@ -1514,7 +1557,8 @@ icons['lead-score'].motion = { effect: 'wiggle', parts: ['needle'], origin: [16.
 icons.conversion.motion = { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] };
 icons['web-traffic'].motion = { effect: 'slide', parts: ['arrows'], vector: [1.5, 0] };
 icons['exit-intent'].motion = { effect: 'slide', parts: ['arrow', 'badge'], vector: [0, -1.5] };
-icons['feather-flag'].motion = { effect: 'wiggle', origin: [8.75, 21.25] };
+icons['ribbon-cutting'].motion = { effect: 'wiggle', parts: ['badge'], origin: [16.5, 13] };
+icons['gift-clock'].motion = { effect: 'spin', parts: ['badge'], origin: BC };
 icons.upsell.motion = { effect: 'slide', parts: ['arrow'], vector: [0, -1.5] };
 icons['click-through'].motion = { effect: 'beat', parts: ['clicks'], origin: [9, 9] };
 icons.seo.motion = { effect: 'slide', parts: ['arrow'], vector: [0, -1.5] };

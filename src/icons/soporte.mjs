@@ -719,6 +719,22 @@ const snapped16 = (name, badge16) => {
   small('smartphone-repair-check', phone, { solid: [phone[0]], cut: [phone[1]] }, { d: [...w, ...chk.d], knock: `${knock}${chk.knock}` });
   const clk = badge('clock', { size: 16 });
   small('smartphone-repair-clock', phone, { solid: [phone[0]], cut: [phone[1]] }, { d: [...w, ...clk.d], knock: `${knock}${clk.knock}` });
+  // The laptop: its screen as narrow as the phone, the wrench's handle on its right edge, and the base
+  // a pixel wider on each side, a pixel below it
+  const laptop = [sq(...g(2, 2), 9, 12, 2.25, { square: ['br'] }), pl([1, 12], [9, 12])];
+  small('laptop-repair', laptop, { solid: [laptop[0]], lines: [laptop[1]] }, { d: w, knock });
+  // The washer and the van take the wrench on their top right corner, as at 24 px: its handle two pixels
+  // shorter, so it ends on the corner and not over the door or inside the box
+  const wc = [w[0], line([J[0] - 1.5, J[1] + 1.5], g(9, 7))];
+  const kc = wc.join('');
+  // The washer: its panel a pixel tall between two rules, its door a ring of three pixels on a pixel
+  // center, clear of the panel, the floor and the sides (a ring of four turned grey, one of five read as a
+  // cross in a box)
+  const washer = [sq(...g(1, 4), 12, 15, 2.25, { square: ['br'] }), pl([1, 6], [9, 6]), circ(...g(5, 10), 1.5)];
+  small('appliance-repair', washer, { solid: [washer[0]], cut: washer.slice(1) }, { d: wc, knock: kc });
+  // The van keeps its 24 px drawing, snapped (drawn again in pixels it read as a car's blob); only the
+  // wrench is the pixel one
+  snapped16('field-service', { d: wc, knock: kc });
 }
 
 export default { category: 'soporte', label: 'Soporte y servicio', icons };

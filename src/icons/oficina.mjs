@@ -759,7 +759,8 @@ add('task-clock', ['tarea con hora', 'recordatorio', 'vence a las', 'programada'
 add('meeting-room-check', ['sala reservada', 'reserva confirmada', 'sala de juntas', 'reservar sala', 'room booked', 'booking confirmed', 'meeting room'], icons['meeting-room'].d, { badge: badge('check') });
 {
   const [dx, dy] = [BC[0] - 12, BC[1] - 16.15];
-  const loop = `M${pt([13.5 + 2 * Math.cos(-Math.PI / 3) + dx, 16.15 + 2 * Math.sin(-Math.PI / 3) + dy])}${arc(13.5 + dx, 16.15 + dy, 2, -60, 90).d.replace(/^M[^A]*/, '')}H${N(10.5 + dx)}${arc(10.5 + dx, 16.15 + dy, 2, 90, 270).d.replace(/^M[^A]*/, '')}H${N(12 + dx)}`;
+  // The loop starts at -45°, 3 from the head's tip (at -60° it was 2.5: the two nearly met at bold)
+  const loop = `M${pt([13.5 + 2 * Math.cos(-Math.PI / 4) + dx, 16.15 + 2 * Math.sin(-Math.PI / 4) + dy])}${arc(13.5 + dx, 16.15 + dy, 2, -45, 90).d.replace(/^M[^A]*/, '')}H${N(10.5 + dx)}${arc(10.5 + dx, 16.15 + dy, 2, 90, 270).d.replace(/^M[^A]*/, '')}H${N(12 + dx)}`;
   const tip = head([12 + dx, 14.15 + dy], [1, 0], 2.15);
   add('task-recurring', ['tarea recurrente', 'repetir tarea', 'se repite', 'periódica', 'recurring task', 'repeat task', 'routine'], TASK, { badge: { d: [loop, tip], knock: RING } });
 }
@@ -786,6 +787,13 @@ add('data-validation', ['validación de datos', 'regla de celda', 'valores permi
   ...strip(SY),
   line([8.25, 7.9], [10.75, 10.4], [15.75, 5.4]),
 ]));
+// Conditional formatting: the row strip, and above it the set's liquid drop (lugares' droplet, the
+// logomark's drop with its corner up), the color a rule pours on the cells.
+{
+  const [c, r] = [[12, 7.9], 2.6];
+  const drop = `M${pt(polar(...c, r, -45))}A${N(r)} ${N(r)} 0 1 1 ${pt(polar(...c, r, -135))}L${pt([c[0], c[1] - r * Math.SQRT2])}Z`;
+  add('conditional-format', ['formato condicional', 'resaltar celdas', 'reglas de formato', 'escala de color', 'conditional formatting', 'highlight cells', 'color rules'], [...turned(strip(SY)), drop]);
+}
 // Ballpoint pen: the click pen at 45°, the point at the bottom left, the cone, the barrel with its
 // rounded cap, the plunger out of the cap and the clip along the barrel, 2.85 clear of it.
 {
@@ -888,6 +896,8 @@ const FILL = {
   'date-stamp': { solid: [0, 3], wire: [1, 2], cut: [4, 5, 6], lines: [7] },
   // Round 12
   'data-validation': { solid: [0], cut: [1, 2], lines: [3] },
+  // The drop filled like the row, clear of it
+  'conditional-format': { solid: [0, 3], cut: [1, 2] },
   'ballpoint-pen': { solid: [0], wire: [1, 2] },
   'index-card': { solid: [0], cut: [1, 2, 3] },
   'meeting-room-check': { solid: [0, 1, 2, 3, 4] },
@@ -1016,6 +1026,7 @@ const PARTS = {
   'decimal-increase': { point: [0], zeros: [1, 2], arrow: [3, 4] },
   'decimal-decrease': { point: [0], zeros: [1], arrow: [2, 3] },
   'data-validation': { row: [0, 1, 2], mark: [3] },
+  'conditional-format': { row: [0, 1, 2], drop: [3] },
   'ballpoint-pen': { body: [0], clip: [1], plunger: [2] },
   'index-card': { card: [0], heading: [1], lines: [2, 3] },
   'meeting-room-check': { table: [0], chairs: [1, 2, 3, 4] },
@@ -1091,6 +1102,7 @@ const MOTION = {
   'meeting-room-check': { effect: 'beat', parts: ['badge'], origin: BC },
   'decimal-increase': { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] },
   'decimal-decrease': { effect: 'slide', parts: ['arrow'], vector: [-1.5, 0] },
+  'conditional-format': { effect: 'bounce', parts: ['drop'], vector: [0, 1.5] },
   'ballpoint-pen': { effect: 'wiggle', origin: [3.25, 20.75] },
 };
 for (const [name, motion] of Object.entries(MOTION)) icons[name].motion = motion;
@@ -1160,6 +1172,15 @@ const small = (name, d, fill) => {
   const merge = [pl([3, 5], [5, 7], [3, 9]), pl([11, 5], [9, 7], [11, 9])];
   const split = [pl([5, 5], [3, 7], [5, 9]), pl([9, 5], [11, 7], [9, 9])];
   for (const [name, arrows] of [['cell-merge', merge], ['cell-split', split]]) small(name, [...cells, ...arrows], { solid: [cells[0]], cut: [cells[1], ...arrows] });
+}
+// Conditional formatting: the strip of three cells and the drop above it, its sides through pixel
+// centers and its point on one (snapped, it was a smudge)
+{
+  const d = [...turned([{ box: [px(2), px(10), 16.5, 4.5, 1.2] }, pl([6, 10], [6, 13]), pl([9, 10], [9, 13])])];
+  const [c, r, tip] = [[12, 9], 2.25, [12, px(3)]];
+  const a = (Math.acos(r / (c[1] - tip[1])) * 180) / Math.PI;
+  d.push(`M${pt(tip)}L${pt(polar(...c, r, -90 + a))}${arc(...c, r, -90 + a, 270 - a).d.replace(/^M[^A]*/, '')}Z`);
+  small('conditional-format', d, { solid: [d[0], d[3]], cut: [d[1], d[2]] });
 }
 // Desk phone: the keypad's keys a pixel each, two apart
 {

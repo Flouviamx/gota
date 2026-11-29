@@ -2202,14 +2202,6 @@ Object.assign(icons, {
   'price-tag-arrow-up': { tags: ['sube el precio', 'aumento de precio', 'más caro', 'price increase', 'price up'], d: [T.body, circ(...T.hole, 1)], badge: badge('arrow-up') },
   'invoice-x': { tags: ['factura anulada', 'factura cancelada', 'cancelar factura', 'void invoice', 'voided invoice'], d: INVOICE_B, badge: badge('x') },
   'bank-check': { tags: ['cuenta verificada', 'banco verificado', 'cuenta confirmada', 'verified bank account', 'bank verified'], d: BANK_B(), badge: badge('check') },
-  // Over budget: budget's ring, drawn from the top round to the left, about a coin up and to the left
-  // so the alert takes the ring's lower right. The coin is too small there to carry the sign (its
-  // counters close under r 6.25), so it carries an inner ring, as the set's small coins do
-  'budget-alert': {
-    tags: ['presupuesto excedido', 'sobregiro', 'límite rebasado', 'over budget', 'overspent', 'budget exceeded'],
-    d: [arc(10.25, 10.25, 8.5, -90, 180).d, ...coin([10.25, 10.25], 5.25, 2.25)],
-    badge: badge('alert'),
-  },
 });
 
 // ── Fill (DESIGN.md › Fill) ───────────────────────────────────────────────────────────────────
@@ -2460,8 +2452,6 @@ const FILL = {
   'price-tag-arrow-up': { solid: [0], cut: [HOLE] },
   'invoice-x': { solid: [0], cut: [1, 2, 3] },
   'bank-check': { solid: [0], lines: [1, 2, 3] },
-  // The coin filled with its inner ring knocked out; the ring stays a line, as budget's
-  'budget-alert': { solid: [1], cut: [2], lines: [0] },
 };
 // hand-coins: the coins filled (each lower one closed along the coin above it) and parted by their
 // seams, knocked out, as the coin stacks; the hand as loan's, closed along the cuff
@@ -2719,7 +2709,6 @@ const PARTS = {
   'price-tag-arrow-up': { body: [0], hole: [1] },
   'invoice-x': { body: [0], mark: [1, 2, 3] },
   'bank-check': { roof: [0], columns: [1, 2], base: [3] },
-  'budget-alert': { ring: [0], coin: [1, 2] },
 };
 for (const [name, parts] of Object.entries(PARTS)) icons[name].parts = parts;
 
@@ -2845,11 +2834,8 @@ icons['trade-in'].motion = { effect: 'spin', parts: ['arrows'], origin: [12, 12]
 icons['store-clock'].motion = { effect: 'spin', parts: ['badge'], origin: [17.25, 17.25] };
 
 // ── Round 12: variants and motion ──
-// The budget's ring already encloses the coin
-icons['budget-alert'].variants = { ...icons['budget-alert'].variants, circle: false };
 icons['price-tag-arrow-up'].motion = { effect: 'slide', parts: ['badge'], vector: [0, -1.5] };
 icons['bag-question'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 17.25] };
-icons['budget-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
 icons['hand-coins'].motion = { effect: 'bounce', parts: ['coins'], vector: [0, -1.5] };
 
 // ── 16 px (DESIGN.md › 16 px): custom drawings where pixel snapping isn't enough ──────────────

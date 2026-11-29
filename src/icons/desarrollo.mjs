@@ -936,6 +936,35 @@ icons['cache-x'] = { tags: ['limpiar caché', 'borrar caché', 'purgar', 'clear 
   };
 }
 icons['dependency-alert'] = { tags: ['dependencia vulnerable', 'aviso de seguridad', 'dependencia obsoleta', 'vulnerable dependency', 'security advisory', 'dependabot'], d: DEPENDENCY, badge: badge('alert') };
+// Block code: three blocks snapped into a script, left-aligned and each its own length, as a block
+// editor stacks them. One outline for the stack (its last block keeps the square corner) and a joint
+// between each pair, the tab of the block above sitting in the one below. A joint meets the stack's
+// inner corner square, so its end never peeks out of a rounded one.
+{
+  // rows: each block's top and right end; tab: the tab's corners from the joint's height
+  const blocks = (L, rows, B, r, tab, tr) => {
+    const pts = [[L, rows[0][0]], [rows[0][1], rows[0][0]]];
+    const rr = [r, r];
+    for (let i = 1; i < rows.length; i++) {
+      const [w0, [y, w1]] = [rows[i - 1][1], rows[i]];
+      pts.push([w0, y], [w1, y]);
+      rr.push(w0 > w1 ? r : 0, w0 > w1 ? 0 : r);
+    }
+    pts.push([rows.at(-1)[1], B], [L, B]);
+    rr.push(0, r);
+    const joints = rows.slice(1).map(([y, w], i) => rline([[L, y], ...tab(y), [Math.min(w, rows[i][1]), y]], [0, tr, tr, tr, tr, 0]));
+    return [roundpoly(pts, rr), ...joints];
+  };
+  // A narrow, nearly square tab, so it reads as a connector (a wide dip read as an inbox's)
+  const d = blocks(3.25, [[3.25, 14.5], [9.25, 20.75], [15.25, 17.25]], 20.75, 2.5, (y) => [[5.75, y], [6.25, y + 2], [9.25, y + 2], [9.75, y]], 0.4);
+  // 16 px: blocks of four pixels, and a tab one pixel deep around two pixels of paper
+  const s = blocks(PX(1), [[PX(1), PX(9)], [PX(5), PX(14)], [PX(9), PX(11)]], PX(13), 1.5, (y) => [[PX(3), y], [PX(3), y + 1.5], [PX(6), y + 1.5], [PX(6), y]], 0);
+  icons['block-code'] = {
+    tags: ['programación por bloques', 'bloques de código', 'low-code', 'programación visual', 'block coding', 'visual programming', 'no-code'],
+    d,
+    small: { d: s, fill: { solid: [s[0]], cut: s.slice(1) } },
+  };
+}
 
 // ---------------------------------------------------------------------------------------------
 // Fill (DESIGN.md › Fill): by index into d. `solid` is filled and keeps its stroke (closed shapes
@@ -1007,6 +1036,8 @@ const FILL = {
   'git-bisect': { solid: [0, 1, 3], wire: [2, 4, 5] },
   'globe-code': { solid: [0], cut: [1, 2] },
   'ssh-key': { solid: [0], cut: [1], wire: [2, 3, 4] },
+  // The stack filled, its joints knocked out
+  'block-code': { solid: [0], cut: [1, 2] },
   'circular-dependency': { solid: [2, 5], cut: [0, 1, 3, 4], wire: [6, 7, 8, 9] },
   // The toolbox filled with the code sign cut out; the handle stands apart
   sdk: { solid: [0], lines: [1], cut: [2, 3] },
@@ -1182,6 +1213,7 @@ const PARTS = {
   'inspect-element': { selection: [0, 1, 2, 3, 4, 5] },
   'globe-code': { globe: [0, 1, 2] },
   'ssh-key': { bow: [0, 1], shaft: [2, 3, 4] },
+  'block-code': { stack: [0], joints: [1, 2] },
   'circular-dependency': { packages: [0, 1, 2, 3, 4, 5], arrows: [6, 7, 8, 9] },
   sdk: { box: [0], handle: [1], code: [2, 3] },
   microservices: { services: [0, 1, 2, 3], hub: [4], links: [5, 6, 7, 8] },
@@ -1227,7 +1259,7 @@ for (const name of [
   'code-notebook', 'code-format', 'multi-cursor', 'lint', 'class-diagram', 'sequence-diagram',
   'linked-list', 'hash-map', 'build-artifact',
   'test-results', 'rollback', 'blue-green-deploy', 'dependency', 'dependency-arrow-up', 'distributed-trace',
-  'background-worker', 'api-gateway', 'rate-limit', 'request-response', 'pub-sub', 'queue',
+  'background-worker', 'api-gateway', 'rate-limit', 'request-response', 'pub-sub', 'queue', 'block-code',
 ])
   icons[name].mirror = true;
 

@@ -1193,8 +1193,9 @@ for (const name of [
   'scrollbar', 'scrollbar-horizontal', 'jump-to', 'tabs-plus', 'tabs-vertical', 'sidebar-right-collapse', 'sidebar-right-expand', 'grip-diagonal',
 ])
   icons[name].mirror = true;
-// Round 12: the sorts read from their arrow; the turns and tabs as their siblings
-for (const name of ['sort-a-z', 'sort-z-a', 'sort-0-9', 'sort-9-0', 'arrow-turn-right-down', 'arrow-turn-left-down', 'tabs-x', 'search-check', 'search-star'])
+// Round 12: the turns and tabs as their siblings. The sorts by letter and by number don't flip (a
+// mirrored Z or 9 is no letter or digit), nor the magnifier with its check or star, as search-x
+for (const name of ['arrow-turn-right-down', 'arrow-turn-left-down', 'tabs-x'])
   icons[name].mirror = true;
 
 // ── Named parts (DESIGN.md › Named parts): what moves, changes state or is a badge.

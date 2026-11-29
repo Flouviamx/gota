@@ -194,9 +194,10 @@ const MOUTH = {
   hdmi: [[[5.5, 9], [18.5, 9], [18.5, 12.5], [16, 15], [8, 15], [5.5, 12.5]], [1, 1, 0.75, 0.75, 0.75, 0.75]],
   dsub: [[[6, 8.25], [18, 8.25], [16, 15.75], [8, 15.75]], 2],
   inlet: [[[9.375, 7.5], [14.625, 7.5], [16.875, 9.75], [16.875, 17.25], [7.125, 17.25], [7.125, 9.75]], [1, 1, 1.5, 2, 2, 1.5]],
-  // Round 12: DisplayPort, HDMI's mouth with only one corner cut; USB-B, squarish, its top corners cut
-  dp: [[[5.5, 9], [18.5, 9], [18.5, 15], [8, 15], [5.5, 12.5]], [1, 1, 1, 0.75, 0.75]],
-  usbB: [[[8.5, 7], [15.5, 7], [17.5, 9], [17.5, 17], [6.5, 17], [6.5, 9]], [0.75, 0.75, 0.75, 1.25, 1.25, 0.75]],
+  // Round 12: DisplayPort, HDMI's mouth with one corner cut where HDMI has two, and deeper (cut as
+  // deep as HDMI's, the two read as one); USB-B, squarish, its top corners cut
+  dp: [[[5.5, 9], [18.5, 9], [18.5, 15], [9.5, 15], [5.5, 11]], [1, 1, 1, 0.75, 0.75]],
+  usbB: [[[10, 7.5], [14, 7.5], [16.5, 10], [16.5, 16.5], [7.5, 16.5], [7.5, 10]], [0.75, 0.75, 0.75, 1.25, 1.25, 0.75]],
 };
 const mouth = (k) => roundpoly(...MOUTH[k]);
 /**
@@ -1272,13 +1273,14 @@ const icons = {
   // ── Round 12 ──
   'display-port': {
     tags: ['puerto displayport', 'displayport', 'salida de video', 'monitor', 'displayport', 'video output', 'dp port'],
-    // hdmi-port's mouth with one corner cut where HDMI has two, and its tongue
-    d: [PLATE, mouth('dp'), line([9.25, 12], [14.75, 12])],
+    // hdmi-port's mouth with one corner cut where HDMI has two, and its tongue, moved off the cut
+    d: [PLATE, mouth('dp'), line([10.75, 12], [15.25, 12])],
   },
   'usb-b-port': {
     tags: ['puerto usb-b', 'usb b', 'impresora', 'arduino', 'usb-b port', 'printer port', 'usb type b'],
-    // The squarish mouth, its top corners cut, and the square tongue in it, 3 from every side
-    d: [PLATE, mouth('usbB'), sq(9.5, 10, 5, 4, 1)],
+    // The squarish mouth, its top corners cut deep, and the block of its tongue, 3 from every side.
+    // 9 wide, not the other ports' 11 to 13: wider, the three nested shapes went past QA's 28 % ink
+    d: [PLATE, mouth('usbB'), sq(10.5, 10.5, 3, 3, 0.75)],
   },
   'rocker-switch': {
     tags: ['interruptor basculante', 'encendido y apagado', 'regleta', 'fuente de poder', 'rocker switch', 'power switch', 'on off switch'],

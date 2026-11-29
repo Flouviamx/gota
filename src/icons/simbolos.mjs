@@ -476,7 +476,7 @@ const letter = (L, extra = []) => ({
 const scaleAt = (d, s, c, dx = 0, dy = 0) => transform(d, s, c[0] * (1 - s) + dx, c[1] * (1 - s) + dy);
 // &&: two ampersands at 0.66, side by side, the first one's leg 3 clear of the second one's bowl (at
 // 0.62 the small hole where the leg crosses the rising stroke closed at bold)
-const AND_PAIR = [-5.6, 4.8].map((dx) => scaleAt(AMPERSAND, 0.66, [12.4, 12], dx));
+const AND_PAIR = [-5.65, 4.85].map((dx) => scaleAt(AMPERSAND, 0.66, [12.4, 12], dx));
 // ⁂: three of sistema's asterisks (three strokes each, at 2.6) in a triangle, 9.5 apart
 const asteriskAt = (cx, cy, r = 2.6) => [-90, -30, 30].map((a) => line(polar(cx, cy, r, a), polar(cx, cy, r, a + 180)));
 // The gender signs: a ring of r 5.5 (6 for ♂) and what leaves it, a head of arms 5 at 45° or a cross
@@ -485,6 +485,20 @@ const MALE = (() => {
   const s = polar(...MALE_RING, 5.75, -45);
   const tip = [20.25, 3.75];
   return [circ(...MALE_RING, 5.75), line(s, tip), line([tip[0] - 5.5, tip[1]], tip, [tip[0], tip[1] + 5.5])];
+})();
+// ⚧: a smaller ring (r 3.75) carrying all three: ♀'s cross below it, ♂'s arrow to the upper right and,
+// to the upper left, the same arrow crossed by a bar. Heads of 4.5; each bar 3 clear of the ring and
+// of the head beside it, the lower one with a stub of 2 under it
+const TRANS = (() => {
+  const [c, r, tipY, k] = [[12, 13], 3.75, 3.5, Math.SQRT1_2];
+  const reach = (c[1] - tipY) / k;
+  const arrow = (side) => {
+    const tip = [c[0] + side * reach * k, tipY];
+    return [line(polar(...c, r, side > 0 ? -45 : -135), tip), line([tip[0] - side * 4.5, tip[1]], tip, [tip[0], tip[1] + 4.5])];
+  };
+  const m = [c[0] - 6.75 * k, c[1] - 6.75 * k];
+  const bar = line([m[0] - 2.25 * k, m[1] + 2.25 * k], [m[0] + 2.25 * k, m[1] - 2.25 * k]);
+  return [circ(...c, r), vl(12, c[1] + r, 21.75), hl(9, 15, 19.75), ...arrow(1), ...arrow(-1), bar];
 })();
 // ∉ and ⊄: a stroke at 70° (not-equal's) through the middle of the sign, 3 past its arms
 const NOT = line([12 + 9 / Math.tan(rad(70)), 3], [12 - 9 / Math.tan(rad(70)), 21]);
@@ -818,6 +832,10 @@ const icons = {
     tags: ['femenino', 'mujer', 'sexo', 'género', 'female', 'woman', 'gender'],
     d: [circ(12, 8.75, 5.5), vl(12, 14.25, 21.25), hl(8.5, 15.5, 18)],
   },
+  'gender-transgender': {
+    tags: ['transgénero', 'trans', 'género', 'identidad', 'transgender', 'trans symbol', 'gender'],
+    d: TRANS,
+  },
   // The non-binary sign: the ring, a stem up and an x across it that makes the stem's top an asterisk
   'gender-nonbinary': {
     tags: ['no binario', 'género no binario', 'género', 'identidad', 'non-binary', 'nonbinary', 'gender'],
@@ -856,7 +874,7 @@ icons['quote-closing'].fill = { solid: icons['quote-closing'].d };
 {
   const d = icons['per-ten-thousand'].d;
   icons['per-ten-thousand'].fill = { solid: [d[0], d[2], d[3], d[4]], lines: [d[1]] };
-  for (const name of ['gender-male', 'gender-female', 'gender-nonbinary']) icons[name].fill = { solid: [icons[name].d[0]], wire: icons[name].d.slice(1) };
+  for (const name of ['gender-male', 'gender-female', 'gender-transgender', 'gender-nonbinary']) icons[name].fill = { solid: [icons[name].d[0]], wire: icons[name].d.slice(1) };
 }
 // The coins, as comercio's: a solid disc with the sign knocked out
 const COINS = Object.keys(CURRENCY).map((k) => `currency-${k}`);
@@ -910,6 +928,13 @@ const pl = (...pts) => line(...pts.map(([c, r]) => g(c, r)));
   const d = [circ(...g(8, 10), 4.5), pl([8, 7], [8, 2]), pl([7, 3], [9, 5]), pl([9, 3], [7, 5])];
   icons['gender-nonbinary'].small = { d, fill: { solid: [d[0]], wire: d.slice(1) } };
 }
+// Round 12: the transgender sign on the pixels around a ring of 2 pixels' radius (centered on a pixel
+// column, so its stem is crisp), its arrows on the pixel diagonals out to the corners with heads of
+// two pixels, and the bar across the left one two pixels clear of its head and of the ring
+{
+  const d = [circ(...g(7, 8), 3), pl([7, 10], [7, 14]), pl([5, 12], [9, 12]), pl([9, 6], [13, 2]), pl([11, 2], [13, 2], [13, 4]), pl([5, 6], [1, 2]), pl([3, 2], [1, 2], [1, 4]), pl([5, 4], [3, 6])];
+  icons['gender-transgender'].small = { d, fill: { solid: [d[0]], wire: d.slice(1) } };
+}
 
 // ── Named parts: what animates, counts or has a meaning of its own ──────────────────────────
 const PARTS = {
@@ -944,6 +969,7 @@ const PARTS = {
   'per-ten-thousand': { rings: [0, 2, 3, 4], slash: [1] },
   'gender-male': { ring: [0], arrow: [1, 2] },
   'gender-female': { ring: [0], cross: [1, 2] },
+  'gender-transgender': { ring: [0], cross: [1, 2], arrow: [3, 4], 'crossed-arrow': [5, 6, 7] },
   'gender-nonbinary': { ring: [0], stem: [1], cross: [2, 3] },
   'letter-c-cedilla': { letter: [0], cedilla: [1] },
   'not-element-of': { sign: [0], bar: [1], slash: [2] },

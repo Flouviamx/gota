@@ -745,13 +745,10 @@ const icons = {
   'calendar-weekend': {
     tags: ['fin de semana', 'días de descanso', 'sábado y domingo', 'descanso', 'weekend', 'days off', 'saturday and sunday'],
     // The counterpart of calendar-workday's briefcase: a sofa from the front, standing on the bottom
-    // edge like the cake. Its arms and seat are one line (the arms 3 wide, so their slit holds at
-    // bold), and its back rises behind them, 2.85 under the header. In the badge's place the sofa
-    // read as a basket
-    d: cal(
-      roundline([[6, 21], [6, 15.6], [9, 15.6], [9, 18.15], [15, 18.15], [15, 15.6], [18, 15.6], [18, 21]], [0, 1.45, 1.45, 0.5, 0.5, 1.45, 1.45, 0]),
-      roundline([[7.5, 15.6], [7.5, 12.6], [16.5, 12.6], [16.5, 15.6]], [0, 1.5, 1.5, 0]),
-    ),
+    // edge like the cake, as one line: the arms low at the sides and the back rising between them,
+    // 4.25 under the header. With its seat and the arms' inner sides drawn it went past QA's 28 %
+    // ink; in the badge's place it read as a basket
+    d: cal(roundline([[7.25, 21], [7.25, 16.5], [9, 16.5], [9, 14], [15, 14], [15, 16.5], [16.75, 16.5], [16.75, 21]], [0, 0.9, 0.5, 1.5, 1.5, 0.5, 0.9, 0])),
   },
   'shift-open': {
     tags: ['turno abierto', 'turno disponible', 'sin asignar', 'cubrir turno', 'open shift', 'unassigned shift', 'available shift'],
@@ -801,7 +798,7 @@ Object.assign(FILL, {
   'chess-clock': { solid: [0], cut: [1, 2, 3, 4], wire: [5, 6] },
   'kitchen-timer': { solid: [0, 1], cut: [2, 3, 4, 5], close: [0] },
   // Round 12: the sort arrow and the clock's hands stay lines; the calendar beside it as the core's
-  'calendar-sort': { solid: [2], lines: [0, 1, 3, 4], cut: [5] },
+  'calendar-sort': { solid: [2], lines: [0, 1], wire: [3, 4], cut: [5] },
   'clock-sort': { solid: [2], lines: [0, 1], cut: [3] },
   'stopwatch-reset': { solid: [0], wire: [1, 2, 3], cut: [4, 5] },
 });

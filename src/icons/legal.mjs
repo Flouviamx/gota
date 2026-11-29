@@ -1468,5 +1468,15 @@ set16('hemicycle', dots16([5, 11], [7, 9], [9, 11], [3, 11], [4, 8], [7, 7], [10
   const rule = pl([5, 12], [10, 12]);
   set16('ballot', [icons.ballot.d[0], box, ...tick, rule], { solid: [box], lines: [icons.ballot.d[0], rule], cut: tick });
 }
+// International law: the globe a ring of seven pixels with its equator and its meridian (a lens a pixel
+// wide on each side), the post rising from its pole to a pixel past the beam, and each pan a plate of
+// three pixels hung two below the beam's end
+{
+  const ring = circ(...g(7, 10), 4.5);
+  const equator = pl([4, 10], [10, 10]);
+  const meridian = `M${g(7, 7).join(' ')}A7.5 7.5 0 0 1 ${g(7, 13).join(' ')}A7.5 7.5 0 0 1 ${g(7, 7).join(' ')}Z`;
+  const scale = [pl([7, 2], [7, 7]), pl([2, 3], [12, 3]), ...[2, 12].flatMap((c) => [pl([c, 3], [c, 5]), pl([c - 1, 5], [c + 1, 5])])];
+  icons['international-law'].small = { d: [...scale, ring, equator, meridian], fill: { solid: [ring], cut: [equator, meridian], wire: scale } };
+}
 
 export default { category: 'legal', label: 'Legal y gobierno', icons };

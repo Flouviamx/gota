@@ -2781,6 +2781,14 @@ icons['text-smaller'].small = sharp([...A_BIG, point([17.25, 6.75], [0, 1], 2)])
     icons[`margin-${axis}`].small = { d: [boxIn, ...md.map((p) => circ(...p, 0.1))], fill: { solid: [boxIn], lines: md.map((p) => circ(...p, 0.1)) } };
   }
 }
+// Round 12: rotate text keeps its arrow and stands its A upright on the pixels, a pixel font's A (two
+// stems, a chamfered top and the bar): turned 45° on the grid the A was a gray blur
+icons['text-rotate'].small = sharp([
+  TEXT_ROTATE[2],
+  TEXT_ROTATE[3],
+  line([12.75, 20.25], [12.75, 14.25], [14.25, 12.75], [17.25, 12.75], [18.75, 14.25], [18.75, 20.25]),
+  hl(12.75, 18.75, 17.25),
+]);
 
 // ── Mirroring (DESIGN.md › Mirroring): lines of text and indented lists, pencils and anything that deletes backward ──
 for (const name of [

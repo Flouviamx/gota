@@ -1142,8 +1142,9 @@ const icons = {
   'overtime': {
     tags: ['horas extra', 'tiempo extra', 'jornada extendida', 'overtime', 'extra hours'],
     // calendario's clock-range (the face and the time as a sector of it) whose sector runs past twelve,
-    // with the engine's plus: the pivot 0.5 up and left, as the set's clocks under a badge
-    d: [circ(12, 12, 9), `M11.5 11.5L${P(polar(11.5, 11.5, 5.75, -165))}A5.75 5.75 0 0 1 ${P(polar(11.5, 11.5, 5.75, -45))}Z`],
+    // from eleven to nearly three, with the engine's plus: the pivot 0.5 up and left, as the set's clocks
+    // under a badge. (Spread evenly about twelve, from half past nine, the sector read as a gauge's dial.)
+    d: [circ(12, 12, 9), `M11.5 11.5L${P(polar(11.5, 11.5, 5.75, -120))}A5.75 5.75 0 0 1 ${P(polar(11.5, 11.5, 5.75, -10))}Z`],
     badge: badge('plus'),
   },
   'flexible-hours': {
@@ -1161,9 +1162,10 @@ const icons = {
   'meal-voucher': {
     tags: ['vales de despensa', 'vale de comida', 'ticket restaurante', 'meal voucher', 'food benefit', 'meal card'],
     // The core card (as comercio's gift and loyalty cards) carrying a served dish: the cloche on its tray
-    // and its knob, as cocina's meal plan carries it. (A fork and a knife at this size read as letters; on
-    // the coupon's narrow side the dish read as a picture.)
-    d: [sq(2.5, 5, 19, 14, 3.75, { square: ['br'] }), arc(12, 14.75, 4, 180, 360).d, hl(7, 17, 14.75), dot(12, 9.75)],
+    // and its knob, as cocina's meal plan carries it, its dome as tall as the card lets it be (at r 4 it
+    // read as the eject sign). (A fork and a knife at this size read as letters; on the coupon's narrow side
+    // the dish read as a picture.)
+    d: [sq(2.5, 5, 19, 14, 3.75, { square: ['br'] }), arc(12, 15.75, 5, 180, 360).d, hl(6, 18, 15.75), dot(12, 9.75)],
   },
 };
 

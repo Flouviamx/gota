@@ -702,18 +702,20 @@ add('immutable-backup', ['respaldo inmutable', 'copia protegida', 'respaldo inal
 add('incident-response', ['respuesta a incidentes', 'emergencia', 'alarma', 'atender incidente', 'incident response', 'alert'], S.siren.d, { badge: badge('check') });
 
 // ── Round 12 ──────────────────────────────────────────────────────────────────────────────────
-// Quishing: comercio's QR code as the bait, its three finders, at phishing's scale and place (the
-// alignment square sat where the hook bends, and the hook's clearance left a sliver of the loose
-// module).
+// Quishing: a QR code as the bait, where phishing has its envelope: comercio's finders (6 wide, the
+// dot in each, as social's qr-code-person) down the left side and a module at the top, where the
+// third finder would be. comercio's whole code at phishing's scale put its finders 2.1 apart (they
+// merged at bold, and so did their dots and rings), and the hook's eye bit into the third finder.
 {
-  const qr = comercio.icons['qr-code'].d.filter((_, i) => i !== 3 && i !== 7);
-  add('qr-phishing', ['qr fraudulento', 'quishing', 'código qr falso', 'anzuelo', 'qr phishing', 'malicious qr code', 'qr scam'], bait(qr, 0.71, [2.5, 3.25]), { badge: hooked });
+  const finder = (x, y) => [sq(x, y, 6, 6, 1.75), dot(x + 3, y + 3)];
+  add('qr-phishing', ['qr fraudulento', 'quishing', 'código qr falso', 'anzuelo', 'qr phishing', 'malicious qr code', 'qr scam'], [...finder(2.25, 2.5), ...finder(2.25, 11.5), sq(11.25, 2.5, 3.25, 3.25, 1)], { badge: hooked });
 }
 // SIM swap: the SIM card as dispositivos sets it under a badge, and the swap in the status badge's
-// disc: two arrows, one each way, cut out of it.
+// disc: two arrows, one each way, cut out of it, 4 apart (3 apart, each head ran into the other
+// arrow's shaft at light, where the cuts are widest).
 {
-  const [y0, y1] = [15.75, 18.75];
-  const marks = [line([14.75, y0], [19.5, y0]), line([18, y0 - 1.5], [19.5, y0], [18, y0 + 1.5]), line([19.75, y1], [15, y1]), line([16.5, y1 - 1.5], [15, y1], [16.5, y1 + 1.5])];
+  const [y0, y1, a] = [15.25, 19.25, 1.5];
+  const marks = [line([15, y0], [19.5, y0]), line([19.5 - a, y0 - a], [19.5, y0], [19.5 - a, y0 + a]), line([19.5, y1], [15, y1]), line([15 + a, y1 - a], [15, y1], [15 + a, y1 + a])];
   add('sim-swap', ['cambio de sim', 'robo de número', 'portabilidad fraudulenta', 'fraude sim', 'sim swap', 'sim hijacking', 'port-out fraud'], dispositivos.icons['sim-card-arrow-down'].d, {
     badge: own([RING, ...marks], RING, { solid: [RING], cut: marks }),
   });
@@ -782,7 +784,7 @@ const FILL = {
   'supply-chain-attack': { solid: [0], cut: [1], lines: [2, 3, 4] },
   botnet: { solid: [0, 3, 4], wire: [1, 2] },
   // Round 12
-  'qr-phishing': { solid: [0, 1, 2], cut: [3, 4, 5] },
+  'qr-phishing': { solid: [0, 2, 4], cut: [1, 3] },
   'sim-swap': { solid: [0], cut: [1, 2] },
   'bot-detection': { solid: [0, 2], wire: [1], cut: [3, 4] },
   'key-pair': { solid: [0, 4], wire: [1, 2, 3, 5, 6, 7] },
