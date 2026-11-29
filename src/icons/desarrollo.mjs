@@ -895,13 +895,20 @@ icons.cache = { tags: ['caché', 'memoria rápida', 'caché de compilación', 'c
 icons['cache-x'] = { tags: ['limpiar caché', 'borrar caché', 'purgar', 'clear cache', 'purge cache'], d: CACHE, badge: badge('x') };
 
 // Round 12 --------------------------------------------------------------------------------------
-// Bisect: a line of commits (git-submodule's small rings at the ends, a dot for the one between)
-// and the core magnifier's lens on the middle one: the commit being tested.
+// Bisect: a line of commits, git-submodule's small rings at the ends, and the one between them is
+// datos' git-commit ring (r 3.75) turned into the magnifier's lens with the core search's handle: the
+// commit being tested. The line runs into the lens and stops, so nothing crosses it (a lens of r 4
+// over the line and a dot read as a scribble at 18 px). 16 px: the lens on pixel centers, the line on
+// a pixel row, the handle on the diagonal, without the end rings.
 {
-  const [y, r] = [10, 4];
+  const y = 10.5;
+  const d = [circ(4, y, 1.5), line([5.5, y], [8.25, y]), circ(12, y, 3.75), line([15.75, y], [18.5, y]), circ(20, y, 1.5), line(polar(12, y, 3.75, 45), [18.25, 16.75])];
+  const c = [PX(7), PX(6)];
+  const s = [line([PX(1), c[1]], [PX(5), c[1]]), circ(...c, 3), line([PX(9), c[1]], [PX(14), c[1]]), line(polar(...c, 3, 45), [PX(11), PX(10)])];
   icons['git-bisect'] = {
     tags: ['git bisect', 'buscar commit', 'encontrar el error', 'búsqueda binaria', 'git', 'bisect', 'find bad commit'],
-    d: [circ(3.5, y, 1.5), circ(20.5, y, 1.5), line([5, y], [19, y]), dot(12, y), circ(12, y, r), line(polar(12, y, r, 45), [18.75, 16.75])],
+    d,
+    small: { d: s, fill: { solid: [s[1]], wire: [s[0], s[2], s[3]] } },
   };
 }
 // Inspect element: edicion's dashed selection and the engine's pointer on its corner, as a piece on
@@ -916,23 +923,23 @@ icons['cache-x'] = { tags: ['limpiar caché', 'borrar caché', 'purgar', 'clear 
   };
 }
 // Web development: sistema's globe as it sits under a badge, and the code sign in the badge's place
-// (social's post-embed glyph).
+// (social's post-embed glyph). At 16 px the two chevrons on the pixel diagonals, 2 pixels apart.
 {
   const code = [line([15.25, 14.5], [12.5, 17.25], [15.25, 20]), line([19.25, 14.5], [22, 17.25], [19.25, 20])];
   icons['globe-code'] = {
     tags: ['desarrollo web', 'código web', 'sitio web', 'html', 'web development', 'web code', 'frontend'],
     d: [...sistema.icons['globe-lock'].d],
-    badge: own(code, `${RING}${code.map((d) => `${d}Z`).join('')}`),
+    badge: custom(own(code, `${RING}${code.map((d) => `${d}Z`).join('')}`), [line(AT(-1, -2), AT(-3, 0), AT(-1, 2)), line(AT(1, -2), AT(3, 0), AT(1, 2))]),
   };
 }
 // SSH key: sistema's key as it sits under a badge, and the terminal's prompt (a chevron and the
-// cursor's underscore) in the badge's place.
+// cursor's underscore) in the badge's place, at 16 px on the pixel grid.
 {
   const prompt = [line([13.75, 14.25], [16.75, 17.25], [13.75, 20.25]), line([18.25, 20.25], [21.25, 20.25])];
   icons['ssh-key'] = {
     tags: ['llave ssh', 'clave de despliegue', 'acceso al servidor', 'clave pública', 'ssh key', 'deploy key', 'ssh'],
     d: [...sistema.icons['key-plus'].d],
-    badge: own(prompt, `${RING}${prompt[0]}Z${prompt[1]}`),
+    badge: custom(own(prompt, `${RING}${prompt[0]}Z${prompt[1]}`), [line(AT(-2, -2), AT(0, 0), AT(-2, 2)), line(AT(1, 2), AT(3, 2))]),
   };
 }
 icons['dependency-alert'] = { tags: ['dependencia vulnerable', 'aviso de seguridad', 'dependencia obsoleta', 'vulnerable dependency', 'security advisory', 'dependabot'], d: DEPENDENCY, badge: badge('alert') };
@@ -1033,7 +1040,7 @@ const FILL = {
   dependency: { solid: [2, 7], cut: [0, 1, 5, 6], wire: [3, 4] },
   'dependency-arrow-up': { solid: [2, 7], cut: [0, 1, 5, 6], wire: [3, 4] },
   'dependency-alert': { solid: [2, 7], cut: [0, 1, 5, 6], wire: [3, 4] },
-  'git-bisect': { solid: [0, 1, 3], wire: [2, 4, 5] },
+  'git-bisect': { solid: [0, 2, 4], wire: [1, 3, 5] },
   'globe-code': { solid: [0], cut: [1, 2] },
   'ssh-key': { solid: [0], cut: [1], wire: [2, 3, 4] },
   // The stack filled, its joints knocked out
@@ -1209,7 +1216,7 @@ const PARTS = {
   dependency: { package: [0, 1, 2], link: [3, 4], dependency: [5, 6, 7] },
   'dependency-arrow-up': { package: [0, 1, 2], link: [3] },
   'dependency-alert': { package: [0, 1, 2], link: [3] },
-  'git-bisect': { commits: [0, 1, 2, 3], lens: [4, 5] },
+  'git-bisect': { commits: [0, 1, 3, 4], lens: [2, 5] },
   'inspect-element': { selection: [0, 1, 2, 3, 4, 5] },
   'globe-code': { globe: [0, 1, 2] },
   'ssh-key': { bow: [0, 1], shaft: [2, 3, 4] },
@@ -1273,7 +1280,7 @@ icons['git-pull'].motion = { effect: 'slide', parts: ['arrow'], vector: [0, 1.5]
 icons['git-fetch'].motion = { effect: 'slide', parts: ['arrow'], vector: [0, 1.5] };
 icons['git-branch-sync'].motion = { effect: 'spin', parts: ['badge'], origin: BC };
 icons['dependency-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: BC };
-icons['git-bisect'].motion = { effect: 'slide', parts: ['lens'], vector: [1.5, 0] };
+icons['git-bisect'].motion = { effect: 'wiggle', parts: ['lens'], origin: [12, 10.5] };
 icons['inspect-element'].motion = { effect: 'slide', parts: ['badge'], vector: [-1.25, -1.25] };
 icons['ssh-key'].motion = { effect: 'wiggle', parts: ['bow', 'shaft'], origin: [13.51, 6.49] };
 icons['step-over'].motion = { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] };

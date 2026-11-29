@@ -1149,14 +1149,12 @@ const icons = {
   },
   'flexible-hours': {
     tags: ['horario flexible', 'flexibilidad de horario', 'jornada flexible', 'flexible hours', 'flextime'],
-    // A clock and, around its top, an arc arrow with a head at each end: its hours move either way. The
-    // arc stands 4.75 out from the face, so the heads' inner arms keep 3 from it; the long hand ends 2.85
-    // from the face
+    // A clock (the core's hands, in proportion) over a straight arrow with a head at each end: its hours
+    // move either way. The face stands 3.75 above the arrow. (An arc arrow over the clock, heads turned
+    // down, read as an old telephone's handset over its dial.)
     d: (() => {
-      const c = [12, 14.5];
-      const a = arc(...c, 9.75, 210, 330);
-      const t0 = (210 * Math.PI) / 180;
-      return [circ(...c, 5), line([12, 12.35], c, [13.6, 15.4]), a.d, head(a.end, a.tangent, 2.75), head(polar(...c, 9.75, 210), [Math.sin(t0), -Math.cos(t0)], 2.75)];
+      const c = [12, 9.25];
+      return [circ(...c, 6.5), line([12, 5.75], c, [14.4, 10.75]), line([3.5, 19.5], [20.5, 19.5]), head([3.5, 19.5], [-1, 0], 3.4), head([20.5, 19.5], [1, 0], 3.4)];
     })(),
   },
   'meal-voucher': {
@@ -1254,8 +1252,9 @@ const FILL = {
   'job-offer-x': { solid: [0, 2], closed: [1], wire: [3], cut: [4] },
   // The face filled with the sector knocked out, as calendario's clock-range
   overtime: { solid: [0], cut: [1] },
-  // The face filled, its hands knocked out; the arc arrow a line apart
-  'flexible-hours': { solid: [0], cut: [1], lines: [2, 3, 4] },
+  // The face filled, its hands knocked out; the arrow stays a line, 3.75 below the face (as lines, its
+  // clearance gave the heads no clean interpolation at bold)
+  'flexible-hours': { solid: [0], cut: [1], wire: [2, 3, 4] },
   // The coupon filled, the dish knocked out
   'meal-voucher': { solid: [0], cut: [1, 2, 3] },
 };
@@ -1421,7 +1420,7 @@ const MOTION = {
   'candidate-star': { effect: 'beat', parts: ['badge'], origin: BC },
   'job-offer-check': { effect: 'bounce', parts: ['briefcase'], vector: [0, -1.5] },
   overtime: { effect: 'beat', parts: ['badge'], origin: BC },
-  'flexible-hours': { effect: 'wiggle', parts: ['arrow'], origin: [12, 14.5] },
+  'flexible-hours': { effect: 'wiggle', parts: ['arrow'], origin: [12, 19.5] },
 };
 for (const [name, motion] of Object.entries(MOTION)) icons[name].motion = motion;
 

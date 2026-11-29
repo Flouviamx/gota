@@ -1424,25 +1424,6 @@ const icons = {
     d: [sq(2.5, 3.25, 19, 10.5, 3, SQ), ...[7.25, 12, 16.75].map((x) => line([x, 6.25], [x, 9.5]))],
     badge: PIECE.snowflake(),
   },
-  // Weigh station: comercio's truck at 0.75 standing on the weighbridge, a long low deck with a ramp at
-  // each end; its wheels keep their size and stand on the deck, 3 below the body
-  'weigh-station': {
-    tags: ['báscula de camiones', 'pesaje', 'báscula camionera', 'weigh station', 'weighbridge', 'truck scale'],
-    d: [
-      ...TRUCK.d.slice(0, 2).map((d) => transform(d, 0.75, 3, 1.5)),
-      circ(8.25, 16.5, 1.5),
-      circ(16.31, 16.5, 1.5),
-      roundpoly(
-        [
-          [2.25, 21.25],
-          [5, 18],
-          [19, 18],
-          [21.75, 21.25],
-        ],
-        [0.5, 0.75, 0.75, 0.5],
-      ),
-    ],
-  },
   // Voided label: the label's barcode moved up to its top left (three bars, all 7.6 or more from the
   // badge's center, clear of it at every weight) and its address line below; the engine's x on its corner
   'shipping-label-x': {
@@ -1583,12 +1564,11 @@ const FILL = {
   'air-container': { solid: [0], cut: [1] },
   // Round 12. The door closes along the floor (the leaf filled, the knob knocked out, the floor attached)
   'doorstep-delivery': { solid: [z(0)], wire: [1], cut: [2] },
-  // The boxes filled; the tape knocked out; the x a line with its clearance across the box it crosses
-  'do-not-stack': { solid: [0, 2], cut: [1], lines: [3, 4] },
+  // The lower box filled, its tape knocked out; the crossed-out box stays lines, x and all, apart from
+  // it (filled, the x's clearance split it into four wedges that read as a bow tie)
+  'do-not-stack': { solid: [0], cut: [1], lines: [2, 3, 4] },
   'customs-duty': { solid: [0, 4, 5], cut: [1, 2, 3], lines: [6] },
   'container-snowflake': { solid: [0], cut: [1, 2, 3] },
-  // The truck as the truck fills (its cab closed against the box, the seam knocked out), the wheels and the deck filled
-  'weigh-station': { solid: [0, z(1), 2, 3, 4], cut: [transform(SEAM, 0.75, 3, 1.5)] },
   'shipping-label-x': { solid: [0], cut: [1, 2, 3, 4] },
   'shipping-lane': { solid: [0, 1], wire: [2, 3] },
   'asset-tracker': { solid: [0], cut: [1], lines: [2, 3] },
@@ -1717,7 +1697,6 @@ const PARTS = {
   'do-not-stack': { box: [0, 1], stacked: [2], cross: [3, 4] },
   'customs-duty': { container: [0, 1, 2, 3], mark: [4, 5, 6] },
   'container-snowflake': { body: [0], ribs: [1, 2, 3] },
-  'weigh-station': { body: [0], cab: [1], wheels: [2, 3], deck: [4] },
   'shipping-label-x': { label: [0], barcode: [1, 2, 3], address: [4] },
 };
 for (const [name, parts] of Object.entries(PARTS)) icons[name].parts = parts;
@@ -1730,7 +1709,7 @@ for (const icon of Object.values(icons)) if (icon.badge) icon.variants = { ...ic
 for (const name of ['this-side-up', 'cross-dock']) icons[name].variants = { ...icons[name].variants, slash: false };
 
 // ── Mirroring: whatever moves forward, goes back or points to one side ────────────────────────
-for (const name of ['forklift', 'delivery-robot', 'delivery-moped', 'cargo-bike', 'curbside-pickup', 'fleet', 'truck-location', 'truck-capacity', 'truck-loading', 'truck-return', 'truck-alert', 'truck-clock', 'weigh-station', 'freight-air', 'freight-road', 'parcel-transit', 'cross-dock', 'warehouse-inbound', 'warehouse-outbound', 'picking', 'putaway', 'stock-transfer', 'shipping-lane', 'return-label'])
+for (const name of ['forklift', 'delivery-robot', 'delivery-moped', 'cargo-bike', 'curbside-pickup', 'fleet', 'truck-location', 'truck-capacity', 'truck-loading', 'truck-return', 'truck-alert', 'truck-clock', 'freight-air', 'freight-road', 'parcel-transit', 'cross-dock', 'warehouse-inbound', 'warehouse-outbound', 'picking', 'putaway', 'stock-transfer', 'shipping-lane', 'return-label'])
   icons[name].mirror = true;
 
 // ── Levels (value 0–1) ────────────────────────────────────────────────────────────────────────

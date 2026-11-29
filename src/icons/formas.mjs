@@ -1222,7 +1222,7 @@ const off = (names, v) => {
 // Round already, on the circle keyline: they aren't enclosed in a circle again
 off(['annulus', 'circle-dotted', 'sphere', 'grid-polar', 'seal', 'starburst', 'radius', 'diameter'], { circle: false });
 // Square swatches: they aren't enclosed in a square again
-off(['square', 'grid', 'checkerboard', 'stripes', 'crosshatch'], { square: false });
+off(['square', 'squircle', 'grid', 'checkerboard', 'stripes', 'crosshatch'], { square: false });
 // Line styles and dots on their own: a slash through them says nothing
 off(['line-dashed', 'line-dotted', 'line-dash-dot', 'line-wavy', 'line-zigzag', 'line-styles', 'line-weight', 'circle-dotted', 'grid-dots'], { slash: false });
 // Angles, constraints and connectors are lines too: a slash along or across them draws another

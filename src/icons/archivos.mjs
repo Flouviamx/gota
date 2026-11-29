@@ -1527,12 +1527,13 @@ add('journal', ['diario', 'bitácora', 'libreta', 'agenda', 'journal', 'diary', 
 
 // ── Round 12 ──────────────────────────────────────────────────────────────────────────────────
 // Zipped folder: file-zip's zipper on the folder, down from under the tab (where the top is
-// highest): a tooth to each side of its axis, 2.85 apart, the second one level with the fold so
-// the fold runs on from it past the knockout, and the pull on the front, 3 above the foot.
+// highest): a tooth to each side of its axis, 3 apart as file-zip's (the first 3 under the tab, the
+// second about level with the fold, which runs on from it past the knockout), and the pull on the
+// front, 3 from the second tooth and from the foot. 2.85 apart, the teeth met at bold.
 add('folder-zip', ['carpeta comprimida', 'zip', 'archivo comprimido', 'cremallera', 'zipped folder', 'compressed folder', 'archive'], onFolder([
-  line([5.75, 7.4], [8, 7.4]),
-  line([8, 10.25], [10.25, 10.25]),
-  sq(6.25, 13.25, 3.5, 3.25, 1.05),
+  line([5.75, 7.5], [8, 7.5]),
+  line([8, 10.5], [10.25, 10.5]),
+  sq(6.25, 13.5, 3.5, 3, 1.05),
 ]));
 
 // ── Fill (DESIGN.md › Fill) ───────────────────────────────────────────────────────────────────

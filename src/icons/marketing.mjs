@@ -1151,12 +1151,6 @@ const icons = {
     tags: ['atribución en u', 'basada en posición', 'atribución', 'position-based attribution', 'u-shaped'],
     d: attribution([10.25, 4.5, 10.25]),
   },
-  'advertising-column': {
-    tags: ['columna publicitaria', 'columna morris', 'carteles', 'advertising column', 'morris column', 'poster pillar'],
-    // The round pillar: its domed cap with a short spire, its sides down to the plinth, and the band of
-    // posters wrapped around it, its edges curving with the drum
-    d: ['M5.5 8.75A6.5 4.5 0 0 1 18.5 8.75Z', vl(12, 2.25, 4.25), vl(7, 8.75, 20.75), vl(17, 8.75, 20.75), hl(5, 19, 20.75), 'M7 11.75A5 1.5 0 0 0 17 11.75', 'M7 16.25A5 1.5 0 0 0 17 16.25'],
-  },
   'print-ad': {
     tags: ['anuncio impreso', 'publicidad en prensa', 'anuncio en periódico', 'print ad', 'newspaper ad'],
     // archivos' newspaper (its page, the fold and the headline) with the ad in place of the photo and
@@ -1170,12 +1164,13 @@ const icons = {
     d: [...N.box.d.map((d) => place(d, 0.38, [12, 12], [5.75, 17.5])), ...arrow([5.75, 11.1], [5.75, 3.25], 2.75), ...N.box.d.map((d) => place(d, 0.6, [12, 12], [15.75, 8.25]))],
   },
   // A grand opening: the ribbon stretched across with comercio's gift bow tied on it and its two tails,
-  // and edicion's scissors at 0.62, open and upright, the ribbon running into their jaws: a piece in
+  // and edicion's scissors at 0.75, open and upright, the ribbon running into their jaws: a piece in
   // front the engine clears the ribbon around. Each half of the scissors opens 4.5° on its pivot (closed
-  // as edicion draws them, at this size the eyes stood 2.5 apart and merged at bold), and the ribbon
-  // ends between the blades (carried past the far blade, it left a stub beyond it)
+  // as edicion draws them, the eyes stood too close and merged at bold), and the ribbon ends between the
+  // blades (carried past the far blade, it left a stub beyond it). The bow at 0.85 leaves the scissors
+  // their size: at 0.62 their filled eyes and the bow ran into one shape at bold
   'ribbon-cutting': (() => {
-    const y = 10.5;
+    const y = 10;
     const [eyeL, eyeR, bladeA, b1, b2] = edicion.icons.scissors.d;
     const nums = (d) => d.match(/-?[\d.]+/g).map(Number);
     const [ax, ay, tx, ty] = nums(bladeA);
@@ -1187,19 +1182,21 @@ const icons = {
       [eyeR, -4.5],
       [bladeA, 4.5],
       [bladeB, -4.5],
-    ].map(([d, deg]) => place(turnPath(d, deg, X), 0.62, X, [16.5, y + 2.5]));
-    const bow = comercio.icons.gift.d.slice(3, 5).map((d) => place(d, 1, [12, 7.75], [7.5, y]));
+    ].map(([d, deg]) => place(turnPath(d, deg, X), 0.75, X, [15, y + 1.75]));
+    const bow = comercio.icons.gift.d.slice(3, 5).map((d) => place(d, 0.85, [12, 7.75], [5.25, y]));
     return {
       tags: ['inauguración', 'corte de listón', 'apertura', 'grand opening', 'ribbon cutting', 'launch event'],
-      d: [hl(2.5, 17, y), ...bow, line([6, y + 3.75], [7.5, y], [9, y + 3.75])],
+      d: [hl(2.5, 15, y), ...bow, line([3.95, y + 3.25], [5.25, y], [6.55, y + 3.25])],
       badge: own(scissors, undefined, { solid: scissors.slice(0, 2), wire: scissors.slice(2) }),
     };
   })(),
   // A free trial: comercio's gift at 0.9 from its top left, so its ribbon runs on into the box past the
-  // lid before the engine's clock clears it (at full size the cut fell on the lid's edge)
+  // lid before the engine's clock clears it (at full size the cut fell on the lid's edge). It sits 0.25
+  // left and 0.75 up: in place, the ribbon's foot met the box's floor right on the clearance's edge, and
+  // the floor's stub came and went with the weight
   'gift-clock': {
     tags: ['prueba gratis', 'periodo de prueba', 'regalo por tiempo limitado', 'free trial', 'trial period', 'limited-time offer'],
-    d: comercio.icons.gift.d.map((d) => place(d, 0.9, [3, 3.6])),
+    d: comercio.icons.gift.d.map((d) => place(d, 0.9, [3, 3.6], [2.75, 2.85])),
     badge: badge('clock'),
   },
 };
@@ -1305,13 +1302,7 @@ icons['mobile-billboard'].fill.cut.unshift('M14.5 7.5V14');
 // cuts that go through at every weight
 icons['rewarded-ad'].fill.cut = [vl(12, 7.25, 17), hl(7, 17, 12.15)];
 // The gift as comercio fills it, at its size here
-icons['gift-clock'].fill = Object.fromEntries(Object.entries(comercio.icons.gift.fill).map(([k, v]) => [k, v.map((d) => place(d, 0.9, [3, 3.6]))]));
-// The column: its cap and its pillar filled as one body down to the plinth (a fill-only outline between
-// its sides), the edges of its band of posters knocked out, the spire and the plinth attached
-{
-  const [cap, spire, , , plinth, ...band] = icons['advertising-column'].d;
-  icons['advertising-column'].fill = { solid: [cap, 'M7 8.75H17V20.75H7Z'], cut: band, wire: [spire, plinth] };
-}
+icons['gift-clock'].fill = Object.fromEntries(Object.entries(comercio.icons.gift.fill).map(([k, v]) => [k, v.map((d) => place(d, 0.9, [3, 3.6], [2.75, 2.85]))]));
 // Lines only: links, the clicks around the pointer, the spreading arrows
 for (const name of ['backlink', 'link-shortener', 'link-tracking', 'click-through', 'viral']) icons[name].fill = false;
 
@@ -1498,7 +1489,6 @@ const PARTS = {
   'social-listening': { ear: [0, 1], bubble: [2] },
   'ribbon-cutting': { ribbon: [0], bow: [1, 2, 3] },
   'gift-clock': { body: [0], lid: [1], ribbon: [2], bow: [3, 4] },
-  'advertising-column': { cap: [0, 1], pillar: [2, 3, 4], posters: [5, 6] },
   'print-ad': { page: [0, 1], headline: [2], ad: [3, 4] },
   upsell: { product: [0, 1, 2], arrow: [3, 4], upgrade: [5, 6, 7] },
 };
@@ -1557,7 +1547,7 @@ icons['lead-score'].motion = { effect: 'wiggle', parts: ['needle'], origin: [16.
 icons.conversion.motion = { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] };
 icons['web-traffic'].motion = { effect: 'slide', parts: ['arrows'], vector: [1.5, 0] };
 icons['exit-intent'].motion = { effect: 'slide', parts: ['arrow', 'badge'], vector: [0, -1.5] };
-icons['ribbon-cutting'].motion = { effect: 'wiggle', parts: ['badge'], origin: [16.5, 13] };
+icons['ribbon-cutting'].motion = { effect: 'wiggle', parts: ['badge'], origin: [15, 11.75] };
 icons['gift-clock'].motion = { effect: 'spin', parts: ['badge'], origin: BC };
 icons.upsell.motion = { effect: 'slide', parts: ['arrow'], vector: [0, -1.5] };
 icons['click-through'].motion = { effect: 'beat', parts: ['clicks'], origin: [9, 9] };

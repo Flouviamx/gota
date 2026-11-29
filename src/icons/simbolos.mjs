@@ -808,6 +808,16 @@ const icons = {
     tags: ['phi', 'fi', 'proporción áurea', 'flujo magnético', 'griego', 'golden ratio', 'magnetic flux'],
     d: [arc(12, 12, 5.25, -110, 190).d, vl(12, 3.25, 20.75)],
   },
+  // Ω: a bowl (r 6.5) from the cap line, open 60° at the bottom, whose ends drop straight to the
+  // baseline and turn out into the feet; 13.5 wide, as the round letters
+  'omega': {
+    tags: ['omega', 'ohmio', 'resistencia', 'griego', 'omega', 'ohm', 'resistance'],
+    d: (() => {
+      const [c, r] = [[12, B - 9], 6.5];
+      const s = polar(...c, r, 120);
+      return [`M5.25 ${B}H${f(s[0])}V${f(s[1])}${arc(...c, r, 120, 420).d.replace(/^M[^A]*/, '')}V${B}H18.75`];
+    })(),
+  },
   // µ: a u (bowl r 4.13) whose left stem drops to a descender
   'mu': {
     tags: ['mu', 'micro', 'micra', 'media poblacional', 'griego', 'micro sign', 'micron'],

@@ -2761,6 +2761,13 @@ const small = (name, d, fill, badge) => {
   icons[name].small = { d, ...(fill && { fill }), ...(badge && { badge }) };
 };
 const sdot = (x, y) => dot(x, y, 1);
+// Round 12, the item tracker: as mascotas' pet-tracker at 16 px, one wave a side (two ran together)
+{
+  const { d, fill } = icons['tracker-tag'];
+  const keep = [d[0], d[1], d[2], d[3], d[5]];
+  const sn = snapper(keep);
+  small('tracker-tag', keep.map(sn), { solid: [sn(fill.solid[0])], wire: fill.wire.map(sn), lines: [sn(d[3]), sn(d[5])] });
+}
 {
   // Keyboard: two rows of three 2 px keys and the space bar, with 1 px between rows (the 0.3 dots
   // turned into gray bands)

@@ -2120,8 +2120,9 @@ const icons = {
   'chart-bar-sorted': {
     tags: ['barras ordenadas', 'ordenar por valor', 'pareto', 'clasificación', 'sorted bar chart', 'sort by value', 'ranked'],
     // chart-bar's three columns, each a step taller than the one before it: ordered by value, with no
-    // trend arrow (that is growth's)
-    d: [bar(BX[0], 14.75), bar(BX[1], 9), bar(BX[2], 3.25)],
+    // trend arrow (that is growth's). They stand 3 above a baseline (chart-line's): on the canvas's
+    // floor with nothing under them, three rising bars read as the phone's signal
+    d: [bar(BX[0], 13.25, 17.75), bar(BX[1], 8.25, 17.75), bar(BX[2], 3.25, 17.75), line([K0, K1], [K1, K1])],
   },
   'chart-bar-stacked-percent': {
     tags: ['barras apiladas al 100 %', 'proporciones', 'porcentaje', 'participación', '100% stacked bar chart', 'proportions', 'percent'],
@@ -2299,7 +2300,7 @@ const FILL = {
   'dashboard-plus': { solid: [0, 1], lines: [2, 3] },
   'dashboard-edit': { solid: [0, 1] },
   'dashboard-gear': { solid: [0, 1] },
-  'chart-bar-sorted': { solid: [0, 1, 2] },
+  'chart-bar-sorted': { solid: [0, 1, 2], lines: [3] },
   'chart-bar-stacked-percent': { solid: [0, 1, 2], cut: [3, 4, 5] },
   // The front store filled as the core one; the ones behind stay lines
   'database-cluster': { solid: [1], closed: [0], lines: [2, 3] },
@@ -2611,7 +2612,7 @@ const PARTS = {
   'dashboard-plus': { panels: [0, 1], mark: [2, 3] },
   'dashboard-edit': { panels: [0, 1] },
   'dashboard-gear': { panels: [0, 1] },
-  'chart-bar-sorted': { bars: [0, 1, 2] },
+  'chart-bar-sorted': { bars: [0, 1, 2], axis: [3] },
   'chart-bar-stacked-percent': { bars: [0, 1, 2], split: [3, 4, 5] },
   'gauge-zones': { dial: [0, 1, 2], needle: [3, 4] },
   'database-transfer': { source: [0, 1, 2], target: [3, 4, 5], arrow: [6, 7] },

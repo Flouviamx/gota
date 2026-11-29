@@ -651,16 +651,16 @@ const NODE = 2;
   ]);
 }
 
-// Star: topology-ring's six nodes around a hub at the center, each linked only to it (datos' network
-// is the generic graph of three). The hub is r 3: at the nodes' r 2 its six spokes met around it and
-// closed its hole.
+// Star: five nodes around a hub, each linked only to it (datos' network is the generic graph of
+// three), on topology-ring's circle of r 8, the hub 0.75 low so the five sit centered. Six spokes
+// read as a snowflake. The hub is r 3: at the nodes' r 2 its spokes ran together around it.
 {
-  const A = [-90, -30, 30, 90, 150, 210];
-  const N = A.map((a) => polar(12, 12, 8, a));
+  const C = [12, 12.75];
+  const N = [-90, -18, 54, 126, 198].map((a) => polar(...C, 8, a));
   add('topology-star', ['topología en estrella', 'estrella', 'concentrador', 'nodo central', 'star topology', 'hub and spoke', 'central hub'], [
-    circ(12, 12, 3),
+    circ(...C, 3),
     ...N.map((p) => circ(...p, NODE)),
-    ...N.map((p) => edge([12, 12], p, 3, NODE)),
+    ...N.map((p) => edge(C, p, 3, NODE)),
   ]);
 }
 
@@ -770,7 +770,7 @@ const FILL = {
   'topology-bus': { solid: range(7, 10), wire: range(0, 6) },
   'topology-mesh': { solid: range(0, 3), wire: range(4, 9) },
   'topology-tree': { solid: range(0, 6), wire: range(7, 12) },
-  'topology-star': { solid: range(0, 6), wire: range(7, 12) },
+  'topology-star': { solid: range(0, 5), wire: range(6, 10) },
   ping: { solid: [0, 1], wire: [2, 3, 4, 5] },
   'speed-test': { solid: [1], lines: [0], wire: [2, 3, 4, 5, 6] },
   packet: { solid: [0], cut: [1], wire: [2, 3] },
@@ -861,7 +861,7 @@ const PARTS = {
   'topology-bus': { backbone: [0, 1, 2], links: range(3, 6), nodes: range(7, 10) },
   'topology-mesh': { nodes: range(0, 3), links: range(4, 9) },
   'topology-tree': { nodes: range(0, 6), links: range(7, 12) },
-  'topology-star': { hub: [0], nodes: range(1, 6), links: range(7, 12) },
+  'topology-star': { hub: [0], nodes: range(1, 5), links: range(6, 10) },
   ping: { nodes: [0, 1], arrow: [2, 3, 4, 5] },
   bandwidth: { pipe: [0, 1], level: [2, 3, 4] },
   'speed-test': { dial: [0], pivot: [1], needle: [2], arrows: [3, 4, 5, 6] },
@@ -931,7 +931,7 @@ icons['multi-cloud'].motion = { effect: 'float', parts: ['clouds'], vector: [0, 
 icons['hybrid-cloud'].motion = { effect: 'float', parts: ['cloud'], vector: [0, -1] };
 icons['cloud-network'].motion = { effect: 'float', parts: ['cloud'], vector: [0, -1] };
 icons['topology-ring'].motion = { effect: 'spin', origin: [12, 12] };
-icons['topology-star'].motion = { effect: 'spin', parts: ['nodes', 'links'], origin: [12, 12] };
+icons['topology-star'].motion = { effect: 'spin', parts: ['nodes', 'links'], origin: [12, 12.75] };
 
 // ── 16 px (DESIGN.md › 16 px): custom drawings where pixel snapping isn't enough ──────────────
 // At 16 px a pixel is 1.5 of the canvas: straight runs go on pixel centers (0.75 + 1.5k), 45°

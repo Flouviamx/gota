@@ -2789,6 +2789,21 @@ icons['text-rotate'].small = sharp([
   line([12.75, 20.25], [12.75, 14.25], [14.25, 12.75], [17.25, 12.75], [18.75, 14.25], [18.75, 20.25]),
   hl(12.75, 18.75, 17.25),
 ]);
+// Round 12: word spacing on the pixels: the lines five rows apart, the words two pixels each and the
+// double arrow six pixels with one-step heads, two pixels clear of each word (snapped, it was a blot)
+{
+  const q = (k) => 0.75 + 1.5 * k;
+  const at = (...cr) => line(...cr.map(([c, r]) => [q(c), q(r)]));
+  icons['word-spacing'].small = sharp([
+    at([1, 3], [14, 3]),
+    at([1, 8], [2, 8]),
+    at([13, 8], [14, 8]),
+    at([1, 13], [14, 13]),
+    at([5, 8], [10, 8]),
+    at([6, 7], [5, 8], [6, 9]),
+    at([9, 7], [10, 8], [9, 9]),
+  ]);
+}
 
 // ── Mirroring (DESIGN.md › Mirroring): lines of text and indented lists, pencils and anything that deletes backward ──
 for (const name of [

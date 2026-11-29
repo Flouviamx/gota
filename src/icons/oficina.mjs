@@ -751,17 +751,21 @@ add('date-stamp', ['fechador', 'sello de fecha', 'recibido', 'date stamp', 'date
 
 // ── Round 12 ──────────────────────────────────────────────────────────────────────────────────
 // The task with a time on it, and one that comes back: the engine's clock, and calendario's
-// recurrence loop (calendar-repeat's racetrack and its one arrowhead) as a glyph badge in the
-// badge's circle, in the icon's style.
+// recurrence loop (calendar-repeat's racetrack and its arrowhead) as a glyph badge in the badge's
+// circle, in the icon's style.
 add('task-clock', ['tarea con hora', 'recordatorio', 'vence a las', 'programada', 'task reminder', 'due time', 'scheduled task'], TASK, { badge: badge('clock') });
 // The room booked: meeting-room under the engine's check (the chair in the corner goes whole under
 // its clearance).
 add('meeting-room-check', ['sala reservada', 'reserva confirmada', 'sala de juntas', 'reservar sala', 'room booked', 'booking confirmed', 'meeting room'], icons['meeting-room'].d, { badge: badge('check') });
 {
   const [dx, dy] = [BC[0] - 12, BC[1] - 16.15];
-  // The loop starts at -45°, 3 from the head's tip (at -60° it was 2.5: the two nearly met at bold)
+  // The loop starts at -45°, 3 from the head's tip (at -60° it was 2.5: the two nearly met at bold).
+  // The head keeps only its outer arm: the inner one, between the top run and the left cap, made the
+  // loop's outline change between weights (no clean masters), and inside the loop it is hidden at
+  // 18 px anyway
   const loop = `M${pt([13.5 + 2 * Math.cos(-Math.PI / 4) + dx, 16.15 + 2 * Math.sin(-Math.PI / 4) + dy])}${arc(13.5 + dx, 16.15 + dy, 2, -45, 90).d.replace(/^M[^A]*/, '')}H${N(10.5 + dx)}${arc(10.5 + dx, 16.15 + dy, 2, 90, 270).d.replace(/^M[^A]*/, '')}H${N(12 + dx)}`;
-  const tip = head([12 + dx, 14.15 + dy], [1, 0], 2.15);
+  const arm = 2.15 * Math.SQRT1_2;
+  const tip = line([12 + dx - arm, 14.15 + dy - arm], [12 + dx, 14.15 + dy]);
   add('task-recurring', ['tarea recurrente', 'repetir tarea', 'se repite', 'periódica', 'recurring task', 'repeat task', 'routine'], TASK, { badge: { d: [loop, tip], knock: RING } });
 }
 // The printer added, as printer-check is the printer done.

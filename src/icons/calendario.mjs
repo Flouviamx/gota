@@ -174,6 +174,24 @@ const BRIEFCASE = (() => {
   return piece([body, handle, band], `${body}M14.875 15.75V13.25H18.875V15.75Z`, { solid: [body], cut: [band], wire: [handle] });
 })();
 /**
+ * The briefcase's counterpart in the same box (round 12, calendar-weekend): hogar's sofa from the
+ * front, its body one closed shape (two rolled arms and the seat's front between them) and the back
+ * rising from the arms' crowns. Filled as hogar's: the body and the back solid, the arms' inner
+ * edges with the seat knocked out. Inside the calendar's body, the sofa with its back and seat took
+ * the icon past QA's 28 % ink, and its outline alone (no seat) read as a loaf.
+ */
+const SOFA = (() => {
+  const [x0, x1, armW, armTop, seat, base, back] = [12.25, 21.5, 2.5, 16.75, 18.5, 21.5, 13.5];
+  const [ia, ib] = [x0 + armW, x1 - armW];
+  const ra = armW / 2 - 0.05;
+  const [xa, xb] = [x0 + armW / 2, x1 - armW / 2];
+  const body = roundpoly([[x0, base], [x0, armTop], [ia, armTop], [ia, seat], [ib, seat], [ib, armTop], [x1, armTop], [x1, base]], [1, ra, ra, 0.4, 0.4, ra, ra, 1]);
+  const backD = roundline([[xa, armTop], [xa, back], [xb, back], [xb, armTop]], [0, 1.4, 1.4, 0]);
+  const backFill = roundpoly([[xa, seat], [xa, back], [xb, back], [xb, seat]], [0, 1.4, 1.4, 0]);
+  const inner = roundline([[xa, armTop], [ia, armTop], [ia, seat], [ib, seat], [ib, armTop], [xb, armTop]], [0, ra, 0.4, 0.4, ra, 0]);
+  return piece([body, backD], `${body}${backFill}`, { solid: [body, backFill], cut: [inner] });
+})();
+/**
  * edicion's flag (a pole and a swallowtail cloth) at 7.5 × 8.5. In the calendar's body a flag
  * standing on the bottom edge read as a P; its notch is what makes it a flag, and here it holds.
  */
@@ -711,9 +729,10 @@ const icons = {
   // ── Round 12 ──
   'stopwatch-reset': {
     tags: ['reiniciar cronómetro', 'poner en cero', 'restablecer', 'reset timer', 'reset stopwatch', 'zero'],
-    // The fourth control: an arc arrow turning back, counterclockwise, its head at the top
+    // The fourth control: an arc arrow turning back, counterclockwise, its head at the top. On r 3
+    // the head's outer arm ends 2.9 inside the face (on r 3.5 it came 2.4 from it)
     d: (() => {
-      const a = arc(12, 13.25, 3.5, 230, -70);
+      const a = arc(12, 13.25, 3, 230, -70);
       return [...STOPWATCH, a.d, head(a.end, a.tangent, 2.25)];
     })(),
   },
@@ -744,11 +763,9 @@ const icons = {
   },
   'calendar-weekend': {
     tags: ['fin de semana', 'días de descanso', 'sábado y domingo', 'descanso', 'weekend', 'days off', 'saturday and sunday'],
-    // The counterpart of calendar-workday's briefcase: a sofa from the front, standing on the bottom
-    // edge like the cake, as one line: the arms low at the sides and the back rising between them,
-    // 4.25 under the header. With its seat and the arms' inner sides drawn it went past QA's 28 %
-    // ink; in the badge's place it read as a basket
-    d: cal(roundline([[7.25, 21], [7.25, 16.5], [9, 16.5], [9, 14], [15, 14], [15, 16.5], [16.75, 16.5], [16.75, 21]], [0, 0.9, 0.5, 1.5, 1.5, 0.5, 0.9, 0])),
+    // The counterpart of calendar-workday's briefcase, in its place: the sofa (see SOFA)
+    d: [...CAL],
+    badge: SOFA,
   },
   'shift-open': {
     tags: ['turno abierto', 'turno disponible', 'sin asignar', 'cubrir turno', 'open shift', 'unassigned shift', 'available shift'],

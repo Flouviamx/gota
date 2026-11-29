@@ -14,7 +14,7 @@
 // on top of another shape is a badge the engine clears with its clearance of paper; the base is never
 // trimmed by hand, and a base that a badge's clearance would cut differently from one weight to the
 // next, or leave a stub of, is the one its category prepared for badges or is moved clear of it.
-import { arc, badge, circ, cursor, dot, drop, f, flipPath, halfChord, line, polar, roundpoly, sq } from '../../engine/geometry.mjs';
+import { arc, badge, circ, cursor, dot, drop, f, flipPath, halfChord, head, line, polar, roundpoly, sq } from '../../engine/geometry.mjs';
 import { snapper, transform } from '../../engine/variants.mjs';
 import archivos from './archivos.mjs';
 import calendario from './calendario.mjs';
@@ -710,26 +710,36 @@ add('incident-response', ['respuesta a incidentes', 'emergencia', 'alarma', 'ate
   const finder = (x, y) => [sq(x, y, 6, 6, 1.75), dot(x + 3, y + 3)];
   add('qr-phishing', ['qr fraudulento', 'quishing', 'código qr falso', 'anzuelo', 'qr phishing', 'malicious qr code', 'qr scam'], [...finder(2.25, 2.5), ...finder(2.25, 11.5), sq(11.25, 2.5, 3.25, 3.25, 1)], { badge: hooked });
 }
-// SIM swap: the SIM card as dispositivos sets it under a badge, and the swap in the status badge's
-// disc: two arrows, one each way, cut out of it, 4 apart (3 apart, each head ran into the other
-// arrow's shaft at light, where the cuts are widest).
+// SIM swap: the SIM card as dispositivos sets it under a badge, and the swap as a glyph in the
+// badge's place, in the icon's style like the engine's sync: two arrows, one each way, 4.5 apart,
+// each head 3.1 from the other arrow. Cut out of the status disc they had no room: 4 apart, the
+// cuts of the inner arms merged at light; with one arm each they read as an equals sign.
 {
-  const [y0, y1, a] = [15.25, 19.25, 1.5];
-  const marks = [line([15, y0], [19.5, y0]), line([19.5 - a, y0 - a], [19.5, y0], [19.5 - a, y0 + a]), line([19.5, y1], [15, y1]), line([15 + a, y1 - a], [15, y1], [15 + a, y1 + a])];
+  const [y0, y1, x0, x1] = [15, 19.5, 13.25, 21.25];
+  const marks = [line([x0, y0], [x1, y0]), head([x1, y0], [1, 0], 2), line([x1, y1], [x0, y1]), head([x0, y1], [-1, 0], 2)];
   add('sim-swap', ['cambio de sim', 'robo de número', 'portabilidad fraudulenta', 'fraude sim', 'sim swap', 'sim hijacking', 'port-out fraud'], dispositivos.icons['sim-card-arrow-down'].d, {
-    badge: own([RING, ...marks], RING, { solid: [RING], cut: marks }),
+    badge: own(marks, `${RING}${marks.map((d) => `${d}Z`).join('')}`),
   });
 }
-// Bot detection: datos' robot at 75 % up in the corner, under the engine's magnifier.
-add('bot-detection', ['detección de bots', 'tráfico automatizado', 'humano o bot', 'antibots', 'bot detection', 'bot management', 'bot traffic'], place(D.robot.d, 0.75, [4.75, 3], [2.75, 2.75]), { badge: badge('search') });
+// Bot detection: datos' robot head, smaller (11.5 × 9.5) up in the corner, under the engine's
+// magnifier, with its antenna and eyes at their own size: scaled down whole, its eyes and antenna
+// fell under 2 long and its antenna ring became a dot.
+add('bot-detection', ['detección de bots', 'tráfico automatizado', 'humano o bot', 'antibots', 'bot detection', 'bot management', 'bot traffic'], [
+  sq(2.75, 8.25, 11.5, 9.5, 3, { square: ['br'] }),
+  line([8.5, 8.25], [8.5, 5.75]),
+  circ(8.5, 4.5, 1.25),
+  line([6.5, 11], [6.5, 13]),
+  line([10.5, 11], [10.5, 13]),
+], { badge: badge('search') });
 // Key pair: two keys side by side, upright, as the core key draws one: the bow, the shaft and two
 // teeth to one side.
 {
   const key = (x) => [circ(x, 6.25, 3.25), line([x, 9.5], [x, 21]), line([x, 15.75], [x + 2.75, 15.75]), line([x, 19.25], [x + 2.75, 19.25])];
   add('key-pair', ['par de llaves', 'llave pública y privada', 'cifrado asimétrico', 'pki', 'key pair', 'public key', 'asymmetric keys'], [...key(7.25), ...key(16.75)]);
 }
-// Register a security key: security-key 2.5 to the left, under the engine's plus.
-add('security-key-plus', ['agregar llave de seguridad', 'registrar llave física', 'fido', 'nueva llave', 'add security key', 'register security key', 'passkey device'], icons['security-key'].d.map((d) => move(d, 1, [12, 12], -2.5, 0)), { badge: badge('plus') });
+// Register a security key: security-key 4 to the left, under the engine's plus. 2.5 to the left, the
+// badge's clearance took the keyhole's dot at regular and bold and left its stem alone.
+add('security-key-plus', ['agregar llave de seguridad', 'registrar llave física', 'fido', 'nueva llave', 'add security key', 'register security key', 'passkey device'], icons['security-key'].d.map((d) => move(d, 1, [12, 12], -4, 0)), { badge: badge('plus') });
 
 // ── Fill ──────────────────────────────────────────────────────────────────────────────────────
 // Each icon's fill, from its own strokes (see DESIGN.md › Fill). Numbers are indices into `d`;
@@ -879,6 +889,15 @@ icons['bot-detection'].motion = { effect: 'wiggle', parts: ['badge'], origin: [1
   const sn = snapper([...BUG_BADGE.d, BUG_BADGE.knock]);
   const bug = { d: BUG_BADGE.d.map(sn), knock: sn(BUG_BADGE.knock), fill: Object.fromEntries(Object.entries(BUG_BADGE.fill).map(([key, v]) => [key, v.map(sn)])) };
   icons.keylogger.small = { d, fill: { solid: [d[0]], cut: d.slice(1) }, badge: bug };
+}
+// Round 12, the SIM swap: the card as the engine snaps it, and the two arrows on pixel rows three
+// apart, their heads on the pixel diagonals (snapped, the arrows ran into an equals sign)
+{
+  const { d, fill } = icons['sim-swap'];
+  const sn = snapper([...d, ...Object.values(fill).flat()]);
+  const at = (dx, dy) => [0.75 + 1.5 * (11 + dx), 0.75 + 1.5 * (11 + dy)];
+  const arrows = [line(at(-3, -1), at(3, -1)), line(at(2, -2), at(3, -1), at(2, 0)), line(at(3, 2), at(-3, 2)), line(at(-2, 1), at(-3, 2), at(-2, 3))];
+  icons['sim-swap'].small = { d: d.map(sn), fill: Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, v.map(sn)])), badge: { d: arrows, knock: `${RING}${arrows.join('')}` } };
 }
 
 // ── Mirror ────────────────────────────────────────────────────────────────────────────────────

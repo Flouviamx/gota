@@ -358,9 +358,10 @@ const MOUSE_MID = (() => {
   const c = [12, 13.75];
   return [capsule(7.25, 8.5, 9.5, 13.25), line([7.25, 13.75], [16.75, 13.75]), line([12, 8.5], [12, 13.75]), ...[240, 270, 300].map((a) => line(polar(...c, 8.25, a), polar(...c, 10.75, a)))];
 })();
-// A five-point star the size of controles' rating stars, in the lens where search-x has its x
+// A full five-point star in the lens where search-x has its x: its inner corners at half its reach,
+// so its hole stays open at 2.1 (at 1.6 of 3.75 it closed to a dot and the star became a blot)
 const LENS_STAR = (() => {
-  const [cx, cy, ro, ri] = [10.6, 10.85, 3.75, 1.6];
+  const [cx, cy, ro, ri] = [10.6, 10.75, 4.25, 2.1];
   return roundpoly(Array.from({ length: 10 }, (_, i) => polar(cx, cy, i % 2 ? ri : ro, -90 + i * 36)), Array.from({ length: 10 }, (_, i) => (i % 2 ? 0.25 : 0.45)));
 })();
 
@@ -1401,7 +1402,7 @@ icons['arrow-turn-left-down'].motion = slide(DIR.down, 2);
 icons['scale-3d'].motion = slide(DIR['up-right'], 1.5, ['arrow']);
 icons['mouse-middle-click'].motion = { effect: 'beat', parts: ['rays'], origin: [12, 13.75] };
 icons['search-check'].motion = { effect: 'beat', parts: ['mark'], origin: [10.6, 10.6] };
-icons['search-star'].motion = { effect: 'beat', parts: ['mark'], origin: [10.6, 10.85] };
+icons['search-star'].motion = { effect: 'beat', parts: ['mark'], origin: [10.6, 10.75] };
 
 // ── Automatic variants (DESIGN.md › Automatic variants) ──
 const off = (names, v) => {

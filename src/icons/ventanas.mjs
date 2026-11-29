@@ -192,19 +192,13 @@ const HOME_TILES = [[7.75, 5.75], [13.5, 5.75], [7.75, 11.5], [13.5, 11.5]].map(
 const notice = (y) => [sq(2.5, y, 19, 9.5, 3.25, BR), sq(5.5, y + 3, 3.5, 3.5, 1, BR), line([12, y + 3.25], [18.5, y + 3.25]), line([12, y + 6.25], [15.5, y + 6.25])];
 
 // ── Round 12 ────────────────────────────────────────────────────────────────────────────────
-// Maximize and restore: a status badge of our own on the engine's ring (r 4.25 at 17.25, solid in
-// every style), its sign a diagonal double arrow, as navegacion's maximize and minimize draw them:
-// the heads out at the ends to fill the screen, in at the middle to give the window its size back
+// Maximize: a status badge of our own on the engine's ring (r 4.25 at 17.25, solid in every style),
+// its sign a diagonal double arrow, as navegacion's maximize draws it: the heads out at the ends to
+// fill the screen
 const BADGE_C = [17.25, 17.25];
 const BADGE_RING = circ(...BADGE_C, 4.25);
 const statusBadge = (marks) => own([BADGE_RING, ...marks], BADGE_RING, { solid: [BADGE_RING], cut: marks });
 const MAXIMIZE_SIGN = [line([15.5, 19], [19, 15.5]), line([17.25, 15.5], [19, 15.5], [19, 17.25]), line([15.5, 17.25], [15.5, 19], [17.25, 19])];
-const RESTORE_SIGN = [
-  line([14.5, 20], [16, 18.5]),
-  line([14.75, 18.5], [16, 18.5], [16, 19.75]),
-  line([20, 14.5], [18.5, 16]),
-  line([19.75, 16], [18.5, 16], [18.5, 14.75]),
-];
 // Thirds: the snap tile a third of the inset screen wide (2.75: its hole stays open at 2.1)
 const THIRD_W = 2.75;
 // Center: a landscape tile in the middle of the screen, the window's proportions
@@ -257,11 +251,6 @@ const icons = {
     tags: ['maximizar', 'pantalla completa', 'agrandar ventana', 'maximize', 'zoom window', 'fill screen'],
     d: WINDOW,
     badge: statusBadge(MAXIMIZE_SIGN),
-  },
-  'window-restore': {
-    tags: ['restaurar', 'tamaño anterior', 'reducir ventana', 'restore', 'restore down', 'unmaximize'],
-    d: WINDOW,
-    badge: statusBadge(RESTORE_SIGN),
   },
   'window-clock': {
     tags: ['sesión expirada', 'tiempo agotado', 'volver a entrar', 'session expired', 'timed out', 'sign in again'],
@@ -531,15 +520,15 @@ const icons = {
     tags: ['menú inicio', 'lanzador de apps', 'todas las apps', 'start menu', 'app launcher', 'all apps'],
     d: [SCREEN, line([3.25, 15.25], [20.75, 15.25]), tool(7.25, 18), START_PANEL, line([6.25, 9.25], [8.75, 9.25]), line([6.25, 12.25], [8.25, 12.25])],
   },
-  // Hide the dock: dock's screen and bar, its apps given way to a chevron pointing down, where it goes
-  // (above the apps, the chevron and the three dots made a face)
+  // Hide the dock: dock's screen with its bar, empty, sunk through the bottom edge (4 deep, 17.25 to
+  // 21.25) and a chevron above it pointing where it goes (above the apps, a chevron and the three dots
+  // made a face; inside the 5.75 bar a chevron stood 2.1 from its edges and ran into them at 2.1)
   'dock-hide': {
     tags: ['ocultar dock', 'ocultar barra', 'ocultar automáticamente', 'hide dock', 'auto-hide', 'hide taskbar'],
-    d: [DESKTOP],
+    d: [DESKTOP, line([9.25, 10], [12, 12.75], [14.75, 10])],
     badge: (() => {
-      const bar = sq(5.25, 14.75, 13.5, 5.75, 2, BR);
-      const chevron = line([10, 16.88], [12, 18.38], [14, 16.88]);
-      return own([bar, chevron], bar, { solid: [bar], cut: [chevron] });
+      const bar = sq(5.25, 17.25, 13.5, 4, 1.5, BR);
+      return own([bar], bar, { solid: [bar] });
     })(),
   },
   // Spaces: a row of three small desktops over the one in use.
@@ -818,15 +807,15 @@ const FILL = {
   // Round 12
   'toolbar-floating': { solid: [0], cut: [1, 2, 3], lines: [4, 5] },
   'start-menu': { solid: [0], cut: [line([1.75, 15.25], [22.25, 15.25]), 2, 3, 4, 5] },
-  // The arrow cut from the screen; the dock below it stays a line
-  'dock-hide': { solid: [0] },
+  // The chevron cut from the screen; the sunk dock is the badge, solid
+  'dock-hide': { solid: [0], cut: [1] },
   'apps-minus': { solid: [0, 1, 2], lines: [3] },
   'widgets-plus': { solid: [0, 1, 2], lines: [3, 4] },
   wallpaper: { solid: [0], wire: [1, 2], cut: [3, 4] },
   'window-center': { solid: [0], cut: [1] },
 };
 // The window and everything drawn in its body
-for (const name of ['window', 'window-plus', 'window-x', 'window-gear', 'window-sync', 'window-arrow-down', 'window-select', 'window-pin', 'window-alert', 'window-block', 'window-check', 'window-construction', 'window-maximize', 'window-restore', 'window-clock', 'window-update', 'window-offline'])
+for (const name of ['window', 'window-plus', 'window-x', 'window-gear', 'window-sync', 'window-arrow-down', 'window-select', 'window-pin', 'window-alert', 'window-block', 'window-check', 'window-construction', 'window-maximize', 'window-clock', 'window-update', 'window-offline'])
   FILL[name] = { solid: [0], cut: W };
 // The pencil's clearance comes within 1 of the bar on the right edge: there the bar's cut doubles
 // (a second one 0.75 below it, from where the clearance is already that close), so no sliver of
@@ -905,13 +894,13 @@ const PARTS = {
   // Round 12
   'toolbar-floating': { bar: [0], tools: [1, 2, 3], text: [4, 5] },
   'start-menu': { screen: [0], bar: [1], start: [2], menu: [3, 4, 5] },
-  'dock-hide': { screen: [0] },
+  'dock-hide': { screen: [0], chevron: [1] },
   'apps-minus': { apps: [0, 1, 2], mark: [3] },
   'widgets-plus': { tiles: [0, 1], widget: [2], mark: [3, 4] },
   wallpaper: { monitor: [0, 1, 2], sun: [3], landscape: [4] },
   'window-center': { screen: [0], tile: [1] },
 };
-for (const name of ['window', 'window-plus', 'window-x', 'window-gear', 'window-sync', 'window-arrow-down', 'window-edit', 'window-select', 'window-alert', 'window-block', 'window-check', 'window-pin', 'window-construction', 'remote-desktop', 'window-maximize', 'window-restore', 'window-clock', 'window-update', 'window-offline'])
+for (const name of ['window', 'window-plus', 'window-x', 'window-gear', 'window-sync', 'window-arrow-down', 'window-edit', 'window-select', 'window-alert', 'window-block', 'window-check', 'window-pin', 'window-construction', 'remote-desktop', 'window-maximize', 'window-clock', 'window-update', 'window-offline'])
   PARTS[name] = FRAME_PARTS;
 for (const name of Object.keys(icons).filter((n) => n.startsWith('window-snap-'))) PARTS[name] = { screen: [0], tile: [1] };
 for (const [name, parts] of Object.entries(PARTS)) icons[name].parts = parts;
@@ -941,10 +930,9 @@ const MOTION = {
   'push-notification': { effect: 'beat', parts: ['badge'], origin: [18.75, 5.25] },
   // Round 12
   'window-maximize': { effect: 'beat', parts: ['badge'], origin: BC },
-  'window-restore': { effect: 'beat', parts: ['badge'], origin: BC },
   'window-clock': { effect: 'spin', parts: ['badge'], origin: BC },
   'window-update': { effect: 'bounce', parts: ['badge'], vector: [0, -1.5] },
-  'dock-hide': { effect: 'slide', parts: ['badge'], vector: [0, 1.5] },
+  'dock-hide': { effect: 'slide', parts: ['chevron', 'badge'], vector: [0, 1] },
   'widgets-plus': { effect: 'float', parts: ['widget'], vector: [0, -1.5] },
 };
 for (const [name, motion] of Object.entries(MOTION)) icons[name].motion = motion;
@@ -962,7 +950,7 @@ const off = (names, v) => {
   for (const name of names) icons[name].variants = { ...icons[name].variants, ...v };
 };
 // Already a square container (the window, the screen, a page): not enclosed in a square again.
-off(['window', 'window-resize', 'window-sheet', 'window-loading', 'window-empty', 'window-maintenance', 'window-crash', 'window-pause', 'status-bar', 'remote-desktop', 'app-shortcut', 'quick-settings', 'modal', 'dialog', 'toast', 'banner', 'window-center', ...Object.keys(icons).filter((n) => n.startsWith('window-snap-'))], { square: false });
+off(['window', 'window-resize', 'window-sheet', 'window-loading', 'window-empty', 'window-maintenance', 'window-crash', 'window-pause', 'status-bar', 'remote-desktop', 'app-shortcut', 'quick-settings', 'modal', 'dialog', 'toast', 'banner', 'window-center', 'start-menu', ...Object.keys(icons).filter((n) => n.startsWith('window-snap-'))], { square: false });
 // With a badge: enclosed, the badge stops reading, and the slash would cut through it.
 for (const icon of Object.values(icons)) if (icon.badge) icon.variants = { ...icon.variants, circle: false, square: false, slash: false };
 
@@ -1191,11 +1179,10 @@ small('window', WINDOW16, W16_FILL());
 
 // Round 12
 {
-  // Maximize and restore: as the engine's pixel badges, no ring and a larger sign on the grid, the
-  // clearance the ring's and the sign's
+  // Maximize: as the engine's pixel badges, no ring and a larger sign on the grid, the clearance the
+  // ring's and the sign's
   const sign16 = (d) => ({ d, knock: `${BADGE_RING}${d.join('')}` });
   small('window-maximize', WINDOW16, W16_FILL(), sign16([pl([9, 13], [13, 9]), pl([11, 9], [13, 9], [13, 11]), pl([9, 11], [9, 13], [11, 13])]));
-  small('window-restore', WINDOW16, W16_FILL(), sign16([pl([8, 14], [10, 12]), pl([9, 12], [10, 12], [10, 13]), pl([14, 8], [12, 10]), pl([13, 10], [12, 10], [12, 9])]));
   for (const kind of ['clock', 'arrow-up']) small(`window-${kind === 'clock' ? 'clock' : 'update'}`, WINDOW16, W16_FILL(), badge(kind, { size: 16 }));
   // The thirds: two pixel columns each (a half takes three), a column of paper from the frame
   for (const [name, c0] of [['window-snap-left-third', 4], ['window-snap-center-third', 7], ['window-snap-right-third', 10]]) {
@@ -1222,11 +1209,12 @@ small('window', WINDOW16, W16_FILL());
   // Floating toolbar: the capsule six rows deep, its tools 2 × 2 blocks a pixel apart, and two lines
   const tf = [capsule(px(2), px(1), 16.5, 7.5), block16(4, 3), block16(7, 3), block16(10, 3), pl([1, 9], [14, 9]), pl([1, 12], [10, 12])];
   small('toolbar-floating', tf, { solid: [tf[0]], cut: tf.slice(1, 4), lines: tf.slice(4) });
-  // Hide the dock: dock's pixel screen and bar, a two-row chevron in the bar
+  // Hide the dock: dock's pixel screen, the bar sunk through its bottom row and a chevron with a
+  // two-pixel point (the screen's middle falls between two columns) two rows above the bar
   const DESK16 = box16(1, 3, 14, 12, 2.5);
-  const bar = box16(3, 9, 11, 14, 1.5);
-  const chevron = pl([6, 11], [7, 12], [8, 11]);
-  small('dock-hide', [DESK16], { solid: [DESK16] }, own([bar, chevron], bar, { solid: [bar], cut: [chevron] }));
+  const bar = box16(3, 11, 12, 14, 1);
+  const chevron = pl([5, 6], [7, 8], [8, 8], [10, 6]);
+  small('dock-hide', [DESK16, chevron], { solid: [DESK16], cut: [chevron] }, own([bar], bar, { solid: [bar] }));
 }
 
 export default { category: 'ventanas', label: 'Ventanas y apps', icons };

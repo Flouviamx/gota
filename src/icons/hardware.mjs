@@ -1641,6 +1641,14 @@ variants(
     small('case-fan-alert', d, { solid: [frame], cut: [...holes, ring, hub] }, 'alert');
   }
   {
+    // Round 12, the rocker: the paddle 8 × 13 pixels around column 8, the pivot on a row, the line a
+    // column of three pixels and the circle a ring of three, each three rows from the pivot (snapped,
+    // both marks fell between pixels and the circle was a gray blot)
+    const paddle = plate(4, 1, 12, 14, 3);
+    const marks = [pl([4, 7], [12, 7]), pl([8, 3], [8, 5]), circ(...g(8, 10), 1.5)];
+    small('rocker-switch', [paddle, ...marks], { solid: [paddle], cut: marks });
+  }
+  {
     // The sensor breakout: four holes, the window and three pins one pixel apart; under a badge, the
     // first pin only (as at 24 px)
     const board = plate(2, 2, 14, 10, 2.5);

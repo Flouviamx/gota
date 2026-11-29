@@ -391,13 +391,6 @@ function dashed(d, { dash = 2.5, gap = 3, center } = {}) {
 // Retrospective: núcleo's comment holding what went well (a plus) and what to change (a minus), side
 // by side (on a board split in two, with notes under them, it read as a calculator)
 const RETRO = [N.comment.d[0], line([8.5, 10], [8.5, 13.5]), line([6.75, 11.75], [10.25, 11.75]), line([13.75, 11.75], [17.25, 11.75])];
-// Layout grid: a landscape frame (the keyline's, 1 lower so the lines stay under the density limit)
-// and the column grid laid over it, three columns and the two gutters between them (3 wide), each
-// gutter's edges running the frame's full height and ending on its outline (three columns drawn as
-// boxes inside the frame come out 2.3 wide and close at bold; with top and bottom margins their
-// edges read as letters)
-const GRID_FRAME = box(2.5, 5.5, 19, 13, 4);
-const LAYOUT_GRID = [GRID_FRAME, ...[6.75, 9.75, 14.25, 17.25].map((x) => line(toEdge([x, 12], [x, 0], GRID_FRAME), toEdge([x, 12], [x, 24], GRID_FRAME)))];
 
 // ---------------------------------------------------------------------------------------------
 // Icons
@@ -559,10 +552,6 @@ const icons = {
     // The phone with its notch, and the area clear of it and of the home bar: its four corners, the
     // dashes of a dashed outline long enough to turn them
     d: [PORT, pill(9.75, 6.1, 4.5, 0.8), ...dashed(box(7.75, 10.25, 8.5, 8, 2), { dash: 5, gap: 3, center: [16.25, 18.25] })],
-  },
-  'layout-grid': {
-    tags: ['cuadrícula de diseño', 'columnas', 'medianiles', 'layout grid', 'column grid', 'gutters'],
-    d: LAYOUT_GRID,
   },
   'above-the-fold': {
     tags: ['above the fold', 'primera pantalla', 'pliegue', 'above the fold', 'first screen', 'page fold'],
@@ -1076,7 +1065,6 @@ const FILL = {
   // The safe area's corners are cut out with the notch: filled, without them it was only a phone
   'safe-area': { solid: [0], cut: [1, 2, 3, 4, 5] },
   'above-the-fold': { solid: [0], cut: [1, 2, 3, 4, 5] },
-  'layout-grid': { solid: [0], cut: [1, 2, 3, 4] },
 };
 for (const [name, spec] of Object.entries(FILL)) {
   const pick = (ix) => ix.map((i) => icons[name].d[i]);
@@ -1208,10 +1196,6 @@ const PORT16 = pbox(3, 1, 12, 14, 3.5);
   const island = pl([6, 3], [9, 3]);
   const corners = [pl([5, 7], [5, 5], [7, 5]), pl([8, 5], [10, 5], [10, 7]), pl([10, 10], [10, 12], [8, 12]), pl([7, 12], [5, 12], [5, 10])];
   icons['safe-area'].small = { d: [phone, island, ...corners], fill: { solid: [phone], cut: [island, ...corners] } };
-  // The gutters' edges on pixel columns, a pixel of paper inside each gutter and two in each column
-  const frame16 = pbox(1, 3, 14, 12, 2.5);
-  const gutters16 = [4, 6, 9, 11].map((c) => pl([c, 3], [c, 12]));
-  icons['layout-grid'].small = { d: [frame16, ...gutters16], fill: { solid: [frame16], cut: gutters16 } };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1289,7 +1273,6 @@ const PARTS = {
   retrospective: { bubble: [0], well: [1, 2], change: [3] },
   'safe-area': { screen: [0], notch: [1], area: icons['safe-area'].d.map((_, i) => i).slice(2) },
   'above-the-fold': { page: [0], content: [1, 2], fold: [3, 4, 5] },
-  'layout-grid': { frame: [0], gutters: [1, 2, 3, 4] },
 };
 // Families that share a base
 for (const name of ['feature-flag', 'feature-flag-clock', 'kill-switch', 'feature-flag-person']) PARTS[name] = { pole: [0], flag: [1], knob: [2] };

@@ -1301,6 +1301,26 @@ small('mutual-friends', [circ(9.75, 12, 6.75), circ(14.25, 12, 6.75), dot(12, 12
   const sign = [line(at(1, 2), at(1, -1), at(-2, -1)), line(at(-1, -2), at(-2, -1), at(-1, 0))];
   small('review-reply', d.map(sn), Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, v.map(sn)])), { d: sign, knock: `${RING}${sign.join('')}` });
 }
+{
+  // Round 12. The embed's code sign as desarrollo's globe-code draws it at 16 px: the two chevrons
+  // on the pixel diagonals, two pixels apart; the post as the engine snaps it
+  const { d, fill } = icons['post-embed'];
+  const sn = snapper([...d, ...Object.values(fill).flat()]);
+  const at = (dx, dy) => [0.75 + 1.5 * (11 + dx), 0.75 + 1.5 * (11 + dy)];
+  const code = [line(at(-1, -2), at(-3, 0), at(-1, 2)), line(at(1, -2), at(3, 0), at(1, 2))];
+  small('post-embed', d.map(sn), Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, v.map(sn)])), { d: code, knock: `${RING}${code.join('')}` });
+}
+{
+  // The requests on pixel rows: each avatar a ring of three pixels, the name two, a pixel apart, and
+  // the check and the x on the pixel diagonals, as wide as each other (snapped, both marks were gray)
+  const g = (c, r) => [0.75 + 1.5 * c, 0.75 + 1.5 * r];
+  const pl = (...cells) => line(...cells.map(([c, r]) => g(c, r)));
+  const avatars = [circ(...g(3, 4), 1.5), circ(...g(3, 11), 1.5)];
+  const names = [pl([6, 4], [7, 4]), pl([6, 11], [7, 11])];
+  const yes = pl([9, 3], [11, 5], [14, 2]);
+  const no = [pl([9, 9], [13, 13]), pl([13, 9], [9, 13])];
+  small('member-requests', [avatars[0], names[0], yes, avatars[1], names[1], ...no], { solid: avatars, lines: [...names, yes, ...no] });
+}
 
 // ── Named parts (DESIGN.md › Named parts): what animates, changes level or sits under a badge ──
 const PARTS = {

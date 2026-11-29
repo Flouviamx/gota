@@ -316,7 +316,9 @@ const COPY_PIECE = (() => {
   const front = box(x0, y0, 10.5 * COPY_K, 10.5 * COPY_K, 2.5 * COPY_K);
   const [a, b] = [copyAt([3.25, 3.25]), copyAt([20.75, 20.75])];
   const knock = roundpoly([a, [copyAt([13.75, 0])[0], a[1]], [copyAt([13.75, 0])[0], y0], [b[0], y0], b, [x0, b[1]], [x0, copyAt([0, 13.75])[1]], [a[0], copyAt([0, 13.75])[1]]], 1.3);
-  return piece([back, front], knock, { solid: [front], lines: [back] });
+  // Filled, the back page stays a line attached to the knocked field: as `lines` its own clearance
+  // erased it, and the copy was a lone square in a bite
+  return piece([back, front], knock, { solid: [front], wire: [back] });
 })();
 // A signature written across the field's band: a rising stroke, one loop and a trailing wave
 const SIGNATURE = 'M5.75 14.5C7 11 8.75 9 9.5 10C10.25 11 8 14.5 9 14.75C10 15 11.25 12 12.75 12C14 12 13.5 14 14.75 14C15.75 14 16.75 13.25 18.25 12.75';
@@ -532,8 +534,9 @@ const icons = {
   'textarea-rich': {
     tags: ['texto enriquecido', 'editor', 'formato', 'rich text', 'wysiwyg', 'text editor'],
     // textarea's text formatted as a list, each line with its bullet, and the grip (a toolbar across the
-    // top read as a browser window, its buttons as the window's three dots)
-    d: [box(3.25, 3.25, 17.5, 17.5, 4), dot(7.25, 7.25), hl(11, 16.75, 7.25), dot(7.25, 10.5), hl(11, 14, 10.5), line([15.25, 17.75], [17.75, 15.25]), line([12.26, 16.5], [16.5, 12.26])],
+    // top read as a browser window, its buttons as the window's three dots). The bullets stand 4.5 apart
+    // (3.25 apart they ran into one at 2.1), the second line ending 2.9 clear of the grip
+    d: [box(3.25, 3.25, 17.5, 17.5, 4), dot(7.25, 7.25), hl(10.9, 16.75, 7.25), dot(7.25, 11.75), hl(10.9, 12.9, 11.75), line([15.25, 17.75], [17.75, 15.25]), line([12.26, 16.5], [16.5, 12.26])],
   },
 
   // ── Selects and lists ──
@@ -1406,7 +1409,7 @@ const SMALL = {
   accordion: sm([pbox(2, 1, 13, 14, 2), pl([2, 6], [13, 6]), pl([2, 11], [13, 11]), pl([9, 3], [10, 4], [11, 3]), pl([5, 8], [9, 8])], { solid: [0], cut: [1, 2, 3, 4] }),
   'progress-steps': sm([dot(px(2), px(7), 0.75), pl([3, 7], [6, 7]), pring(7, 7, 3), pl([8, 7], [11, 7]), pring(12, 7, 3)], null),
   // ── Round 12 ──
-  'input-copy': sm([F16, pl([3, 7], [6, 7])], { solid: [0], cut: [1] }, { badge: piece16([pl([12, 9], [9, 9], [9, 12]), pbox(11, 11, 14, 14, 1.2)], { solid: [pbox(11, 11, 14, 14, 1.2)], lines: [pl([12, 9], [9, 9], [9, 12])] }) }),
+  'input-copy': sm([F16, pl([3, 7], [6, 7])], { solid: [0], cut: [1] }, { badge: piece16([pl([12, 9], [9, 9], [9, 12]), pbox(11, 11, 14, 14, 1.2)], { solid: [pbox(11, 11, 14, 14, 1.2)], wire: [pl([12, 9], [9, 9], [9, 12])] }) }),
   'input-card': sm([F16, C16], { solid: [0], cut: [1] }, { badge: piece16([pbox(9, 10, 14, 14, 1.2), pl([9, 12], [14, 12])], { solid: [pbox(9, 10, 14, 14, 1.2)], cut: [pl([9, 12], [14, 12])] }) }),
   'input-signature': sm([F16, pl([3, 9], [5, 6], [6, 7], [7, 9], [8, 8], [9, 7], [10, 8], [11, 8], [12, 7])], { solid: [0], cut: [1] }),
   'input-formula': sm([F16, pl([3, 6], [5, 6]), pl([3, 8], [5, 8]), pl([8, 7], [11, 7])], { solid: [0], cut: [1, 2, 3] }),

@@ -968,11 +968,12 @@ const FLAME_B = transform(bebidas.icons['coffee-roast'].badge.d[0], 0.9, 17.5 * 
 addIcon('burn-rate', ['tasa de quema', 'gasto mensual', 'consumo de efectivo', 'burn rate', 'cash burn', 'runway'], NOTE_B, {
   badge: own([FLAME_B], FLAME_B, { solid: [FLAME_B] }),
 });
-// Cost cutting: the same banknote and edicion's scissors at 0.6, turned to cut up and to the left into
-// its lower right, a piece in front the engine clears the note around. At this size the blades simply
-// cross, as arte's cut line and ciencia's gene editing draw them (a knockout left pieces under 2).
-// Each half opens 4.5° on the pivot (closed as edicion draws them, at 0.6 the eyes stood 2.4 apart and
-// merged at bold), and the pivot sits 0.4 up and left, so the eyes stay in the live area
+// Cost cutting: the same banknote and edicion's scissors at 0.6, upright at its lower right corner, the
+// blades rising into the note: a piece in front the engine clears the note around. At this size the
+// blades simply cross, as arte's cut line and ciencia's gene editing draw them (a knockout left pieces
+// under 2). Each half opens 4.5° on the pivot (closed as edicion draws them, at 0.6 the eyes stood 2.4
+// apart and merged at bold). (Turned 45° to cut up and to the left, the blades' clearance bit a crescent
+// off the note's right dot that changed with the weight, and the crossed blades read as a plus.)
 const SCISSORS_B = (() => {
   const [eyeL, eyeR, bladeA, b1, b2] = edicion.icons.scissors.d;
   const nums = (d) => d.match(/-?[\d.]+/g).map(Number);
@@ -982,7 +983,7 @@ const SCISSORS_B = (() => {
   // The blades cross at x 12, on blade A
   const X = [12, ay + ((12 - ax) / (tx - ax)) * (ty - ay)];
   const open = (d, deg) => turnPath(d, deg, X);
-  return [open(eyeL, 4.5), open(eyeR, -4.5), open(bladeA, 4.5), open(line([bx, by], [ex, ey]), -4.5)].map((d) => place(turnPath(d, -45, X), 0.6, X, [14.6, 14.6]));
+  return [open(eyeL, 4.5), open(eyeR, -4.5), open(bladeA, 4.5), open(line([bx, by], [ex, ey]), -4.5)].map((d) => place(d, 0.6, X, [16.75, 15.75]));
 })();
 addIcon('cost-cutting', ['recorte de costos', 'reducir gastos', 'ahorro', 'cost cutting', 'cost reduction', 'spending cuts'], NOTE_B, {
   badge: own(SCISSORS_B, SCISSORS_B.join(''), { solid: SCISSORS_B.slice(0, 2), wire: SCISSORS_B.slice(2) }),
@@ -1223,7 +1224,7 @@ MOTION['handshake-heart'] = { effect: 'beat', parts: ['badge'], origin: [17.25, 
 MOTION.acquisition = { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] };
 MOTION['spin-off'] = { effect: 'slide', parts: ['arrow'], vector: [0, 1.5] };
 MOTION['burn-rate'] = { effect: 'beat', parts: ['badge'], origin: [17.25, 18] };
-MOTION['cost-cutting'] = { effect: 'wiggle', parts: ['badge'], origin: [15, 15] };
+MOTION['cost-cutting'] = { effect: 'wiggle', parts: ['badge'], origin: [16.75, 15.75] };
 MOTION['market-share'] = { effect: 'slide', parts: ['share'], vector: [1.45, -0.39] };
 MOTION['value-proposition'] = { effect: 'bounce', parts: ['gem'], vector: [0, -1.5] };
 for (const [name, m] of Object.entries(MOTION)) icons[name].motion = m;
