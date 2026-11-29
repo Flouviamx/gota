@@ -3,7 +3,7 @@
 // geometry on one shared grid (lines, circular and elliptical arcs, the set's 1.5 stroke and round
 // caps); none is set in, traced from or modeled on a font. See DESIGN.md.
 import { arc, circ, dot, f, flipPath, halfChord, line, polar, sq, turnPath } from '../../engine/geometry.mjs';
-import { snap } from '../../engine/variants.mjs';
+import { snap, transform } from '../../engine/variants.mjs';
 
 // ── Local helpers ─────────────────────────────────────────────────────────────────────────
 const P = (x, y) => `${f(x)} ${f(y)}`;
@@ -408,6 +408,30 @@ const CURRENCY = {
   })(),
   // ¤: a small ring with four ticks on its diagonals
   generic: [circ(12, M, 3), ...[45, 135, 225, 315].map((a) => line(polar(12, M, 3, a), polar(12, M, 5.5, a)))],
+  // ── Round 12 ──
+  // ৳: a hook at the top left into the stem, which turns at its foot into a bowl (r 2.5) rising on the
+  // right, and the bar across the stem
+  taka: [`M9 7${arc(9, 8.75, 1.75, -90, 0).d.replace(/^M[^A]*/, '')}V14.25${half([10.75, 14.25], [15.75, 14.25], false)}V13`, hl(8.25, 13.75, 10.75)],
+  // ֏: an arch (r 3.25) whose legs two bars cross near their feet, 3 apart
+  dram: [`M8.75 17V10.5${half([8.75, 10.5], [15.25, 10.5])}V17`, hl(7.25, 16.75, 12.5), hl(7.25, 16.75, 15.5)],
+  // ₾: a bowl (r 4.25) open at its lower right that runs out along its base, and two strokes 3 apart
+  // that rise from inside it through its top
+  lari: [`M16.25 12${arc(12, 12, 4.25, 0, -180).d.replace(/^M[^A]*/, '')}${arc(12, 12, 4.25, 180, 90).d.replace(/^M[^A]*/, '')}H16.25`, vl(10.5, 6.25, 10.75), vl(13.5, 6.25, 10.75)],
+  // The Saudi riyal (2025): two stems, the left one turning left at its foot and the right one turning
+  // right, a long bar across both and a short one under the right stem's turn, all four slants parallel
+  // (rising 1 in 5) and 3 apart
+  riyal: (() => {
+    const y = (b, x) => b - 0.2 * x;
+    const [bar, turn, low] = [13.4, 16.46, 19.52];
+    return [
+      rl([[10, 6.5], [10, y(turn, 10)], [7.25, y(turn, 7.25)]], [0, 1, 0]),
+      rl([[13.5, 6.5], [13.5, y(turn, 13.5)], [16.25, y(turn, 16.25)]], [0, 1, 0]),
+      line([7, y(bar, 7)], [16.75, y(bar, 16.75)]),
+      line([13.5, y(low, 13.5)], [16, y(low, 16)]),
+    ];
+  })(),
+  // ₵: the C at the sign's full height (10, the cent's c is 7.5) and the stroke down its middle
+  cedi: [`M${xy(ept(12.75, M, 4.5, 5, -45))}${earcTo(12.75, M, 4.5, 5, -45, -315)}`, vl(12.75, 6, 18)],
 };
 const CURRENCY_TAGS = {
   cent: ['centavo', 'céntimo', 'centavos', 'precio', 'cent', 'cents', 'price'],
@@ -429,6 +453,11 @@ const CURRENCY_TAGS = {
   franc: ['franco', 'franco suizo', 'franco cfa', 'moneda', 'chf', 'franc', 'currency'],
   dirham: ['dírham', 'dírham emiratí', 'moneda', 'aed', 'emiratos', 'uae dirham', 'currency'],
   generic: ['moneda', 'divisa', 'signo monetario', 'configuración de moneda', 'currency', 'generic currency', 'money'],
+  taka: ['taka', 'taka bangladesí', 'moneda', 'bdt', 'bangladés', 'bangladeshi taka', 'currency'],
+  dram: ['dram', 'dram armenio', 'moneda', 'amd', 'armenia', 'armenian dram', 'currency'],
+  lari: ['lari', 'lari georgiano', 'moneda', 'gel', 'georgia', 'georgian lari', 'currency'],
+  riyal: ['riyal', 'riyal saudí', 'moneda', 'sar', 'arabia saudita', 'saudi riyal', 'currency'],
+  cedi: ['cedi', 'cedi ghanés', 'moneda', 'ghs', 'ghana', 'ghanaian cedi', 'currency'],
 };
 
 const LETTER_TAGS = {
@@ -441,6 +470,24 @@ const letter = (L, extra = []) => ({
   tags: [`letra ${L.toLowerCase()}`, `${L.toLowerCase()} mayúscula`, 'inicial', 'abecedario', `letter ${L.toLowerCase()}`, `capital ${L.toLowerCase()}`, 'initial', 'alphabet', ...(LETTER_TAGS[L] ?? []), ...extra],
   d: glyph[L](),
 });
+
+// ── Round 12 helpers ──────────────────────────────────────────────────────────────────────
+/** A path scaled by `s` around `c` and moved by (dx, dy). */
+const scaleAt = (d, s, c, dx = 0, dy = 0) => transform(d, s, c[0] * (1 - s) + dx, c[1] * (1 - s) + dy);
+// &&: two ampersands at 0.66, side by side, the first one's leg 3 clear of the second one's bowl (at
+// 0.62 the small hole where the leg crosses the rising stroke closed at bold)
+const AND_PAIR = [-5.6, 4.8].map((dx) => scaleAt(AMPERSAND, 0.66, [12.4, 12], dx));
+// ⁂: three of sistema's asterisks (three strokes each, at 2.6) in a triangle, 9.5 apart
+const asteriskAt = (cx, cy, r = 2.6) => [-90, -30, 30].map((a) => line(polar(cx, cy, r, a), polar(cx, cy, r, a + 180)));
+// The gender signs: a ring of r 5.5 (6 for ♂) and what leaves it, a head of arms 5 at 45° or a cross
+const MALE_RING = [9.5, 14.5];
+const MALE = (() => {
+  const s = polar(...MALE_RING, 5.75, -45);
+  const tip = [20.25, 3.75];
+  return [circ(...MALE_RING, 5.75), line(s, tip), line([tip[0] - 5.5, tip[1]], tip, [tip[0], tip[1] + 5.5])];
+})();
+// ∉ and ⊄: a stroke at 70° (not-equal's) through the middle of the sign, 3 past its arms
+const NOT = line([12 + 9 / Math.tan(rad(70)), 3], [12 - 9 / Math.tan(rad(70)), 21]);
 
 const icons = {
   // ── Letters ──
@@ -722,6 +769,75 @@ const icons = {
     d: [flipPath(FLOOR, 'y'), flipPath(flipPath(FLOOR), 'y')],
   },
 
+  // ── Round 12: operators, Greek letters, typographic and gender signs ──
+  'ampersand-double': {
+    tags: ['doble ampersand', 'y lógico', 'operador and', 'código', 'double ampersand', 'logical and', 'and operator'],
+    d: AND_PAIR,
+  },
+  'asterism': {
+    tags: ['asterismo', 'separador de sección', 'tres asteriscos', 'tipografía', 'asterism', 'section break', 'dinkus'],
+    d: [...asteriskAt(12, 7.75), ...asteriskAt(7.25, 16), ...asteriskAt(16.75, 16)],
+  },
+  // ‽: question-mark's hook with exclamation-mark's stroke through it, and their one point
+  'interrobang': {
+    tags: ['interrobang', 'interrogación y exclamación', 'sorpresa', 'pregunta retórica', 'interrobang', 'surprised question', 'what'],
+    d: [QUESTION_HOOK, vl(12, T, 14.5), pdot(12, POINT_Y)],
+  },
+  // x̄: a lowercase x (9 × 10.5) and the bar over it
+  'x-bar': {
+    tags: ['x barra', 'media muestral', 'promedio', 'estadística', 'x bar', 'sample mean', 'average'],
+    d: [line([7.5, 8.75], [16.5, 19.25]), line([16.5, 8.75], [7.5, 19.25]), hl(7.5, 16.5, 4.75)],
+  },
+  // φ: the open form, a bowl (r 5.25) open 60° at its upper left and the stem through it, ascender to
+  // descender: a closed ring with a stroke would be empty-set or diameter
+  'phi': {
+    tags: ['phi', 'fi', 'proporción áurea', 'flujo magnético', 'griego', 'golden ratio', 'magnetic flux'],
+    d: [arc(12, 12, 5.25, -110, 190).d, vl(12, 3.25, 20.75)],
+  },
+  // µ: a u (bowl r 4.13) whose left stem drops to a descender
+  'mu': {
+    tags: ['mu', 'micro', 'micra', 'media poblacional', 'griego', 'micro sign', 'micron'],
+    d: [vl(7.75, 6.5, 20.75), `M16 12.25${half([16, 12.25], [7.75, 12.25])}`, vl(16, 6.5, 16.5)],
+  },
+  // σ: a round bowl (r 5.25) with its bar running right from the top
+  'sigma': {
+    tags: ['sigma', 'desviación estándar', 'estadística', 'griego', 'lowercase sigma', 'standard deviation', 'statistics'],
+    d: [`M18.5 7.25H10.75${half([10.75, 7.25], [10.75, 17.75], false)}${half([10.75, 17.75], [10.75, 7.25], false)}`],
+  },
+  // ‱: per-mille's sign with a third ring below; the rings (r 1.5) 6 apart and the slash at 60°, 4.5
+  // from the rings on each side of it
+  'per-ten-thousand': {
+    tags: ['por diez mil', 'puntos básicos', 'pbs', 'finanzas', 'per ten thousand', 'basis points', 'bps'],
+    d: [circ(4.5, 6.25, 1.5), line([6.5 - 7.75 / Math.tan(rad(60)), B], [6.5 + 7.75 / Math.tan(rad(60)), T]), circ(8.5, 17.75, 1.5), circ(14.5, 17.75, 1.5), circ(20.5, 17.75, 1.5)],
+  },
+  'gender-male': {
+    tags: ['masculino', 'hombre', 'sexo', 'género', 'male', 'man', 'gender'],
+    d: MALE,
+  },
+  'gender-female': {
+    tags: ['femenino', 'mujer', 'sexo', 'género', 'female', 'woman', 'gender'],
+    d: [circ(12, 8.75, 5.5), vl(12, 14.25, 21.25), hl(8.5, 15.5, 18)],
+  },
+  // The non-binary sign: the ring, a stem up and an x across it that makes the stem's top an asterisk
+  'gender-nonbinary': {
+    tags: ['no binario', 'género no binario', 'género', 'identidad', 'non-binary', 'nonbinary', 'gender'],
+    d: [circ(12, 15.5, 5), vl(12, 10.5, 3.25), line(polar(12, 6.25, 3.25, 210), polar(12, 6.25, 3.25, 30)), line(polar(12, 6.25, 3.25, 150), polar(12, 6.25, 3.25, -30))],
+  },
+  // Ç: the C, 4 shorter, and its cedilla hanging from its foot: a stem and a hook (r 1.63) turning left
+  'letter-c-cedilla': {
+    tags: ['ce cedilla', 'ç', 'letra ç', 'francés', 'portugués', 'c cedilla', 'french', 'portuguese'],
+    d: [`M${xy(ept(12.75, 10, 6.5, 5.75, -45))}${earcTo(12.75, 10, 6.5, 5.75, -45, -315)}`, `M12.75 15.75V17.5${half([12.75, 17.5], [12.75, 20.75])}H10.75`],
+  },
+  // ∉ and ⊄: element-of and subset crossed by not-equal's stroke at 70°, 3 past their arms
+  'not-element-of': {
+    tags: ['no pertenece a', 'no es elemento', 'conjuntos', 'fórmula', 'not element of', 'not a member', 'sets'],
+    d: [SUBSET, hl(5.5, 18.5, M), NOT],
+  },
+  'not-subset': {
+    tags: ['no es subconjunto', 'no contenido en', 'conjuntos', 'fórmula', 'not subset', 'not contained in', 'sets'],
+    d: [SUBSET, NOT],
+  },
+
   // ── Currency ──
   ...Object.fromEntries(Object.entries(CURRENCY).map(([k, sign]) => [`currency-${k}`, { tags: CURRENCY_TAGS[k], d: [COIN, ...sign] }])),
 };
@@ -735,6 +851,12 @@ icons['quote-closing'].fill = { solid: icons['quote-closing'].d };
 {
   const d = icons['per-mille'].d;
   icons['per-mille'].fill = { solid: [d[0], d[2], d[3]], lines: [d[1]] };
+}
+// Round 12: per ten thousand as per mille; the gender signs fill their ring and keep what leaves it a line
+{
+  const d = icons['per-ten-thousand'].d;
+  icons['per-ten-thousand'].fill = { solid: [d[0], d[2], d[3], d[4]], lines: [d[1]] };
+  for (const name of ['gender-male', 'gender-female', 'gender-nonbinary']) icons[name].fill = { solid: [icons[name].d[0]], wire: icons[name].d.slice(1) };
 }
 // The coins, as comercio's: a solid disc with the sign knocked out
 const COINS = Object.keys(CURRENCY).map((k) => `currency-${k}`);
@@ -778,6 +900,15 @@ const pl = (...pts) => line(...pts.map(([c, r]) => g(c, r)));
     'currency-colon': [snap(`M${xy(ept(12.75, M, 4.25, 5, -45))}${earcTo(12.75, M, 4.25, 5, -45, -315)}`), pl([6, 11], [7, 4]), pl([9, 11], [10, 4])],
   };
   for (const [name, sg] of Object.entries(sign)) icons[name].small = { d: [coin, ...sg], fill: { solid: [coin], cut: sg } };
+  // Round 12: the riyal's slants turned gray; on the pixels its bars lie level, the stems' feet a step
+  const riyal = [pl([6, 4], [6, 9], [5, 10]), pl([9, 4], [9, 9], [11, 9]), pl([4, 7], [11, 7]), pl([8, 11], [10, 11])];
+  icons['currency-riyal'].small = { d: [coin, ...riyal], fill: { solid: [coin], cut: riyal } };
+}
+// Round 12: the non-binary sign's asterisk on the pixels (a 3 × 3 x across its stem) over a ring of 3
+// pixels' radius; snapped, the asterisk was a blot
+{
+  const d = [circ(...g(8, 10), 4.5), pl([8, 7], [8, 2]), pl([7, 3], [9, 5]), pl([9, 3], [7, 5])];
+  icons['gender-nonbinary'].small = { d, fill: { solid: [d[0]], wire: d.slice(1) } };
 }
 
 // ── Named parts: what animates, counts or has a meaning of its own ──────────────────────────
@@ -804,6 +935,19 @@ const PARTS = {
   'question-mark-inverted': { hook: [0], point: [1] },
   'exclamation-mark-inverted': { stroke: [0], point: [1] },
   'semicolon': { point: [0], comma: [1, 2] },
+  // Round 12
+  'ampersand-double': { first: [0], second: [1] },
+  'asterism': { top: [0, 1, 2], left: [3, 4, 5], right: [6, 7, 8] },
+  'interrobang': { hook: [0], stroke: [1], point: [2] },
+  'x-bar': { letter: [0, 1], bar: [2] },
+  'phi': { bowl: [0], stem: [1] },
+  'per-ten-thousand': { rings: [0, 2, 3, 4], slash: [1] },
+  'gender-male': { ring: [0], arrow: [1, 2] },
+  'gender-female': { ring: [0], cross: [1, 2] },
+  'gender-nonbinary': { ring: [0], stem: [1], cross: [2, 3] },
+  'letter-c-cedilla': { letter: [0], cedilla: [1] },
+  'not-element-of': { sign: [0], bar: [1], slash: [2] },
+  'not-subset': { sign: [0], slash: [1] },
 };
 for (const [name, parts] of Object.entries(PARTS)) icons[name].parts = parts;
 for (const name of COINS) icons[name].parts = { coin: [0], sign: icons[name].d.slice(1).map((_, i) => i + 1) };
@@ -819,6 +963,7 @@ icons['question-mark-inverted'].motion = { effect: 'wiggle', origin: [12, 3.5] }
 icons['exclamation-mark-inverted'].motion = { effect: 'wiggle', origin: [12, 3.5] };
 icons.implies.motion = { effect: 'slide', vector: [2, 0] };
 icons.bullet.motion = { effect: 'beat', origin: [12, 12] };
+icons.interrobang.motion = { effect: 'wiggle', origin: [12, 20.5] };
 
 // ── Variants ────────────────────────────────────────────────────────────────────────────────
 // A slash through a character says nothing; the coins keep theirs, as comercio's do

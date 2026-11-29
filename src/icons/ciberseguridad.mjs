@@ -719,7 +719,7 @@ add('incident-response', ['respuesta a incidentes', 'emergencia', 'alarma', 'ate
   });
 }
 // Bot detection: datos' robot at 75 % up in the corner, under the engine's magnifier.
-add('bot-detection', ['detección de bots', 'tráfico automatizado', 'humano o bot', 'antibots', 'bot detection', 'bot management', 'bot traffic'], place(D.robot.d, 0.75, [4.75, 3], [2.75, 2.25]), { badge: badge('search') });
+add('bot-detection', ['detección de bots', 'tráfico automatizado', 'humano o bot', 'antibots', 'bot detection', 'bot management', 'bot traffic'], place(D.robot.d, 0.75, [4.75, 3], [2.75, 2.75]), { badge: badge('search') });
 // Key pair: two keys side by side, upright, as the core key draws one: the bow, the shaft and two
 // teeth to one side.
 {

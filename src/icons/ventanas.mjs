@@ -273,6 +273,13 @@ const icons = {
     d: WINDOW,
     badge: badge('arrow-up'),
   },
+  // Offline: the set's offline mark (sistema's person-offline), the badges' ring left empty; a wifi
+  // or a cloud slashed inside the badge turned into a blot
+  'window-offline': {
+    tags: ['sin conexión', 'app desconectada', 'fuera de línea', 'offline', 'no connection', 'disconnected'],
+    d: WINDOW,
+    badge: own([BADGE_RING], BADGE_RING),
+  },
   'window-edit': {
     tags: ['personalizar', 'editar diseño', 'modo edición', 'customize', 'edit layout', 'edit mode'],
     d: WINDOW,
@@ -819,7 +826,7 @@ const FILL = {
   'window-center': { solid: [0], cut: [1] },
 };
 // The window and everything drawn in its body
-for (const name of ['window', 'window-plus', 'window-x', 'window-gear', 'window-sync', 'window-arrow-down', 'window-select', 'window-pin', 'window-alert', 'window-block', 'window-check', 'window-construction', 'window-maximize', 'window-restore', 'window-clock', 'window-update'])
+for (const name of ['window', 'window-plus', 'window-x', 'window-gear', 'window-sync', 'window-arrow-down', 'window-select', 'window-pin', 'window-alert', 'window-block', 'window-check', 'window-construction', 'window-maximize', 'window-restore', 'window-clock', 'window-update', 'window-offline'])
   FILL[name] = { solid: [0], cut: W };
 // The pencil's clearance comes within 1 of the bar on the right edge: there the bar's cut doubles
 // (a second one 0.75 below it, from where the clearance is already that close), so no sliver of
@@ -904,7 +911,7 @@ const PARTS = {
   wallpaper: { monitor: [0, 1, 2], sun: [3], landscape: [4] },
   'window-center': { screen: [0], tile: [1] },
 };
-for (const name of ['window', 'window-plus', 'window-x', 'window-gear', 'window-sync', 'window-arrow-down', 'window-edit', 'window-select', 'window-alert', 'window-block', 'window-check', 'window-pin', 'window-construction', 'remote-desktop', 'window-maximize', 'window-restore', 'window-clock', 'window-update'])
+for (const name of ['window', 'window-plus', 'window-x', 'window-gear', 'window-sync', 'window-arrow-down', 'window-edit', 'window-select', 'window-alert', 'window-block', 'window-check', 'window-pin', 'window-construction', 'remote-desktop', 'window-maximize', 'window-restore', 'window-clock', 'window-update', 'window-offline'])
   PARTS[name] = FRAME_PARTS;
 for (const name of Object.keys(icons).filter((n) => n.startsWith('window-snap-'))) PARTS[name] = { screen: [0], tile: [1] };
 for (const [name, parts] of Object.entries(PARTS)) icons[name].parts = parts;

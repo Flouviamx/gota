@@ -742,6 +742,17 @@ const icons = {
     // social's poll in the body: an option voted (its check) and one open (its circle)
     d: cal(line([6.25, 15.55], [7.84, 17.16], [11.25, 13.59]), circ(16.25, CY, 2)),
   },
+  'calendar-weekend': {
+    tags: ['fin de semana', 'días de descanso', 'sábado y domingo', 'descanso', 'weekend', 'days off', 'saturday and sunday'],
+    // The counterpart of calendar-workday's briefcase: a sofa from the front, standing on the bottom
+    // edge like the cake. Its arms and seat are one line (the arms 3 wide, so their slit holds at
+    // bold), and its back rises behind them, 2.85 under the header. In the badge's place the sofa
+    // read as a basket
+    d: cal(
+      roundline([[6, 21], [6, 15.6], [9, 15.6], [9, 18.15], [15, 18.15], [15, 15.6], [18, 15.6], [18, 21]], [0, 1.45, 1.45, 0.5, 0.5, 1.45, 1.45, 0]),
+      roundline([[7.5, 15.6], [7.5, 12.6], [16.5, 12.6], [16.5, 15.6]], [0, 1.5, 1.5, 0]),
+    ),
+  },
   'shift-open': {
     tags: ['turno abierto', 'turno disponible', 'sin asignar', 'cubrir turno', 'open shift', 'unassigned shift', 'available shift'],
     // The shift nobody has taken: an empty slot (edicion's dashed selection, as schedules draw an open

@@ -1149,12 +1149,13 @@ const icons = {
   'flexible-hours': {
     tags: ['horario flexible', 'flexibilidad de horario', 'jornada flexible', 'flexible hours', 'flextime'],
     // A clock and, around its top, an arc arrow with a head at each end: its hours move either way. The
-    // arc stands 4.75 out from the face, so the heads' inner arms keep 3 from it
+    // arc stands 4.75 out from the face, so the heads' inner arms keep 3 from it; the long hand ends 2.85
+    // from the face
     d: (() => {
       const c = [12, 14.5];
       const a = arc(...c, 9.75, 210, 330);
       const t0 = (210 * Math.PI) / 180;
-      return [circ(...c, 5), line([12, 11.65], c, [13.6, 15.4]), a.d, head(a.end, a.tangent, 2.75), head(polar(...c, 9.75, 210), [Math.sin(t0), -Math.cos(t0)], 2.75)];
+      return [circ(...c, 5), line([12, 12.35], c, [13.6, 15.4]), a.d, head(a.end, a.tangent, 2.75), head(polar(...c, 9.75, 210), [Math.sin(t0), -Math.cos(t0)], 2.75)];
     })(),
   },
   'meal-voucher': {

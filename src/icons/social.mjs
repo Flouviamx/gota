@@ -1081,6 +1081,14 @@ const icons = {
       return glyph(d, knockOf(...d));
     })(),
   },
+  'post-carousel': {
+    tags: ['carrusel', 'varias fotos', 'deslizar', 'publicación de fotos', 'carousel post', 'multiple photos', 'swipe'],
+    // The post whose media swipes: the media block moves up to 3 under the name and the carousel's
+    // three page dots sit under it (calendario's day dots, 3.5 apart), 2.85 from the bottom edge.
+    // The media between the slivers of the next slides (navegacion's view-carousel) read as "101",
+    // and two stacked squares in the corner as a copy
+    d: [CARD, AVATAR, NAME, sq(6.25, 10.75, 11.5, 4.25, 1.5), dot(8.5, 17.9, 0.3), dot(12, 17.9, 0.3), dot(15.5, 17.9, 0.3)],
+  },
   'story-highlight': {
     tags: ['historias destacadas', 'destacados', 'guardar historia', 'perfil', 'story highlights', 'highlights', 'saved stories'],
     // story-ring's ring, a star kept in it where the person was
@@ -1196,6 +1204,7 @@ const FILL = {
   'qr-code-person': { solid: [0, 2, 4, 6, 7], cut: [1, 3, 5] },
   'people-nearby': { solid: [0], lines: [1, 2, 3, 4] },
   // Round 12
+  'post-carousel': { solid: [0], cut: [1, 2, 3, 4, 5, 6] },
   'story-highlight': { solid: [4], lines: [0, 1, 2, 3] },
   'friend-suggestions': { solid: [0, 3], cut: [1, 2, 4, 5] },
   'member-requests': { solid: [0, 3], lines: [1, 2, 4, 5, 6] },
@@ -1344,6 +1353,7 @@ const PARTS = {
   'qr-code-person': { finders: range(0, 5), person: [6, 7] },
   'people-nearby': { ground: [0] },
   // Round 12
+  'post-carousel': { card: [0], author: [1, 2], media: [3], pages: [4, 5, 6] },
   'story-highlight': { ring: [0, 1, 2, 3], star: [4] },
   'friend-suggestions': { cards: [0, 3], avatars: [1, 4], buttons: [2, 5] },
   'member-requests': { avatars: [0, 3], names: [1, 4], accept: [2], decline: [5, 6] },
@@ -1364,7 +1374,7 @@ const variants = (names, v) => {
   for (const name of names) icons[name].variants = { ...icons[name].variants, ...v };
 };
 // The square card is already the square enclosure (as Núcleo's project): no square around it
-variants([...POSTS, 'post-text', 'post-audio', 'fact-check', 'link-preview', 'profile', 'review', 'review-edit', 'collection', 'qr-code-person', 'review-reply'], { square: false });
+variants([...POSTS, 'post-text', 'post-audio', 'fact-check', 'link-preview', 'profile', 'review', 'review-edit', 'collection', 'qr-code-person', 'review-reply', 'post-carousel'], { square: false });
 // Already in a circle
 variants(['story-ring', 'community', 'story-highlight'], { circle: false });
 // No slashed variant on a badge (the slash would cut through it) nor on loose lines
@@ -1399,5 +1409,7 @@ icons['eye-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25
 icons['person-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
 icons['story-highlight'].motion = { effect: 'spin', parts: ['ring'], origin: [12, 12] };
 icons['review-reply'].motion = { effect: 'slide', parts: ['badge'], vector: [-1.5, 0] };
+// The carousel's media swipes to the next photo
+icons['post-carousel'].motion = { effect: 'slide', parts: ['media'], vector: [-1, 0] };
 
 export default { category: 'social', label: 'Social y comunidad', icons };

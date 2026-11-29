@@ -2,6 +2,7 @@
 // tools, marks, layers and selection. Everything is computed with engine/geometry.mjs; see DESIGN.md.
 import { arc, badge, circ, dot, drop, f, flipPath, head, line, polar, rot, roundpoly, sq } from '../../engine/geometry.mjs';
 import { snap, transform } from '../../engine/variants.mjs';
+import nucleo from './nucleo.mjs';
 
 // ── Local helpers ─────────────────────────────────────────────────────────────────────────
 const xy = ([x, y]) => `${f(x)} ${f(y)}`;
@@ -1026,6 +1027,103 @@ const PEN_NIB = (() => {
     T(vl(12, 3.55, 9.75)),
     sq(8.5 * 0.75 - 1.75, 19 * 0.75 + 0.69, 7 * 0.75, 2.5, 0.75),
   ];
+})();
+
+// ── Round 12 helpers ──
+// Justify (flex justify-content): two items of a row, gap-horizontal's narrow cards (3.5 × 11.5),
+// packed 3 apart against what they justify to: the start edge (a bar), the center line (a bar between
+// them) or both edges (space between). At the start the far side stays empty: that is the free space.
+const jItem = (x) => box(x, 6.25, 3.5, 11.5, 1.25);
+const jBar = (x) => vl(x, 3.25, 20.75);
+const JUSTIFY = {
+  start: [jBar(2.75), jItem(5.75), jItem(12.25)],
+  end: [jBar(21.25), jItem(8.25), jItem(14.75)],
+  center: [jBar(12), jItem(5.25), jItem(15.25)],
+  between: [jBar(2.75), jBar(21.25), jItem(5.75), jItem(14.75)],
+};
+
+// Padding and margin per side: the box of `padding` or `margin` and only the side (or both sides of an
+// axis) of its dotted outline that applies, as border-* keeps only its sides. Padding keeps the dots of
+// its own outline on that side; margin's run along the frame's edge as wide as the box, four of them as
+// padding's (its own corners, round and square, bent the row).
+const AXES = { top: ['top'], right: ['right'], bottom: ['bottom'], left: ['left'], horizontal: ['left', 'right'], vertical: ['top', 'bottom'] };
+const PADDING_DOTS = dotted(track([[6.25, 6.25], [17.75, 6.25], [17.75, 17.75], [6.25, 17.75]], 1, true));
+/** The center of a dot() path (it starts at its left end). */
+const dotCenter = (d) => {
+  const [x, y] = d.slice(1).split(/[\sA]/).map(Number);
+  return [x + 0.3, y];
+};
+const PADDING_SIDE = { top: ([, y]) => y < 7, bottom: ([, y]) => y > 17, left: ([x]) => x < 7, right: ([x]) => x > 17 };
+const paddingDots = (sides) => PADDING_DOTS.filter((d) => sides.some((s) => PADDING_SIDE[s](dotCenter(d))));
+const MARGIN_ROW = [6.25, 10.08, 13.92, 17.75];
+const MARGIN_AT = { top: (t) => [t, 3.25], bottom: (t) => [t, 20.75], left: (t) => [3.25, t], right: (t) => [20.75, t] };
+const marginDots = (sides) => sides.flatMap((s) => MARGIN_ROW.map((t) => dot(...MARGIN_AT[s](t), 0.3)));
+
+// save's floppy with archivos/save-clock's label, 4.75 tall: the badge's clearance cuts it the same at
+// every weight (save's, 5 tall, came out of it differently at light and at bold).
+const SAVE = [box(3.25, 3.25, 17.5, 17.5, 3.5), rpath([[9, 3.25], [9, 8], [15, 8], [15, 3.25]], [0, 1.25, 1.25, 0]), sq(7.75, 12.75, 8.5, 4.75, 1.5)];
+
+// Outline text: the T as the outline of its block, font-weight's heavy T at full size (bar 5.5 tall, stem
+// 7 wide). Square nodes on its corners, the vector points, made it a bone at 18 px.
+const TEXT_OUTLINE = rpath([[3.75, 4.25], [20.25, 4.25], [20.25, 9.75], [15.5, 9.75], [15.5, 20.25], [8.5, 20.25], [8.5, 9.75], [3.75, 9.75]], [1.5, 1.5, 1.25, 0.75, 1.25, 1.25, 0.75, 1.25], { closed: true });
+
+// Word spacing: paragraph-spacing's lines of text, the middle one split into two words with a double
+// arrow in the space between them, 3 clear of each (letter-spacing's heads, 6.5 apart so their arms
+// keep 3 between them).
+const WORD_SPACING = [hl(2.75, 21.25, 5.5), hl(2.75, 5.75, 12), hl(18.25, 21.25, 12), hl(2.75, 21.25, 18.5), hl(8.75, 15.25, 12), head([8.75, 12], [-1, 0], 2.5), head([15.25, 12], [1, 0], 2.5)];
+
+// Variable-width stroke: an S that rises left to right, its width swelling from a point at each end
+// to 5.5 in the middle (a width profile), drawn as its own outline: one smooth closed curve through
+// both edges.
+const STROKE_VARIABLE = (() => {
+  const P = [[3.5, 16.75], [9.25, 5], [14.75, 19], [20.5, 7.25]];
+  const at = (t) => cubicAt(P, t);
+  const tan = (t) => unit([0, 1].map((k) => 3 * (1 - t) ** 2 * (P[1][k] - P[0][k]) + 6 * (1 - t) * t * (P[2][k] - P[1][k]) + 3 * t * t * (P[3][k] - P[2][k])));
+  const n = 12;
+  const side = (s) => Array.from({ length: n - 1 }, (_, i) => {
+    const t = (i + 1) / n;
+    const [dx, dy] = tan(t);
+    return add(at(t), [-dy, dx], s * 2.75 * Math.sin(Math.PI * t));
+  });
+  const pts = [at(0), ...side(1), at(1), ...side(-1).reverse()];
+  const m = pts.length;
+  const q = (i) => pts[(i + m) % m];
+  let d = `M${xy(pts[0])}`;
+  for (let i = 0; i < m; i++) {
+    const [p0, p1, p2, p3] = [q(i - 1), q(i), q(i + 1), q(i + 2)];
+    d += `C${xy([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6])} ${xy([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6])} ${xy(p2)}`;
+  }
+  return `${d}Z`;
+})();
+
+// Freeform layout: three cards of different sizes placed where they fall, no edge or gap shared (the
+// auto-layout cards lined up, tidy-up's in a grid), 3 or more apart.
+const FREEFORM = [box(3.25, 5, 7, 5, 1.75), box(13.5, 3.25, 7.25, 8, 2), box(7.25, 14.25, 7.75, 6.5, 1.75)];
+
+// Polygonal lasso: lasso's rope from a polygon of straight clicks, dashed at its corners (a dash on
+// each corner, the gaps at the middle of each side, as long as lasso's): its corners tell it apart.
+const LASSO_POLYGON = (() => {
+  const pts = [[6.75, 12.75], [4.25, 6], [12.5, 3.25], [20.75, 5.75], [17.75, 14.25]];
+  const tr = track(pts, 1, true);
+  // The middle of each side (a straight piece) and each corner (an arc), along the track
+  const sides = tr.filter((p) => p.kind === 'L').map((p) => p.s + p.len / 2);
+  const gap = 3.25;
+  // The rope leaves the middle of the first corner's arc (the first click), where lasso's leaves its loop
+  const first = tr.filter((p) => p.kind === 'A').at(-1);
+  const knot = along(first, first.len / 2);
+  const dashes = sides.map((s, i) => stretch(tr, s + gap / 2, (sides[i + 1] ?? sides[0] + tr.total) - gap / 2));
+  return { dashes, knot };
+})();
+
+// Rotate text: rotate-left with the set's capital A in place of the piece (7 × 11, its bar at the same
+// height as text-larger's), turned 45° the way the arrow goes, 3.5 clear of the arc. A turned T read as
+// a hammer.
+const TEXT_ROTATE = (() => {
+  const c = [15.75, 14.75];
+  const R = (x, y) => rot([c[0] + x, c[1] + y], c, -45);
+  const [, arrow, tip] = rotateIcon(false);
+  const k = 3.5 * (3.25 / 11);
+  return [line(R(-3.5, 5.5), R(0, -5.5), R(3.5, 5.5)), line(R(-3.5 + k, 2.25), R(3.5 - k, 2.25)), arrow, tip];
 })();
 
 const icons = {
@@ -2193,6 +2291,135 @@ const icons = {
     // middle of a line read as a toggle or a slider.
     d: [hl(3.25, 20.75, 5.25), hl(3.25, 7.25, 12), sq(10.25, 9.75, 10.5, 4.5, 1.25), hl(3.25, 15.25, 18.75)],
   },
+
+  // ── Round 12: layout, spacing and the states families were missing ──
+  'justify-start': {
+    tags: ['justificar al inicio', 'agrupar al inicio', 'flexbox', 'justify start', 'pack start', 'justify content'],
+    d: JUSTIFY.start,
+  },
+  'justify-center': {
+    tags: ['justificar al centro', 'agrupar al centro', 'flexbox', 'justify center', 'pack center', 'justify content'],
+    d: JUSTIFY.center,
+  },
+  'justify-end': {
+    tags: ['justificar al final', 'agrupar al final', 'flexbox', 'justify end', 'pack end', 'justify content'],
+    d: JUSTIFY.end,
+  },
+  'justify-between': {
+    tags: ['espacio entre', 'repartir a los extremos', 'flexbox', 'space between', 'justify between', 'justify content'],
+    d: JUSTIFY.between,
+  },
+  'padding-top': {
+    tags: ['relleno superior', 'espaciado interior arriba', 'padding', 'top padding', 'padding top'],
+    d: [box(3.25, 3.25, 17.5, 17.5, 4), ...paddingDots(AXES.top)],
+  },
+  'padding-right': {
+    tags: ['relleno derecho', 'espaciado interior a la derecha', 'padding', 'right padding', 'padding right'],
+    d: [box(3.25, 3.25, 17.5, 17.5, 4), ...paddingDots(AXES.right)],
+  },
+  'padding-bottom': {
+    tags: ['relleno inferior', 'espaciado interior abajo', 'padding', 'bottom padding', 'padding bottom'],
+    d: [box(3.25, 3.25, 17.5, 17.5, 4), ...paddingDots(AXES.bottom)],
+  },
+  'padding-left': {
+    tags: ['relleno izquierdo', 'espaciado interior a la izquierda', 'padding', 'left padding', 'padding left'],
+    d: [box(3.25, 3.25, 17.5, 17.5, 4), ...paddingDots(AXES.left)],
+  },
+  'padding-horizontal': {
+    tags: ['relleno horizontal', 'relleno a los lados', 'padding', 'horizontal padding', 'padding x'],
+    d: [box(3.25, 3.25, 17.5, 17.5, 4), ...paddingDots(AXES.horizontal)],
+  },
+  'padding-vertical': {
+    tags: ['relleno vertical', 'relleno arriba y abajo', 'padding', 'vertical padding', 'padding y'],
+    d: [box(3.25, 3.25, 17.5, 17.5, 4), ...paddingDots(AXES.vertical)],
+  },
+  'margin-top': {
+    tags: ['margen superior', 'margen arriba', 'margin', 'top margin', 'margin top'],
+    d: [box(6.25, 6.25, 11.5, 11.5, 2), ...marginDots(AXES.top)],
+  },
+  'margin-right': {
+    tags: ['margen derecho', 'margen a la derecha', 'margin', 'right margin', 'margin right'],
+    d: [box(6.25, 6.25, 11.5, 11.5, 2), ...marginDots(AXES.right)],
+  },
+  'margin-bottom': {
+    tags: ['margen inferior', 'margen abajo', 'margin', 'bottom margin', 'margin bottom'],
+    d: [box(6.25, 6.25, 11.5, 11.5, 2), ...marginDots(AXES.bottom)],
+  },
+  'margin-left': {
+    tags: ['margen izquierdo', 'margen a la izquierda', 'margin', 'left margin', 'margin left'],
+    d: [box(6.25, 6.25, 11.5, 11.5, 2), ...marginDots(AXES.left)],
+  },
+  'margin-horizontal': {
+    tags: ['margen horizontal', 'márgenes laterales', 'margin', 'horizontal margin', 'margin x'],
+    d: [box(6.25, 6.25, 11.5, 11.5, 2), ...marginDots(AXES.horizontal)],
+  },
+  'margin-vertical': {
+    tags: ['margen vertical', 'margen arriba y abajo', 'margin', 'vertical margin', 'margin y'],
+    d: [box(6.25, 6.25, 11.5, 11.5, 2), ...marginDots(AXES.vertical)],
+  },
+  'layers-plus': {
+    tags: ['nueva capa', 'agregar capa', 'capas', 'new layer', 'add layer'],
+    // núcleo's layers; the upper edge's right arm ends well inside the badge's clearance (at its tip, 6.36
+    // from the badge, it peeked out of it as a sliver).
+    d: ['M2.75 12.3 12 16.95L19.4 13.23', ...nucleo.icons.layers.d.slice(1)],
+    badge: badge('plus'),
+  },
+  'list-minus': {
+    tags: ['quitar de la lista', 'eliminar elemento', 'lista', 'remove from list', 'remove item'],
+    // list-plus's lines and a minus badge: a lone minus beside the short line read as a dashed line. The
+    // middle line ends well inside the badge's clearance (at 20.25 its cap peeked out of it).
+    d: [hl(3.75, 20.25, 6), hl(3.75, 17, 12), hl(3.75, 10.5, 18)],
+    badge: badge('minus'),
+  },
+  'star-plus': {
+    tags: ['agregar a favoritos', 'marcar favorito', 'estrella', 'add to favorites', 'add star'],
+    d: [STAR],
+    badge: badge('plus'),
+  },
+  'star-minus': {
+    tags: ['quitar de favoritos', 'desmarcar favorito', 'estrella', 'remove from favorites', 'unstar'],
+    d: [STAR],
+    badge: badge('minus'),
+  },
+  'save-check': {
+    tags: ['guardado', 'cambios guardados', 'disquete', 'saved', 'all changes saved'],
+    d: SAVE,
+    badge: badge('check'),
+  },
+  'paste-text': {
+    tags: ['pegar como texto', 'pegar sin formato', 'texto sin formato', 'paste as plain text', 'paste without formatting'],
+    // paste's clipboard holding the text icon's T, at text-box's size.
+    d: [...CLIP, hl(8.25, 15.75, 10.5), vl(12, 10.5, 17.5)],
+  },
+  'text-outline': {
+    tags: ['contornear texto', 'crear contornos', 'texto a vector', 'create outlines', 'outline text'],
+    d: [TEXT_OUTLINE],
+  },
+  'word-spacing': {
+    tags: ['espaciado entre palabras', 'espacio entre palabras', 'tipografía', 'word spacing', 'space between words'],
+    d: WORD_SPACING,
+  },
+  'stroke-variable': {
+    tags: ['trazo variable', 'perfil de ancho', 'grosor variable', 'variable width stroke', 'width profile'],
+    d: [STROKE_VARIABLE],
+  },
+  'layout-freeform': {
+    tags: ['diseño libre', 'posición absoluta', 'sin diseño automático', 'freeform layout', 'absolute position'],
+    d: FREEFORM,
+  },
+  'table-x': {
+    tags: ['eliminar tabla', 'borrar tabla', 'quitar tabla', 'delete table', 'remove table'],
+    d: TABLE,
+    badge: badge('x'),
+  },
+  'lasso-polygon': {
+    tags: ['lazo poligonal', 'selección poligonal', 'seleccionar con clics', 'polygonal lasso', 'polygon select'],
+    d: [...LASSO_POLYGON.dashes, `M${xy(LASSO_POLYGON.knot)}C5.25 15.25 4 17 4 18.5C4 20.25 5.5 21 7.5 21`],
+  },
+  'text-rotate': {
+    tags: ['girar texto', 'rotación de texto', 'texto inclinado', 'rotate text', 'text rotation', 'text angle'],
+    d: TEXT_ROTATE,
+  },
 };
 
 // ── Fill (DESIGN.md › Fill), by index into d: `solid` is filled (and keeps its stroke; closed shapes
@@ -2310,6 +2537,18 @@ const FILL = {
   'replace': { solid: [0, 1], wire: [2, 3] },
   'replace-all': { solid: [1, 3], lines: [0, 2, 4, 5] },
   'redact': { solid: [2], lines: [0, 1, 3] },
+  // Round 12
+  'justify-start': { solid: [1, 2], lines: [0] },
+  'justify-center': { solid: [1, 2], lines: [0] },
+  'justify-end': { solid: [1, 2], lines: [0] },
+  'justify-between': { solid: [2, 3], lines: [0, 1] },
+  ...Object.fromEntries(Object.keys(AXES).flatMap((s) => [[`padding-${s}`, { solid: [0], cut: after(`padding-${s}`) }], [`margin-${s}`, { solid: [0], lines: after(`margin-${s}`) }]])),
+  'layers-plus': { solid: [2], lines: [0, 1] },
+  'star-plus': { solid: [0] },
+  'star-minus': { solid: [0] },
+  'stroke-variable': { solid: [0] },
+  'text-outline': { solid: [0] },
+  'layout-freeform': { solid: [0, 1, 2] },
 };
 for (const [name, spec] of Object.entries(FILL)) {
   const pick = (ix) => ix.map((i) => icons[name].d[i]);
@@ -2410,6 +2649,11 @@ for (const [name, spec] of Object.entries(FILL)) {
   icons['border-outer'].fill = { solid: [d('border-outer')[0]], cut: d('border-outer').slice(1) };
   // Save all: save's fill on the front disk (the shutter cut from its top edge); the back one stays a line.
   icons['save-all'].fill = { solid: [d('save-all')[1]], lines: [d('save-all')[0]], cut: [rpath([[11.25, 5], [11.25, 10.25], [16.25, 10.25], [16.25, 5]], [0, 1, 1, 0]), d('save-all')[3]] };
+  // ── Round 12 ──
+  // Their families' fills: paste's clipboard with its text knocked out, save's floppy, table-plus's table
+  icons['paste-text'].fill = { solid: CLIP_SOLID, cut: [clipCut, ...d('paste-text').slice(2)] };
+  icons['save-check'].fill = { solid: [SAVE[0]], cut: [rpath([[9, 1.5], [9, 8], [15, 8], [15, 1.5]], [0, 1.25, 1.25, 0]), SAVE[2]] };
+  icons['table-x'].fill = icons['table-plus'].fill;
 }
 // Open lines only: letters, lines of text, arrows, dashes and freehand strokes.
 for (const icon of Object.values(icons)) if (icon.fill === undefined) icon.fill = false;
@@ -2527,6 +2771,15 @@ icons['text-smaller'].small = sharp([...A_BIG, point([17.25, 6.75], [0, 1], 2)])
   const inner = square(PX.slice(1, 5));
   const frame = snap(icons.padding.d[0]);
   icons.padding.small = { d: [frame, ...inner.map((p) => circ(...p, 0.1))], fill: { solid: [frame], cut: inner.map((p) => circ(...p, 0.35)) } };
+  // Round 12: per side, the same pixel dots of the sides that apply (margin's as wide as its box)
+  const pick = (pts, [lo, hi], sides) => pts.filter(([x, y]) => sides.some((s) => ({ top: y === lo, bottom: y === hi, left: x === lo, right: x === hi })[s]));
+  const across = ([x, y]) => [x, y].some((v) => v > 3.75 && v < 18.75);
+  for (const [axis, sides] of Object.entries(AXES)) {
+    const pd = pick(inner, [6.75, 15.75], sides);
+    icons[`padding-${axis}`].small = { d: [frame, ...pd.map((p) => circ(...p, 0.1))], fill: { solid: [frame], cut: pd.map((p) => circ(...p, 0.35)) } };
+    const md = pick(outer, [3.75, 18.75], sides).filter(across);
+    icons[`margin-${axis}`].small = { d: [boxIn, ...md.map((p) => circ(...p, 0.1))], fill: { solid: [boxIn], lines: md.map((p) => circ(...p, 0.1)) } };
+  }
 }
 
 // ── Mirroring (DESIGN.md › Mirroring): lines of text and indented lists, pencils and anything that deletes backward ──
@@ -2540,6 +2793,8 @@ for (const name of [
   'paragraph-spacing', 'text-truncate', 'text-select', 'drop-cap', 'indent-first-line', 'indent-hanging', 'list-nested', 'callout', 'toggle-list', 'redact',
   'table-of-contents', 'document-outline', 'image-wrap', 'figure-caption', 'comment-inline', 'track-changes', 'change-accept', 'change-reject', 'spell-check', 'word-count',
   'replace', 'replace-all',
+  // Round 12: packing toward the start or the end, and a list.
+  'justify-start', 'justify-end', 'list-minus',
 ])
   icons[name].mirror = true;
 
@@ -2678,6 +2933,25 @@ const PARTS = {
   'replace-all': { from: [0, 1], to: [2, 3], arrow: [4, 5] },
   'save-all': { back: [0], disk: [1, 2, 3] },
   'redact': { text: [0, 1, 3], redaction: [2] },
+  // Round 12
+  'justify-start': { edge: [0], items: [1, 2] },
+  'justify-end': { edge: [0], items: [1, 2] },
+  'justify-center': { axis: [0], items: [1, 2] },
+  'justify-between': { edges: [0, 1], items: [2, 3] },
+  ...Object.fromEntries(Object.keys(AXES).flatMap((s) => [[`padding-${s}`, { frame: [0], padding: after(`padding-${s}`) }], [`margin-${s}`, { box: [0], margin: after(`margin-${s}`) }]])),
+  'layers-plus': { layers: [0, 1, 2] },
+  'list-minus': { lines: [0, 1, 2] },
+  'star-plus': { body: [0] },
+  'star-minus': { body: [0] },
+  'save-check': { body: [0], shutter: [1], label: [2] },
+  'paste-text': { board: [0], clip: [1], text: [2, 3] },
+  'text-outline': { letter: [0] },
+  'word-spacing': { text: [0, 1, 2, 3], measure: [4, 5, 6] },
+  'stroke-variable': { stroke: [0] },
+  'layout-freeform': { items: [0, 1, 2] },
+  'table-x': { table: [0, 1, 2] },
+  'lasso-polygon': { selection: [0, 1, 2, 3, 4], rope: [5] },
+  'text-rotate': { text: [0, 1], arrow: [2, 3] },
 };
 for (const [name, parts] of Object.entries(PARTS)) icons[name].parts = parts;
 // Stroke alignment: the stroke's band and the dashed path (as many dashes as the path's length takes).
@@ -2730,6 +3004,9 @@ icons.blur.motion = { effect: 'beat', parts: ['blur'], origin: [12, 12] };
 icons['text-auto-width'].motion = { effect: 'beat', parts: ['arrows'], origin: [12, 12] };
 icons['text-auto-height'].motion = { effect: 'slide', parts: ['arrow'], vector: [0, 1.25] };
 icons['text-vertical'].motion = { effect: 'slide', parts: ['arrow'], vector: [0, 1.25] };
+// Round 12
+icons['text-rotate'].motion = { effect: 'wiggle', parts: ['text'], origin: [16, 15] };
+icons['star-plus'].motion = { effect: 'beat', parts: ['body'], origin: [12, 12.4] };
 
 // ── Automatic variants (DESIGN.md › Automatic variants) ──
 const off = (names, v) => {
@@ -2758,5 +3035,8 @@ off(
   ['pencil-off', 'eye-closed', 'unlink', 'deselect', 'selection', 'strikethrough', 'format-clear', 'align-left', 'align-center', 'align-right', 'align-justify', 'list-bullets', 'list-numbers', 'list-checks', 'list-plus', 'indent-increase', 'indent-decrease', 'line-spacing', 'text-wrap', 'text-columns', 'text-quote'],
   { slash: false },
 );
+// Round 12: padding and margin per side are framed like theirs; a list and lines of text, as above.
+off(Object.keys(AXES).flatMap((s) => [`padding-${s}`, `margin-${s}`]), { square: false });
+off(['list-minus', 'word-spacing'], { slash: false });
 
 export default { category: 'edicion', label: 'Edición y texto', icons };

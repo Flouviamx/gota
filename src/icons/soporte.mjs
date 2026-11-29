@@ -9,7 +9,7 @@
 // books, dispositivos' smartphone, lugares' map pin and sistema's wrench. A state of a ticket is a status badge on the
 // whole ticket; a piece that sits on top of another (a wrench over a phone, the headset over a
 // head, a paper tab in front of its dispenser) is a custom badge the engine clears, never a hand cut.
-import { arc, badge, circ, dot, drop, f, head, line, polar, roundpoly, sq, turnPath } from '../../engine/geometry.mjs';
+import { arc, badge, circ, dot, drop, f, flipPath, head, line, polar, roundpoly, sq, turnPath } from '../../engine/geometry.mjs';
 import { snapper, transform } from '../../engine/variants.mjs';
 import archivos from './archivos.mjs';
 import dispositivos from './dispositivos.mjs';
@@ -434,7 +434,9 @@ add('status-page', ['página de estado', 'estado del servicio', 'disponibilidad'
 // The ticket's remaining states, the status page's incident and the SLA met, each on its family's base
 add('ticket-x', ['ticket cerrado', 'caso cancelado', 'sin solución', 'closed ticket', 'canceled ticket'], TICKET_B, { badge: badge('x') });
 add('ticket-minus', ['quitar boleto', 'eliminar ticket', 'menos boletos', 'remove ticket', 'ticket minus'], TICKET_B, { badge: badge('minus') });
-add('ticket-search', ['buscar ticket', 'buscar caso', 'filtrar cola', 'find ticket', 'search tickets'], TICKET_B, { badge: badge('search') });
+// The magnifier is a glyph (no disc): where its clearance meets the right notch, the cut end changed
+// its shape with the weight; 0.25 to the left the notch is cut cleanly at every weight
+add('ticket-search', ['buscar ticket', 'buscar caso', 'filtrar cola', 'find ticket', 'search tickets'], TICKET_B.map((d) => move(d, 1, [12, 12], -0.25)), { badge: badge('search') });
 add('sla-check', ['sla cumplido', 'a tiempo', 'dentro del plazo', 'sla met', 'on time'], [SHIELD, SLA_HANDS], { badge: badge('check') });
 // The status page with the engine's alert: the badge takes the status dots and the rows' ends, the
 // alert is the page's status now
@@ -462,11 +464,12 @@ add('laptop-repair', ['reparar laptop', 'servicio técnico', 'reparación de com
 });
 // Appliance and field repairs: the object at 0.75 low on the left (bienes-raices' washer, vehiculos'
 // van) and the wrench at its top right, in front of its corner, its handle reaching onto it. The washer
-// goes without the knob on its panel, which the handle would leave a stub of
+// goes without the knob on its panel, which the handle would leave a stub of, and with its door a little
+// smaller, so at 0.75 the door keeps 2.4 from the panel and the floor (it merged with the floor at bold)
 const WASHER = [
   'M13.65 2.75c1.96 0 2.94 0 3.69 0.38a3.5 3.5 0 0 1 1.53 1.53c0.38 0.75 0.38 1.73 0.38 3.69L19.25 21.25L10.35 21.25c-1.96 0 -2.94 0 -3.69 -0.38a3.5 3.5 0 0 1 -1.53 -1.53c-0.38 -0.75 -0.38 -1.73 -0.38 -3.69L4.75 8.35c0 -1.96 0 -2.94 0.38 -3.69a3.5 3.5 0 0 1 1.53 -1.53c0.75 -0.38 1.73 -0.38 3.69 -0.38Z',
   line([4.75, 8.75], [19.25, 8.75]),
-  circ(12, 15.25, 3.5),
+  circ(12, 15, 3),
 ].map((d) => move(d, 0.75, [4.75, 21.25], -2));
 const CORNER_WRENCH = wrenchAt(18.25, 6.5);
 add('appliance-repair', ['reparación de electrodomésticos', 'servicio a lavadoras', 'técnico de línea blanca', 'appliance repair', 'appliance service'], WASHER, {
@@ -481,8 +484,11 @@ const COMPLAINT_MARK = (() => {
 })();
 add('complaint-book', ['libro de reclamaciones', 'hoja de reclamaciones', 'registro de quejas', 'complaints book', 'complaint register'], GUIDE, { badge: COMPLAINT_MARK });
 // Field service: vehiculos' van at 0.75, low on the left, and the wrench at its top right, as the
-// appliance's; the van without its door seam, which the wrench's clearance left a stub of
-const VAN = vehiculos.icons.van.d.slice(0, 5).map((d) => move(d, 0.75, [2.5, 19], 0, 2.25));
+// appliance's; the van without its door seam, which the wrench's clearance left a stub of. It faces
+// left, so the wrench takes the cargo box's plain corner and the cab keeps its windshield (facing right,
+// the wrench took the cab and left stubs of its window at some weights)
+const vanAt = (d) => move(flipPath(d), 0.75, [2.5, 19], 0, 2.25);
+const VAN = vehiculos.icons.van.d.slice(0, 5).map(vanAt);
 add('field-service', ['servicio en sitio', 'técnico a domicilio', 'visita técnica', 'field service', 'on-site service', 'service van'], VAN, {
   badge: own([CORNER_WRENCH], CORNER_WRENCH),
 });
@@ -537,8 +543,8 @@ for (const [name, spec] of Object.entries(FILL)) {
 // Made only of lines: the dashed bubble, the magnifier (as the core search and its family), the detour
 // and the ring arrow (as the core refresh)
 for (const name of ['internal-note', 'search-question', 'workaround', 'around-the-clock']) icons[name].fill = false;
-// The van filled as vehiculos fills it, at its size here
-icons['field-service'].fill = { solid: vehiculos.icons.van.fill.solid.map((d) => move(d, 0.75, [2.5, 19], 0, 2.25)), cut: vehiculos.icons.van.fill.cut.slice(0, 2).map((d) => move(d, 0.75, [2.5, 19], 0, 2.25)) };
+// The van filled as vehiculos fills it, at its size and facing here
+icons['field-service'].fill = { solid: vehiculos.icons.van.fill.solid.map(vanAt), cut: vehiculos.icons.van.fill.cut.slice(0, 2).map(vanAt) };
 
 // ── Named parts (DESIGN.md › Named parts) ─────────────────────────────────────────────────────
 const PARTS = {
@@ -615,7 +621,7 @@ const MOTION = {
   'laptop-repair': { effect: 'wiggle', parts: ['badge'], origin: [17.97, 10.88] },
   'appliance-repair': { effect: 'wiggle', parts: ['badge'], origin: [17.75, 6.25] },
   'complaint-book': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] },
-  'field-service': { effect: 'slide', vector: [2, 0] },
+  'field-service': { effect: 'slide', vector: [-2, 0] },
 };
 for (const [name, motion] of Object.entries(MOTION)) icons[name].motion = motion;
 

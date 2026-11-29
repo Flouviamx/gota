@@ -15,6 +15,7 @@ import archivos from './archivos.mjs';
 import bebidas from './bebidas.mjs';
 import comercio from './comercio.mjs';
 import datos from './datos.mjs';
+import edicion from './edicion.mjs';
 import lugares from './lugares.mjs';
 import nucleo from './nucleo.mjs';
 
@@ -967,6 +968,22 @@ const FLAME_B = transform(bebidas.icons['coffee-roast'].badge.d[0], 0.9, 17.5 * 
 addIcon('burn-rate', ['tasa de quema', 'gasto mensual', 'consumo de efectivo', 'burn rate', 'cash burn', 'runway'], NOTE_B, {
   badge: own([FLAME_B], FLAME_B, { solid: [FLAME_B] }),
 });
+// Cost cutting: the same banknote and edicion's scissors at 0.6, turned to cut up and to the left into
+// its lower right, a piece in front the engine clears the note around. At this size the blades simply
+// cross, as arte's cut line and ciencia's gene editing draw them (a knockout left pieces under 2)
+const SCISSORS_B = (() => {
+  const [eyeL, eyeR, bladeA, b1, b2] = edicion.icons.scissors.d;
+  const nums = (d) => d.match(/-?[\d.]+/g).map(Number);
+  const [ax, ay, tx, ty] = nums(bladeA);
+  const [bx, by] = nums(b1);
+  const [ex, ey] = nums(b2).slice(-2);
+  // The blades cross at x 12, on blade A
+  const X = [12, ay + ((12 - ax) / (tx - ax)) * (ty - ay)];
+  return [eyeL, eyeR, bladeA, line([bx, by], [ex, ey])].map((d) => place(turnPath(d, -45, X), 0.6, X, [15, 15]));
+})();
+addIcon('cost-cutting', ['recorte de costos', 'reducir gastos', 'ahorro', 'cost cutting', 'cost reduction', 'spending cuts'], NOTE_B, {
+  badge: own(SCISSORS_B, SCISSORS_B.join(''), { solid: SCISSORS_B.slice(0, 2), wire: SCISSORS_B.slice(2) }),
+});
 // Market share: the market as a pie drawn in dashes, and the company's share, 40 %, solid and pulled
 // out along its middle, its sides 3.4 from the pie's
 const SHARE = (() => {
@@ -976,16 +993,17 @@ const SHARE = (() => {
   const s = add(c, off);
   const slice = `M${P(s)}L${P(polar(...s, r, a0))}A${f(r)} ${f(r)} 0 0 1 ${P(polar(...s, r, a1))}Z`;
   const rest = `M${P(c)}L${P(polar(...c, r, a1))}A${f(r)} ${f(r)} 0 1 1 ${P(polar(...c, r, a0 + 360))}L${P(c)}`;
-  return [slice, ...run(rest, 9, 3)];
+  // Seven dashes: with nine, the ends on either side of the pie's corners stood 2.6 apart across them
+  return [slice, ...run(rest, 7, 3.25)];
 })();
 addIcon('market-share', ['cuota de mercado', 'participación de mercado', 'porción del mercado', 'market share', 'share of market', 'market position'], SHARE);
 // Purchase request: archivos' clipboard with a line of the request and comercio's cart, small, cut
 // out of its lower right (as logistica's packing list carries its parcel): the basket, the handle and
-// two wheels as dots
+// two wheels as dots, high enough that the wheels' discs stay in the live area
 const REQ_CART = (() => {
-  const basket = roundpoly([[13, 14.5], [14, 18.25], [21.25, 18.25], [21.25, 14.5]], [0, 0.9, 0, 0.9]);
-  const handle = rline([[11.5, 12.75], [12.5, 12.75], [13, 14.5]], [0, 0.6, 0]);
-  const wheels = [dot(15.5, 21.25), dot(19.75, 21.25)];
+  const basket = roundpoly([[13, 14.25], [14, 17.75], [21.25, 17.75], [21.25, 14.25]], [0, 0.9, 0, 0.9]);
+  const handle = rline([[11.5, 12.5], [12.5, 12.5], [13, 14.25]], [0, 0.6, 0]);
+  const wheels = [dot(15.5, 20.75), dot(19.75, 20.75)];
   return own([basket, handle, ...wheels], [basket, handle, ...wheels].join(''), { solid: [basket, ...wheels], wire: [handle] });
 })();
 addIcon('purchase-requisition', ['solicitud de compra', 'requisición', 'pedido interno', 'purchase requisition', 'purchase request', 'procurement'], [
@@ -1061,8 +1079,9 @@ const FILL = {
   acquisition: { solid: [0, 2], cut: [1, ...range(3, 10)], lines: [10, 11] },
   'spin-off': { solid: [0, 8], cut: [...range(1, 8), 9], lines: [10, 11] },
   'burn-rate': { solid: [0], cut: [1, 2, 3] },
+  'cost-cutting': { solid: [0], cut: [1, 2, 3] },
   // The share filled; the market stays dashed lines
-  'market-share': { solid: [0], lines: range(1, 10) },
+  'market-share': { solid: [0], lines: range(1, 8) },
   'value-proposition': { solid: [0, 2], cut: [1] },
 };
 for (const [name, spec] of Object.entries(FILL)) {
@@ -1149,7 +1168,8 @@ const PARTS = {
   'spin-off': { parent: range(0, 8), spun: [8, 9], arrow: [10, 11] },
   enterprise: { tower: [0, 3, 4, 5], wings: [1, 2, 6, 7, 8] },
   'burn-rate': { note: [0, 1, 2, 3] },
-  'market-share': { share: [0], market: range(1, 10) },
+  'cost-cutting': { note: [0, 1, 2, 3] },
+  'market-share': { share: [0], market: range(1, 8) },
   'purchase-requisition': { board: [0], clip: [1], line: [2] },
   'value-proposition': { gem: [0, 1], cuff: [2], hand: [3] },
 };
@@ -1200,6 +1220,7 @@ MOTION['handshake-heart'] = { effect: 'beat', parts: ['badge'], origin: [17.25, 
 MOTION.acquisition = { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] };
 MOTION['spin-off'] = { effect: 'slide', parts: ['arrow'], vector: [0, 1.5] };
 MOTION['burn-rate'] = { effect: 'beat', parts: ['badge'], origin: [17.25, 18] };
+MOTION['cost-cutting'] = { effect: 'wiggle', parts: ['badge'], origin: [15, 15] };
 MOTION['market-share'] = { effect: 'slide', parts: ['share'], vector: [1.45, -0.39] };
 MOTION['value-proposition'] = { effect: 'bounce', parts: ['gem'], vector: [0, -1.5] };
 for (const [name, m] of Object.entries(MOTION)) icons[name].motion = m;

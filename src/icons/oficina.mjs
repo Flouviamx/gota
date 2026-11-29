@@ -754,6 +754,9 @@ add('date-stamp', ['fechador', 'sello de fecha', 'recibido', 'date stamp', 'date
 // recurrence loop (calendar-repeat's racetrack and its one arrowhead) as a glyph badge in the
 // badge's circle, in the icon's style.
 add('task-clock', ['tarea con hora', 'recordatorio', 'vence a las', 'programada', 'task reminder', 'due time', 'scheduled task'], TASK, { badge: badge('clock') });
+// The room booked: meeting-room under the engine's check (the chair in the corner goes whole under
+// its clearance).
+add('meeting-room-check', ['sala reservada', 'reserva confirmada', 'sala de juntas', 'reservar sala', 'room booked', 'booking confirmed', 'meeting room'], icons['meeting-room'].d, { badge: badge('check') });
 {
   const [dx, dy] = [BC[0] - 12, BC[1] - 16.15];
   const loop = `M${pt([13.5 + 2 * Math.cos(-Math.PI / 3) + dx, 16.15 + 2 * Math.sin(-Math.PI / 3) + dy])}${arc(13.5 + dx, 16.15 + dy, 2, -60, 90).d.replace(/^M[^A]*/, '')}H${N(10.5 + dx)}${arc(10.5 + dx, 16.15 + dy, 2, 90, 270).d.replace(/^M[^A]*/, '')}H${N(12 + dx)}`;
@@ -887,6 +890,7 @@ const FILL = {
   'data-validation': { solid: [0], cut: [1, 2], lines: [3] },
   'ballpoint-pen': { solid: [0], wire: [1, 2] },
   'index-card': { solid: [0], cut: [1, 2, 3] },
+  'meeting-room-check': { solid: [0, 1, 2, 3, 4] },
 };
 // The spreadsheet's families share their fill: the strip or the card is filled, its dividers
 // knocked out, and the glyph beside it stays a line.
@@ -1014,6 +1018,7 @@ const PARTS = {
   'data-validation': { row: [0, 1, 2], mark: [3] },
   'ballpoint-pen': { body: [0], clip: [1], plunger: [2] },
   'index-card': { card: [0], heading: [1], lines: [2, 3] },
+  'meeting-room-check': { table: [0], chairs: [1, 2, 3, 4] },
 };
 const famPart = (names, spec) => {
   for (const n of names) PARTS[n] = spec;
@@ -1083,6 +1088,7 @@ const MOTION = {
   'task-clock': { effect: 'spin', parts: ['badge'], origin: BC },
   'task-recurring': { effect: 'spin', parts: ['badge'], origin: BC },
   'printer-plus': { effect: 'beat', parts: ['badge'], origin: BC },
+  'meeting-room-check': { effect: 'beat', parts: ['badge'], origin: BC },
   'decimal-increase': { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] },
   'decimal-decrease': { effect: 'slide', parts: ['arrow'], vector: [-1.5, 0] },
   'ballpoint-pen': { effect: 'wiggle', origin: [3.25, 20.75] },
