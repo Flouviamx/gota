@@ -2472,16 +2472,20 @@ add('sim-card-arrow-down', ['instalar esim', 'descargar plan', 'activar línea',
   sq(6.75, 6.25, 5.5, 5.5, 1.25),
   line([6.75, 9], [12.25, 9]),
 ], { badge: badge('arrow-down') });
-// Item tracker: pet-tracker's composition on a key ring: the round tag hangs from the ring on a
-// short link, and its signal goes out to both sides in two waves, concentric with the tag, 3 apart.
+// Item tracker: the round tag on its key ring, the ring up on the diagonal at its upper left on a
+// short link (2.5), and the signal going out ahead of it in two waves, concentric with the tag, 3
+// apart. Hung straight under the ring with a wave on each side, as pet-tracker's pod hangs from its
+// collar, the ring, the link and the tag stood up as a head, a neck and a body waving its arms.
 {
-  const [c, r] = [[12, 14.75], 4.25];
-  const waves = [-1, 1].flatMap((k) => [r + 3, r + 6].map((R) => arc(...c, R, k > 0 ? -28 : 152, k > 0 ? 28 : 208).d));
+  const [c, r, ring] = [[11, 13.5], 5, 2.25];
+  const u = [-Math.SQRT1_2, -Math.SQRT1_2];
+  const at = (k) => [c[0] + u[0] * k, c[1] + u[1] * k];
   add('tracker-tag', ['rastreador', 'localizador de llaves', 'etiqueta bluetooth', 'objetos perdidos', 'item tracker', 'bluetooth tag', 'key finder'], [
     circ(...c, r),
-    circ(12, 4.75, 2.5),
-    line([12, 7.25], [12, c[1] - r]),
-    ...waves,
+    circ(...at(r + 2.5 + ring), ring),
+    line(at(r), at(r + 2.5)),
+    arc(...c, r + 3, -40, 40).d,
+    arc(...c, r + 6, -35, 35).d,
   ]);
 }
 
@@ -2597,7 +2601,7 @@ const FILL = {
   'desktop-gear': { solid: [0], wire: [1, 2] },
   'captions-sparkle': { solid: [0], cut: [1, 2] },
   'sim-card-arrow-down': { solid: [0], cut: [1, 2] },
-  'tracker-tag': { solid: [0], wire: [1, 2], lines: [3, 4, 5, 6] },
+  'tracker-tag': { solid: [0], wire: [1, 2], lines: [3, 4] },
   'computer-tower': { solid: [0], cut: [1, 2, 3] },
   // The base is filled with the body, closed along its bottom edge
   'retro-computer': { solid: [0], close: [3], cut: [1, 2] },
@@ -2761,12 +2765,13 @@ const small = (name, d, fill, badge) => {
   icons[name].small = { d, ...(fill && { fill }), ...(badge && { badge }) };
 };
 const sdot = (x, y) => dot(x, y, 1);
-// Round 12, the item tracker: as mascotas' pet-tracker at 16 px, one wave a side (two ran together)
+// Round 12, the item tracker: the tag a ring of 7 pixels, the key ring one of 3 up on its diagonal
+// and the link between them on the pixel diagonal, touching both; one wave, a pixel clear of the tag
+// (snapped, the two waves ran into one bar and the small ring into a blot)
 {
-  const { d, fill } = icons['tracker-tag'];
-  const keep = [d[0], d[1], d[2], d[3], d[5]];
-  const sn = snapper(keep);
-  small('tracker-tag', keep.map(sn), { solid: [sn(fill.solid[0])], wire: fill.wire.map(sn), lines: [sn(d[3]), sn(d[5])] });
+  const g = (cx, cy) => [0.75 + 1.5 * cx, 0.75 + 1.5 * cy];
+  const d = [circ(...g(8, 9), 4.5), circ(...g(3, 3), 1.5), line(g(4, 4), g(6, 6)), arc(...g(8, 9), 7.5, -40, 40).d];
+  small('tracker-tag', d, { solid: [d[0]], wire: [d[1], d[2]], lines: [d[3]] });
 }
 {
   // Keyboard: two rows of three 2 px keys and the space bar, with 1 px between rows (the 0.3 dots
@@ -3195,7 +3200,7 @@ const parts = {
   'desktop-gear': { screen: [0], stand: [1, 2] },
   'captions-sparkle': { frame: [0], text: [1, 2] },
   'sim-card-arrow-down': { card: [0], chip: [1, 2] },
-  'tracker-tag': { tag: [0], ring: [1], link: [2], signal: [3, 4, 5, 6] },
+  'tracker-tag': { tag: [0], ring: [1], link: [2], signal: [3, 4] },
   'monitor-dual': { monitor: [0], stand: [1, 2] },
   'smart-display': { screen: [0] },
   'speaker-group': { speaker: [0, 1] },
@@ -3285,7 +3290,7 @@ icons['image-sparkle'].motion = { effect: 'beat', parts: ['badge'], origin: [19.
 icons['captions-sparkle'].motion = { effect: 'beat', parts: ['badge'], origin: [19.25, 5] };
 for (const name of ['desktop-gear', 'wifi-gear', 'wifi-sync']) icons[name].motion = { effect: 'spin', parts: ['badge'], origin: BC };
 icons['sim-card-arrow-down'].motion = { effect: 'bounce', parts: ['badge'], vector: [0, 1.5] };
-icons['tracker-tag'].motion = { effect: 'beat', parts: ['signal'], origin: [12, 14.75] };
+icons['tracker-tag'].motion = { effect: 'beat', parts: ['signal'], origin: [11, 13.5] };
 icons['fast-forward'].motion = { effect: 'slide', vector: [2, 0] };
 icons.rewind.motion = { effect: 'slide', vector: [-2, 0] };
 icons['skip-forward'].motion = { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] };

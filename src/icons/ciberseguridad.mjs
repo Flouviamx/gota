@@ -723,13 +723,14 @@ add('incident-response', ['respuesta a incidentes', 'emergencia', 'alarma', 'ate
 }
 // Bot detection: datos' robot head, smaller (11.5 × 9.5) up in the corner, under the engine's
 // magnifier, with its antenna and eyes at their own size: scaled down whole, its eyes and antenna
-// fell under 2 long and its antenna ring became a dot.
+// fell under 2 long and its antenna ring became a dot. The eyes stand 3 under the top edge (at 2.75
+// they ended short of it) and their foot 0.6 clear of the magnifier's clearance.
 add('bot-detection', ['detección de bots', 'tráfico automatizado', 'humano o bot', 'antibots', 'bot detection', 'bot management', 'bot traffic'], [
   sq(2.75, 8.25, 11.5, 9.5, 3, { square: ['br'] }),
   line([8.5, 8.25], [8.5, 5.75]),
   circ(8.5, 4.5, 1.25),
-  line([6.5, 11], [6.5, 13]),
-  line([10.5, 11], [10.5, 13]),
+  line([6.5, 11.25], [6.5, 13.25]),
+  line([10.5, 11.25], [10.5, 13.25]),
 ], { badge: badge('search') });
 // Key pair: two keys side by side, upright, as the core key draws one: the bow, the shaft and two
 // teeth to one side.

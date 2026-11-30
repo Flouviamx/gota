@@ -782,9 +782,10 @@ add('data-validation', ['validación de datos', 'regla de celda', 'valores permi
   line([8.25, 7.9], [10.75, 10.4], [15.75, 5.4]),
 ]));
 // Conditional formatting: the row strip, and above it the set's liquid drop (lugares' droplet, the
-// logomark's drop with its corner up), the color a rule pours on the cells.
+// logomark's drop with its corner up), the color a rule pours on the cells. Of r 3, 3 above the
+// strip: at 2.6 it read at 18 px as a ring, a candle's flame over a cake.
 {
-  const [c, r] = [[12, 7.9], 2.6];
+  const [c, r] = [[12, 7.5], 3];
   const drop = `M${pt(polar(...c, r, -45))}A${N(r)} ${N(r)} 0 1 1 ${pt(polar(...c, r, -135))}L${pt([c[0], c[1] - r * Math.SQRT2])}Z`;
   add('conditional-format', ['formato condicional', 'resaltar celdas', 'reglas de formato', 'escala de color', 'conditional formatting', 'highlight cells', 'color rules'], [...turned(strip(SY)), drop]);
 }
@@ -1161,14 +1162,16 @@ const small = (name, d, fill) => {
   const split = [pl([5, 5], [3, 7], [5, 9]), pl([9, 5], [11, 7], [9, 9])];
   for (const [name, arrows] of [['cell-merge', merge], ['cell-split', split]]) small(name, [...cells, ...arrows], { solid: [cells[0]], cut: [cells[1], ...arrows] });
 }
-// Conditional formatting: the strip of three cells and the drop above it, its sides through pixel
-// centers and its point on one (snapped, it was a smudge)
+// Conditional formatting: the strip of three cells and the drop above it in pixels, five wide: its
+// point on one pixel, its sides on the diagonals and its bottom three pixels (a ring of r 2.25 was a
+// gray smudge, and four wide it read as a pill). Validation: the strip and the check on the pixel
+// diagonals, two pixels down and three up, as the engine's pixel check (snapped, a gray zigzag).
 {
   const d = [...turned([{ box: [px(2), px(10), 16.5, 4.5, 1.2] }, pl([6, 10], [6, 13]), pl([9, 10], [9, 13])])];
-  const [c, r, tip] = [[12, 9], 2.25, [12, px(3)]];
-  const a = (Math.acos(r / (c[1] - tip[1])) * 180) / Math.PI;
-  d.push(`M${pt(tip)}L${pt(polar(...c, r, -90 + a))}${arc(...c, r, -90 + a, 270 - a).d.replace(/^M[^A]*/, '')}Z`);
+  d.push(roundpoly([g(7, 2), g(9, 4), g(9, 5), g(8, 6), g(6, 6), g(5, 5), g(5, 4)], [0.2, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]));
   small('conditional-format', d, { solid: [d[0], d[3]], cut: [d[1], d[2]] });
+  const v = [...d.slice(0, 3), pl([5, 4], [7, 6], [10, 3])];
+  small('data-validation', v, { solid: [v[0]], cut: [v[1], v[2]], lines: [v[3]] });
 }
 // More or fewer decimals: each zero a ring three pixels wide and six tall (columns and rows on pixel
 // centers), the point two pixels square on the zeros' last row, a pixel clear of them, and the arrow

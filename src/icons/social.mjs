@@ -1084,12 +1084,11 @@ const icons = {
   },
   'post-carousel': {
     tags: ['carrusel', 'varias fotos', 'deslizar', 'publicación de fotos', 'carousel post', 'multiple photos', 'swipe'],
-    // The post whose media swipes: the media block moves up to 3 under the name and the carousel's
-    // three page dots sit under it (calendario's day dots, 3.5 apart), 2.85 from the bottom edge.
-    // The media is 10 by 3.75, a little smaller than the post's: as wide, the dots took it past QA's
-    // 28 % ink. The media between the slivers of the next slides (navegacion's view-carousel) read as
-    // "101", and two stacked squares in the corner as a copy
-    d: [CARD, AVATAR, NAME, sq(7, 10.75, 10, 3.75, 1.5), dot(8.5, 17.9, 0.3), dot(12, 17.9, 0.3), dot(15.5, 17.9, 0.3)],
+    // The post whose media swipes: the media block, as wide as the post's, moves up to 3 under the
+    // name and the carousel's three page dots sit under it (calendario's day dots, 3.5 apart), 2.85
+    // from the bottom edge. The media between the slivers of the next slides (navegacion's
+    // view-carousel) read as "101", and two stacked squares in the corner as a copy
+    d: [CARD, AVATAR, NAME, sq(6.25, 10.75, 11.5, 4.25, 1.5), dot(8.5, 17.9, 0.3), dot(12, 17.9, 0.3), dot(15.5, 17.9, 0.3)],
   },
   'story-highlight': {
     tags: ['historias destacadas', 'destacados', 'guardar historia', 'perfil', 'story highlights', 'highlights', 'saved stories'],
@@ -1114,6 +1113,13 @@ const icons = {
     // calendario's globe on the status badge's ring, as people-lock has the padlock
     badge: calendario.icons['calendar-globe'].badge,
   },
+  'person-alert': {
+    tags: ['cuenta reportada', 'usuario en revisión', 'denunciar usuario', 'cuenta marcada', 'reported account', 'flagged user', 'user under review'],
+    // The account itself flagged, beside person-mute and comunicacion's person-block: the person with
+    // the engine's alert
+    d: PERSON_L,
+    badge: badge('alert'),
+  },
   'review-reply': {
     tags: ['responder reseña', 'respuesta del negocio', 'contestar opinión', 'reply to review', 'owner response', 'respond'],
     d: [CARD, star(8.6, 8.9, 3.75), hl(14.5, 17.75, 8.25), hl(6.25, 17.75, 14.25), hl(7.25, 12.75, 17.75)],
@@ -1133,7 +1139,7 @@ const icons = {
 // stroke width; `lines` stays a line with a gap of paper; `wire` stays a line flush with the body.
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const POSTS = ['post', 'post-quote', 'post-collab', 'post-pin', 'post-sparkle', 'post-shield', 'post-bag', 'post-location', 'post-plus', 'post-clock', 'post-check', 'post-lock', 'post-hide', 'post-embed'];
-const PERSONS = ['creator', 'person-crown', 'person-gem', 'person-bell', 'person-eye', 'person-link', 'person-mute', 'person-star', 'person-arrow-up'];
+const PERSONS = ['creator', 'person-crown', 'person-gem', 'person-bell', 'person-eye', 'person-link', 'person-mute', 'person-star', 'person-arrow-up', 'person-alert'];
 const FILL = {
   // The post: the card filled, the author and the content knocked out
   ...Object.fromEntries(POSTS.map((n) => [n, { solid: [0], cut: [1, 2, 3] }])),
@@ -1311,6 +1317,28 @@ small('mutual-friends', [circ(9.75, 12, 6.75), circ(14.25, 12, 6.75), dot(12, 12
   small('post-embed', d.map(sn), Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, v.map(sn)])), { d: code, knock: `${RING}${code.join('')}` });
 }
 {
+  // Round 12. The carousel: the post as the engine snaps it, its media a box 3 pixels tall and its
+  // page dots one-pixel lights a pixel apart on the row between the media and the bottom edge
+  // (snapped, the dots ran into a bar on the card's edge)
+  const [card, avatar, name] = icons.post.d;
+  const sn = snapper([card, avatar, name]);
+  const at = (cx, cy) => [0.75 + 1.5 * cx, 0.75 + 1.5 * cy];
+  const media = sq(...at(4, 7), 10.5, 3, 1.2);
+  const pages = [6, 8, 10].map((cx) => circ(...at(cx, 11), 0.1));
+  const d = [sn(card), sn(avatar), sn(name), media, ...pages];
+  small('post-carousel', d, { solid: [d[0]], cut: d.slice(1) });
+}
+{
+  // Round 12. The public group: the people as the engine snaps them and the globe as redes draws it
+  // on server-web at 16 px, the ring of the engine's 16 px magnifier with its equator and meridian
+  const { d, fill } = icons['people-globe'];
+  const sn = snapper([...d, ...Object.values(fill).flat()]);
+  const at = (cx, cy) => [0.75 + 1.5 * cx, 0.75 + 1.5 * cy];
+  const ring = circ(...BC, 3);
+  const marks = [line(at(10, 11), at(12, 11)), line(at(11, 10), at(11, 12))];
+  small('people-globe', d.map(sn), Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, v.map(sn)])), { d: [ring, ...marks], knock: `${RING}${ring}${marks.join('')}`, fill: { solid: [ring], cut: marks } });
+}
+{
   // The requests on pixel rows: each avatar a ring of three pixels, the name two, a pixel apart, and
   // the check and the x on the pixel diagonals, as wide as each other (snapped, both marks were gray)
   const g = (c, r) => [0.75 + 1.5 * c, 0.75 + 1.5 * r];
@@ -1434,6 +1462,7 @@ icons.memories.motion = { effect: 'spin', parts: ['badge'], origin: BC };
 icons.challenge.motion = { effect: 'wiggle', origin: [12, 21.25] };
 icons.fundraiser.motion = { effect: 'beat', parts: ['heart'], origin: [12, 7.5] };
 icons['eye-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
+icons['person-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
 icons['story-highlight'].motion = { effect: 'spin', parts: ['ring'], origin: [12, 12] };
 icons['review-reply'].motion = { effect: 'slide', parts: ['badge'], vector: [-1.5, 0] };
 // The carousel's media swipes to the next photo

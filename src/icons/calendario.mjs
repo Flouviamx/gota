@@ -729,11 +729,14 @@ const icons = {
   // ── Round 12 ──
   'stopwatch-reset': {
     tags: ['reiniciar cronómetro', 'poner en cero', 'restablecer', 'reset timer', 'reset stopwatch', 'zero'],
-    // The fourth control: an arc arrow turning back, counterclockwise, its head at the top. On r 3
-    // the head's outer arm ends 2.9 inside the face (on r 3.5 it came 2.4 from it)
+    // The fourth control turns the stopwatch back: its face is navegacion's reset arrow (history's,
+    // the clock running counterclockwise) with the crown and the button where they stand, open at
+    // the bottom left where its head points into the gap, and the hand at zero. A small arrow inside
+    // the face, as play, pause and stop carry their signs, had no room for its head (its inner arm
+    // ran along the arc) and read as a G at 18 px.
     d: (() => {
-      const a = arc(12, 13.25, 3, 230, -70);
-      return [...STOPWATCH, a.d, head(a.end, a.tangent, 2.25)];
+      const a = arc(12, 13.25, 7.75, 95, -225);
+      return [a.d, head(a.end, a.tangent, 3.4), ...STOPWATCH.slice(1), vl(12, 13.25, 9)];
     })(),
   },
   // lugares' alarm clock: alarm-plus without its upright stroke, and the alarm ringing, one wave on
@@ -817,7 +820,6 @@ Object.assign(FILL, {
   // Round 12: the sort arrow and the clock's hands stay lines; the calendar beside it as the core's
   'calendar-sort': { solid: [2], lines: [0, 1], wire: [3, 4], cut: [5] },
   'clock-sort': { solid: [2], lines: [0, 1], cut: [3] },
-  'stopwatch-reset': { solid: [0], wire: [1, 2, 3], cut: [4, 5] },
 });
 for (const [name, spec] of Object.entries(FILL)) {
   const pick = (ix) => ix.map((i) => icons[name].d[i]);
@@ -826,7 +828,7 @@ for (const [name, spec] of Object.entries(FILL)) {
   for (const k of ['cut', 'lines', 'wire']) if (spec[k]) icons[name].fill[k] = pick(spec[k]);
 }
 // Open rings: filled, their chord would turn them into a bitten disc (as lugares' timer)
-for (const name of ['clock-in', 'clock-out']) icons[name].fill = false;
+for (const name of ['clock-in', 'clock-out', 'stopwatch-reset']) icons[name].fill = false;
 // The alarm clock fills as lugares' does: the face and the bells' crescents, the legs attached, the
 // sign knocked out; the ringing waves stay lines
 {
@@ -877,7 +879,7 @@ for (const name of ['hourly-rate', 'break-time', 'clock-alert', 'clock-edit']) P
 for (const name of ['stopwatch-play', 'stopwatch-pause', 'stopwatch-stop']) PARTS[name] = { face: [0], crown: [1, 2], button: [3], mark: range(4, icons[name].d.length) };
 for (const name of ['hourglass-start', 'hourglass-half']) PARTS[name] = { glass: [0], caps: [1, 2], sand: range(3, icons[name].d.length) };
 // Round 12
-PARTS['stopwatch-reset'] = { face: [0], crown: [1, 2], button: [3], arrow: [4, 5] };
+PARTS['stopwatch-reset'] = { arrow: [0, 1], crown: [2, 3], button: [4], hand: [5] };
 PARTS['alarm-minus'] = { face: [0], bells: [1, 2], legs: [3, 4], mark: [5] };
 PARTS['alarm-ringing'] = { face: [0], bells: [1, 2], legs: [3, 4], hands: [5], waves: [6, 7] };
 PARTS['clock-sort'] = { arrow: [0, 1], face: [2], hands: [3] };
@@ -927,7 +929,8 @@ const MOTION = {
   'hourglass-start': { effect: 'spin', origin: [12, 12] },
   'hourglass-half': { effect: 'spin', origin: [12, 12] },
   // Round 12
-  'stopwatch-reset': { effect: 'spin', parts: ['arrow'], origin: [12, 13.25] },
+  // The hand sweeps round to zero, as history's hands turn
+  'stopwatch-reset': { effect: 'spin', parts: ['hand'], origin: [12, 13.25] },
   'alarm-minus': { effect: 'ring', origin: [12, 13.25] },
   'alarm-ringing': { effect: 'ring', origin: [12, 13.25] },
   'calendar-sort': { effect: 'slide', parts: ['arrow'], vector: [0, 1.5] },
