@@ -523,5 +523,103 @@
       "es": ["cuadrante inferior derecho", "esquina", "cuarto de pantalla", "cuatro ventanas", "mosaico", "organizar ventanas", "snap"],
       "en": ["bottom-right quadrant", "corner", "quarter screen", "four windows", "tile", "arrange windows", "snap layouts"]
     }
+  },
+  "window-maximize": {
+    "label": { "es": "Maximizar ventana", "en": "Maximize window", "pt": "Maximizar janela", "fr": "Agrandir la fenêtre", "de": "Fenster maximieren", "it": "Ingrandisci finestra", "ja": "ウィンドウを最大化", "zh": "最大化窗口", "ko": "창 최대화", "ar": "تكبير النافذة لملء الشاشة" },
+    "keywords": {
+      "es": ["pantalla completa", "agrandar", "ampliar", "ocupar toda la pantalla", "barra de título", "botón de ventana", "expandir"],
+      "en": ["full size", "enlarge", "expand", "fill screen", "title bar", "window button", "zoom"]
+    }
+  },
+  "window-clock": {
+    "label": { "es": "Sesión expirada", "en": "Session expired", "pt": "Sessão expirada", "fr": "Session expirée", "de": "Sitzung abgelaufen", "it": "Sessione scaduta", "ja": "セッションの有効期限切れ", "zh": "会话已过期", "ko": "세션 만료", "ar": "انتهت الجلسة" },
+    "keywords": {
+      "es": ["tiempo de espera agotado", "volver a iniciar sesión", "inactividad", "cierre de sesión automático", "caducada", "seguridad", "reloj"],
+      "en": ["session timeout", "sign in again", "inactivity", "auto logout", "log in again", "security", "clock"]
+    }
+  },
+  "window-update": {
+    "label": { "es": "Actualización obligatoria", "en": "Update required", "pt": "Atualização obrigatória", "fr": "Mise à jour requise", "de": "Update erforderlich", "it": "Aggiornamento obbligatorio", "ja": "アップデートが必要", "zh": "需要更新", "ko": "업데이트 필요", "ar": "التحديث مطلوب" },
+    "keywords": {
+      "es": ["nueva versión", "actualizar app", "versión obsoleta", "forzar actualización", "tienda de apps", "bloqueo", "descargar"],
+      "en": ["new version", "update app", "outdated version", "force update", "app store", "blocked", "download"]
+    }
+  },
+  "window-offline": {
+    "label": { "es": "App sin conexión", "en": "App offline", "pt": "App offline", "fr": "App hors ligne", "de": "App offline", "it": "App offline", "ja": "オフラインのアプリ", "zh": "应用离线", "ko": "앱 오프라인 상태", "ar": "التطبيق غير متصل" },
+    "keywords": {
+      "es": ["sin internet", "fuera de línea", "desconectado", "pantalla sin conexión", "reintentar", "red caída", "estado de la app"],
+      "en": ["no internet", "disconnected", "no connection", "offline screen", "retry", "network down", "app state"]
+    }
+  },
+  "toolbar-floating": {
+    "label": { "es": "Barra de herramientas flotante", "en": "Floating toolbar", "pt": "Barra de ferramentas flutuante", "fr": "Barre d’outils flottante", "de": "Schwebende Symbolleiste", "it": "Barra degli strumenti mobile", "ja": "フローティングツールバー", "zh": "浮动工具栏", "ko": "플로팅 도구 모음", "ar": "شريط أدوات عائم" },
+    "keywords": {
+      "es": ["menú contextual", "barra de selección", "formato rápido", "sobre el lienzo", "acciones rápidas", "barra flotante", "edición"],
+      "en": ["contextual menu", "selection toolbar", "bubble menu", "over the canvas", "quick actions", "inline toolbar", "editing"]
+    }
+  },
+  "start-menu": {
+    "label": { "es": "Menú Inicio", "en": "Start menu", "pt": "Menu Iniciar", "fr": "Menu Démarrer", "de": "Startmenü", "it": "Menu Start", "ja": "スタートメニュー", "zh": "开始菜单", "ko": "시작 메뉴", "ar": "قائمة ابدأ" },
+    "keywords": {
+      "es": ["lanzador de apps", "todas las apps", "barra de tareas", "windows", "apps instaladas", "buscar apps", "lista de apps"],
+      "en": ["app launcher", "all apps", "taskbar", "windows", "installed apps", "search apps", "apps list"]
+    }
+  },
+  "dock-hide": {
+    "label": { "es": "Ocultar dock", "en": "Hide dock", "pt": "Ocultar dock", "fr": "Masquer le Dock", "de": "Dock ausblenden", "it": "Nascondi Dock", "ja": "Dockを隠す", "zh": "隐藏程序坞", "ko": "독 숨기기", "ar": "إخفاء شريط التطبيقات" },
+    "keywords": {
+      "es": ["ocultar automáticamente", "barra de tareas", "más espacio en pantalla", "pantalla limpia", "mostrar al pasar el cursor", "escritorio", "macos"],
+      "en": ["auto-hide", "taskbar", "more screen space", "clean screen", "show on hover", "desktop", "macos"]
+    }
+  },
+  "apps-minus": {
+    "label": { "es": "Quitar app", "en": "Remove app", "pt": "Remover app", "fr": "Supprimer l’app", "de": "App entfernen", "it": "Rimuovi app", "ja": "アプリを削除", "zh": "移除应用", "ko": "앱 삭제", "ar": "إزالة التطبيق" },
+    "keywords": {
+      "es": ["desinstalar", "eliminar app", "borrar", "quitar de la pantalla de inicio", "desconectar integración", "quitar programa", "lanzador"],
+      "en": ["uninstall", "delete app", "remove from home", "disconnect integration", "remove program", "launcher", "offload"]
+    }
+  },
+  "widgets-plus": {
+    "label": { "es": "Agregar widget", "en": "Add widget", "pt": "Adicionar widget", "fr": "Ajouter un widget", "de": "Widget hinzufügen", "it": "Aggiungi widget", "ja": "ウィジェットを追加", "zh": "添加小组件", "ko": "위젯 추가", "ar": "إضافة أداة مصغّرة" },
+    "keywords": {
+      "es": ["pantalla de inicio", "tablero", "personalizar inicio", "nuevo bloque", "módulo", "complemento", "acomodar"],
+      "en": ["home screen", "dashboard", "customize home", "new block", "module", "add-on", "arrange"]
+    }
+  },
+  "wallpaper": {
+    "label": { "es": "Fondo de pantalla", "en": "Screen wallpaper", "pt": "Plano de fundo da tela", "fr": "Fond d’écran", "de": "Hintergrundbild", "it": "Sfondo dello schermo", "ja": "画面の壁紙", "zh": "屏幕壁纸", "ko": "배경화면", "ar": "خلفية الشاشة" },
+    "keywords": {
+      "es": ["imagen de fondo", "escritorio", "pantalla de inicio", "personalizar", "tema", "foto", "pantalla de bloqueo"],
+      "en": ["background image", "desktop background", "home screen", "customize", "theme", "photo", "lock screen"]
+    }
+  },
+  "window-snap-left-third": {
+    "label": { "es": "Acoplar al tercio izquierdo", "en": "Snap to left third", "pt": "Ajustar ao terço esquerdo", "fr": "Ancrer dans le tiers gauche", "de": "Im linken Drittel andocken", "it": "Disponi nel terzo sinistro", "ja": "左3分の1にスナップ", "zh": "贴靠到左侧三分之一", "ko": "왼쪽 3분의 1에 맞춤", "ar": "إرساء النافذة في الثلث الأيسر" },
+    "keywords": {
+      "es": ["un tercio de pantalla", "tres columnas", "mosaico", "organizar ventanas", "pantalla ultraancha", "lado a lado", "snap"],
+      "en": ["one third", "three columns", "tile", "arrange windows", "ultrawide", "side by side", "snap layouts"]
+    }
+  },
+  "window-snap-center-third": {
+    "label": { "es": "Acoplar al tercio central", "en": "Snap to center third", "pt": "Ajustar ao terço central", "fr": "Ancrer dans le tiers central", "de": "Im mittleren Drittel andocken", "it": "Disponi nel terzo centrale", "ja": "中央3分の1にスナップ", "zh": "贴靠到中间三分之一", "ko": "가운데 3분의 1에 맞춤", "ar": "إرساء النافذة في الثلث الأوسط" },
+    "keywords": {
+      "es": ["un tercio de pantalla", "tres columnas", "en medio", "mosaico", "organizar ventanas", "pantalla ultraancha", "snap"],
+      "en": ["one third", "three columns", "middle", "tile", "arrange windows", "ultrawide", "snap layouts"]
+    }
+  },
+  "window-snap-right-third": {
+    "label": { "es": "Acoplar al tercio derecho", "en": "Snap to right third", "pt": "Ajustar ao terço direito", "fr": "Ancrer dans le tiers droit", "de": "Im rechten Drittel andocken", "it": "Disponi nel terzo destro", "ja": "右3分の1にスナップ", "zh": "贴靠到右侧三分之一", "ko": "오른쪽 3분의 1에 맞춤", "ar": "إرساء النافذة في الثلث الأيمن" },
+    "keywords": {
+      "es": ["un tercio de pantalla", "tres columnas", "mosaico", "organizar ventanas", "pantalla ultraancha", "lado a lado", "snap"],
+      "en": ["one third", "three columns", "tile", "arrange windows", "ultrawide", "side by side", "snap layouts"]
+    }
+  },
+  "window-center": {
+    "label": { "es": "Centrar ventana", "en": "Center window", "pt": "Centralizar janela", "fr": "Centrer la fenêtre", "de": "Fenster zentrieren", "it": "Centra finestra", "ja": "ウィンドウを中央に配置", "zh": "窗口居中", "ko": "창 가운데 배치", "ar": "توسيط النافذة" },
+    "keywords": {
+      "es": ["en medio", "organizar ventanas", "acomodar", "en el centro de la pantalla", "enfoque", "pantalla", "posición"],
+      "en": ["middle", "arrange windows", "middle of the screen", "focus", "screen", "position", "window placement"]
+    }
   }
 }

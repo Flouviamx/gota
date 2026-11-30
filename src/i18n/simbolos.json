@@ -789,5 +789,152 @@
       "es": ["divisa", "cualquier moneda", "signo monetario", "dinero", "tipo de cambio", "configuración regional", "precio"],
       "en": ["any currency", "money", "currency sign", "unspecified currency", "exchange rate", "locale settings", "price"]
     }
+  },
+  "ampersand-double": {
+    "label": { "es": "Doble ampersand", "en": "Double ampersand", "pt": "E comercial duplo", "fr": "Double esperluette", "de": "Doppeltes Und-Zeichen", "it": "Doppia e commerciale", "ja": "ダブルアンパサンド", "zh": "双与号", "ko": "이중 앰퍼샌드", "ar": "علامة عطف مزدوجة" },
+    "keywords": {
+      "es": ["y lógico", "operador AND", "y comercial doble", "programación", "condición", "javascript", "booleano"],
+      "en": ["logical and", "AND operator", "ampersands", "programming", "condition", "javascript", "boolean"]
+    }
+  },
+  "asterism": {
+    "label": { "es": "Asterismo", "en": "Asterism", "pt": "Asterismo", "fr": "Astérisme", "de": "Asterismus", "it": "Asterismo", "ja": "アステリズム", "zh": "三星号", "ko": "아스테리즘", "ar": "ثلاث نجيمات" },
+    "keywords": {
+      "es": ["tres asteriscos", "separador de sección", "salto de sección", "tipografía", "estrellas", "pausa", "nota"],
+      "en": ["three asterisks", "section break", "dinkus", "typography", "stars", "pause", "divider"]
+    }
+  },
+  "interrobang": {
+    "label": { "es": "Interrobang", "en": "Interrobang", "pt": "Interrobang", "fr": "Point exclarrogatif", "de": "Interrobang", "it": "Punto esclarrogativo", "ja": "インテロバング", "zh": "疑问感叹号", "ko": "인터러뱅", "ar": "علامة استفهام تعجبية" },
+    "keywords": {
+      "es": ["interrogación y exclamación", "interrogación exclamativa", "sorpresa", "pregunta exclamativa", "tipografía", "signo combinado", "puntuación"],
+      "en": ["question and exclamation", "exclamation question mark", "surprise", "rhetorical question", "typography", "combined mark", "punctuation"]
+    }
+  },
+  "x-bar": {
+    "label": { "es": "Media muestral", "en": "Sample mean", "pt": "Média amostral", "fr": "Moyenne de l’échantillon", "de": "Stichprobenmittelwert", "it": "Media campionaria", "ja": "標本平均", "zh": "样本均值", "ko": "표본 평균", "ar": "متوسط العينة" },
+    "keywords": {
+      "es": ["x barra", "promedio", "media aritmética", "promedio de la muestra", "muestra estadística", "fórmula", "valor medio"],
+      "en": ["overbar x", "average", "arithmetic mean", "sample average", "sample statistics", "formula", "mean value"]
+    }
+  },
+  "phi": {
+    "label": { "es": "Fi", "en": "Phi", "pt": "Fi", "fr": "Phi", "de": "Phi", "it": "Fi", "ja": "ファイ", "zh": "斐", "ko": "파이 (φ)", "ar": "فاي" },
+    "keywords": {
+      "es": ["letra fi", "proporción áurea", "número áureo", "1.618", "letra griega", "flujo magnético", "matemáticas"],
+      "en": ["golden ratio", "golden number", "1.618", "Greek letter", "magnetic flux", "phi ratio", "math"]
+    }
+  },
+  "omega": {
+    "label": { "es": "Omega", "en": "Omega", "pt": "Ômega", "fr": "Oméga", "de": "Omega", "it": "Omega", "ja": "オメガ", "zh": "欧米伽", "ko": "오메가", "ar": "أوميغا" },
+    "keywords": {
+      "es": ["símbolo de ohmio", "resistencia eléctrica", "unidad de resistencia", "letra griega", "alfa y omega", "fin", "unidad SI"],
+      "en": ["ohm symbol", "electrical resistance", "resistance unit", "Greek letter", "alpha and omega", "the end", "SI unit"]
+    }
+  },
+  "mu": {
+    "label": { "es": "Mu", "en": "Mu", "pt": "Mi", "fr": "Mu", "de": "My", "it": "Mu", "ja": "ミュー", "zh": "缪", "ko": "뮤", "ar": "ميو" },
+    "keywords": {
+      "es": ["micro", "micrómetro", "microgramo", "media poblacional", "letra griega", "coeficiente de fricción", "prefijo SI"],
+      "en": ["micro", "micrometer", "microgram", "population mean", "Greek letter", "friction coefficient", "SI prefix"]
+    }
+  },
+  "sigma": {
+    "label": { "es": "Sigma minúscula", "en": "Lowercase sigma", "pt": "Sigma minúsculo", "fr": "Sigma minuscule", "de": "Kleines Sigma", "it": "Sigma minuscola", "ja": "小文字のシグマ", "zh": "小写西格玛", "ko": "소문자 시그마", "ar": "سيغما صغيرة" },
+    "keywords": {
+      "es": ["desviación estándar", "desviación de la media", "seis sigma", "medida de dispersión", "letra griega", "variabilidad", "desviación típica"],
+      "en": ["standard deviation", "deviation from the mean", "six sigma", "spread", "Greek letter", "variability", "sd"]
+    }
+  },
+  "per-ten-thousand": {
+    "label": { "es": "Por diez mil", "en": "Per ten thousand", "pt": "Por dez mil", "fr": "Pour dix mille", "de": "Pro Zehntausend", "it": "Per diecimila", "ja": "パーミリアド", "zh": "万分率", "ko": "만분율", "ar": "في العشرة آلاف" },
+    "keywords": {
+      "es": ["puntos básicos", "pb", "finanzas", "tasa de interés", "diezmilésimas", "proporción", "bonos"],
+      "en": ["basis points", "bps", "permyriad", "finance", "interest rate", "ratio", "bonds"]
+    }
+  },
+  "gender-male": {
+    "label": { "es": "Masculino", "en": "Male", "pt": "Masculino", "fr": "Masculin", "de": "Männlich", "it": "Maschile", "ja": "男性", "zh": "男性", "ko": "남성", "ar": "ذكر" },
+    "keywords": {
+      "es": ["hombre", "sexo", "signo de género", "marte", "opción de formulario", "macho", "biología"],
+      "en": ["man", "sex", "gender sign", "mars", "form option", "biology", "boy"]
+    }
+  },
+  "gender-female": {
+    "label": { "es": "Femenino", "en": "Female", "pt": "Feminino", "fr": "Féminin", "de": "Weiblich", "it": "Femminile", "ja": "女性", "zh": "女性", "ko": "여성", "ar": "أنثى" },
+    "keywords": {
+      "es": ["mujer", "sexo", "signo de género", "venus", "opción de formulario", "hembra", "biología"],
+      "en": ["woman", "sex", "gender sign", "venus", "form option", "biology", "girl"]
+    }
+  },
+  "gender-transgender": {
+    "label": { "es": "Transgénero", "en": "Transgender", "pt": "Transgênero", "fr": "Transgenre", "de": "Transgender", "it": "Transgender", "ja": "トランスジェンダー", "zh": "跨性别", "ko": "트랜스젠더", "ar": "عابر جنسيًا" },
+    "keywords": {
+      "es": ["trans", "identidad de género", "lgbtq", "diversidad", "opción de formulario", "inclusión", "orgullo"],
+      "en": ["trans", "gender identity", "lgbtq", "diversity", "form option", "inclusion", "pride"]
+    }
+  },
+  "gender-nonbinary": {
+    "label": { "es": "No binario", "en": "Non-binary", "pt": "Não binário", "fr": "Non binaire", "de": "Nichtbinär", "it": "Non binario", "ja": "ノンバイナリー", "zh": "非二元性别", "ko": "논바이너리", "ar": "غير ثنائي الجنس" },
+    "keywords": {
+      "es": ["enby", "identidad de género", "lgbtq", "diversidad", "opción de formulario", "inclusión", "género fluido"],
+      "en": ["enby", "gender identity", "lgbtq", "diversity", "form option", "inclusion", "genderqueer"]
+    }
+  },
+  "letter-c-cedilla": {
+    "label": { "es": "Letra C con cedilla", "en": "Letter C with cedilla", "pt": "Letra C cedilha", "fr": "Lettre C cédille", "de": "Buchstabe C mit Cedille", "it": "Lettera C con cediglia", "ja": "セディーユ付きの文字 C", "zh": "带软音符的字母 C", "ko": "세디유가 붙은 C", "ar": "الحرف C بعلامة السيديا" },
+    "keywords": {
+      "es": ["cedilla", "teclado en francés", "portugués", "catalán", "turco", "abecedario", "tecla Ç"],
+      "en": ["c cedilla", "French keyboard", "Portuguese", "Catalan", "Turkish", "alphabet", "Ç key"]
+    }
+  },
+  "not-element-of": {
+    "label": { "es": "No pertenece a", "en": "Not an element of", "pt": "Não pertence a", "fr": "N’appartient pas à", "de": "Kein Element von", "it": "Non appartiene a", "ja": "属さない", "zh": "不属于", "ko": "속하지 않음", "ar": "لا ينتمي إلى" },
+    "keywords": {
+      "es": ["no está en", "no es miembro de", "excluir", "conjuntos", "filtro", "consulta", "no es ninguno de"],
+      "en": ["is not in", "not a member of", "exclude", "sets", "filter", "is none of", "query builder"]
+    }
+  },
+  "not-subset": {
+    "label": { "es": "No es subconjunto de", "en": "Not a subset of", "pt": "Não é subconjunto de", "fr": "N’est pas un sous-ensemble de", "de": "Keine Teilmenge von", "it": "Non è sottoinsieme di", "ja": "部分集合でない", "zh": "不是子集", "ko": "부분집합 아님", "ar": "ليس جزءًا من" },
+    "keywords": {
+      "es": ["no está contenido en", "no incluido en", "conjuntos", "teoría de conjuntos", "filtro", "lógica de conjuntos", "excluir"],
+      "en": ["not contained in", "not included in", "sets", "set theory", "filter", "set logic", "exclude"]
+    }
+  },
+  "currency-taka": {
+    "label": { "es": "Taka", "en": "Taka", "pt": "Taka", "fr": "Taka", "de": "Taka", "it": "Taka", "ja": "タカ", "zh": "塔卡", "ko": "방글라데시 타카", "ar": "تاكا" },
+    "keywords": {
+      "es": ["BDT", "moneda", "divisa", "Bangladesh", "precio", "dinero", "Daca"],
+      "en": ["BDT", "currency", "money", "Bangladesh", "price", "Dhaka", "cash"]
+    }
+  },
+  "currency-dram": {
+    "label": { "es": "Dram armenio", "en": "Armenian dram", "pt": "Dram armênio", "fr": "Dram arménien", "de": "Armenischer Dram", "it": "Dram armeno", "ja": "アルメニア・ドラム", "zh": "亚美尼亚德拉姆", "ko": "아르메니아 드람", "ar": "درام أرميني" },
+    "keywords": {
+      "es": ["AMD", "moneda", "divisa", "Armenia", "precio", "dinero", "Ereván"],
+      "en": ["AMD", "currency", "money", "Armenia", "price", "Yerevan", "cash"]
+    }
+  },
+  "currency-lari": {
+    "label": { "es": "Lari georgiano", "en": "Georgian lari", "pt": "Lari georgiano", "fr": "Lari géorgien", "de": "Georgischer Lari", "it": "Lari georgiano", "ja": "ジョージア・ラリ", "zh": "格鲁吉亚拉里", "ko": "조지아 라리", "ar": "لاري جورجي" },
+    "keywords": {
+      "es": ["GEL", "moneda", "divisa", "Georgia", "precio", "dinero", "Tiflis"],
+      "en": ["GEL", "currency", "money", "Georgia", "price", "Tbilisi", "cash"]
+    }
+  },
+  "currency-riyal": {
+    "label": { "es": "Riyal saudí", "en": "Saudi riyal", "pt": "Rial saudita", "fr": "Riyal saoudien", "de": "Saudi-Riyal", "it": "Riyal saudita", "ja": "サウジアラビア・リヤル", "zh": "沙特里亚尔", "ko": "사우디 리얄", "ar": "ريال سعودي" },
+    "keywords": {
+      "es": ["SAR", "moneda", "divisa", "Arabia Saudita", "precio", "Riad", "símbolo de 2025"],
+      "en": ["SAR", "currency", "money", "Saudi Arabia", "price", "Riyadh", "2025 symbol"]
+    }
+  },
+  "currency-cedi": {
+    "label": { "es": "Cedi ghanés", "en": "Ghanaian cedi", "pt": "Cedi ganês", "fr": "Cedi ghanéen", "de": "Ghanaischer Cedi", "it": "Cedi ghanese", "ja": "ガーナ・セディ", "zh": "加纳塞地", "ko": "가나 세디", "ar": "سيدي غاني" },
+    "keywords": {
+      "es": ["GHS", "moneda", "divisa", "Ghana", "precio", "dinero", "Acra"],
+      "en": ["GHS", "currency", "money", "Ghana", "price", "Accra", "cash"]
+    }
   }
 }

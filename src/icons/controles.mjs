@@ -562,8 +562,10 @@ const icons = {
   },
   'select-multiple': {
     tags: ['selección múltiple', 'varias opciones', 'desplegable múltiple', 'multi-select', 'multiple select', 'multiselect'],
-    // select-open with two options, both checked: its panel 15 × 20 so each check stands 3 clear
-    d: [box(4.5, 2, 15, 20, 3.5), hl(4.5, 19.5, 9.5), chevron(15, 5.75, 3, 1.5, true), hl(13.75, 16.5, 13.75), hl(13.75, 15.75, 18.5), check(9.25, 13.75, 3.5), check(9.25, 18.5, 3.5)],
+    // select-open (its panel, divider, chevron and check) with two options, both checked: the panel
+    // only 0.5 deeper, so two of its checks stand 2.85 from each other and from the edges (a narrower
+    // panel was another base, and its lower check ran 2.2 from the edge)
+    d: [box(4, 2.25, 16, 20, 3.5), hl(4, 20, 9.75), chevron(15.5, 6, 3, 1.5, true), hl(14, 16.5, 13.8), hl(14, 16, 18.07), check(9.25, 13.8, 3.5), check(9.25, 18.07, 3.5)],
   },
   'select-cascade': {
     tags: ['selector en cascada', 'país estado ciudad', 'selección dependiente', 'cascader', 'cascading select', 'dependent dropdown'],
@@ -964,8 +966,9 @@ const icons = {
   },
   'form-responses': {
     tags: ['respuestas', 'envíos', 'resultados del formulario', 'form responses', 'submissions', 'entries'],
-    // survey's page answered, with the edges of the one under it: the answers piling up
-    d: [backEdge(6.75, 3.25, 14, 14.5, 3.25, 6.75, 17.75), box(3.25, 7, 14, 14.25, 3.25), dot(7.5, 12, 1), hl(12, 14.25, 12), circ(7.5, 17, 1.5), hl(12, 14.25, 17)],
+    // survey's page answered (its width and its answers), with the edges of the one under it: the
+    // answers piling up. Its two answers 5.5 apart, 3 from each other and from the page's edges
+    d: [backEdge(6.25, 3.25, 14.5, 14.5, 3.25, 6.25, 17.75), box(2.75, 7, 14.5, 14.25, 3.25), dot(7.25, 11.25, 1), hl(11.75, 14.25, 11.25), circ(7.25, 16.75, 1.5), hl(11.75, 14.25, 16.75)],
   },
   accordion: {
     tags: ['acordeón', 'secciones plegables', 'preguntas frecuentes', 'accordion', 'collapsible', 'faq'],
@@ -1420,7 +1423,8 @@ const SMALL = {
   'button-check': sm([P16, pl([5, 7], [7, 9], [10, 6])], { solid: [0], cut: [1] }),
   // The button's ring and its two actions: an x inside six pixels was a blot
   'button-floating-menu': sm([pl([14, 1], [14, 14], [1, 14]), pring(8.5, 8.5, 6), p2(9, 3), p2(3, 9)], { solid: [1, 2, 3], lines: [0] }),
-  'form-responses': sm([pl([4, 1], [13, 1], [13, 10]), pbox(1, 4, 11, 14, 2), pl([4, 8], [8, 8]), pl([4, 11], [7, 11])], { solid: [1], cut: [2, 3], lines: [0] }),
+  // survey's pixel answers on the front page (two text lines read as a stack of documents)
+  'form-responses': sm([pl([4, 1], [13, 1], [13, 10]), pbox(1, 4, 11, 14, 2), pring(4, 7, 3), p1(4, 7), pl([7, 7], [9, 7]), pring(4, 11, 3), pl([7, 11], [9, 11])], { solid: [1], cut: [2, 3, 4, 5, 6], lines: [0] }),
   'slider-value': sm([pl([1, 11], [7, 11]), pl([11, 11], [14, 11]), pring(9, 11, 5), pbox(6, 2, 12, 6, 1.2), pl([8, 4], [10, 4])], { solid: [2, 3], wire: [0, 1], cut: [4] }),
 };
 // The checked boxes keep their check running out of the corner

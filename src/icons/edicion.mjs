@@ -1063,9 +1063,10 @@ const marginDots = (sides) => sides.flatMap((s) => MARGIN_ROW.map((t) => dot(...
 // every weight (save's, 5 tall, came out of it differently at light and at bold).
 const SAVE = [box(3.25, 3.25, 17.5, 17.5, 3.5), rpath([[9, 3.25], [9, 8], [15, 8], [15, 3.25]], [0, 1.25, 1.25, 0]), sq(7.75, 12.75, 8.5, 4.75, 1.5)];
 
-// Outline text: the T as the outline of its block, font-weight's heavy T at full size (bar 5.5 tall, stem
-// 7 wide). Square nodes on its corners, the vector points, made it a bone at 18 px.
-const TEXT_OUTLINE = rpath([[3.75, 4.25], [20.25, 4.25], [20.25, 9.75], [15.5, 9.75], [15.5, 20.25], [8.5, 20.25], [8.5, 9.75], [3.75, 9.75]], [1.5, 1.5, 1.25, 0.75, 1.25, 1.25, 0.75, 1.25], { closed: true });
+// Outline text: the T as the outline of its block, a letter on the portrait keyline (14 × 17.5, the bar
+// 5 tall and the stem 5.5 wide). Square nodes on its corners, the vector points, made it a bone at 18 px;
+// as wide as it was tall, with a stem 7 wide, its fill was a T-shirt.
+const TEXT_OUTLINE = rpath([[5, 3.25], [19, 3.25], [19, 8.25], [14.75, 8.25], [14.75, 20.75], [9.25, 20.75], [9.25, 8.25], [5, 8.25]], [1.5, 1.5, 1.25, 0.75, 1.25, 1.25, 0.75, 1.25], { closed: true });
 
 // Word spacing: paragraph-spacing's lines of text, the middle one split into two words with a double
 // arrow in the space between them, 3 clear of each (letter-spacing's heads, 6.5 apart so their arms
@@ -1116,11 +1117,11 @@ const LASSO_POLYGON = (() => {
 })();
 
 // Rotate text: rotate-left with the set's capital A in place of the piece (7 × 11, its bar at the same
-// height as text-larger's), turned 45° the way the arrow goes, 3.5 clear of the arc. A turned T read as
-// a hammer.
+// height as text-larger's), tilted 30° the way the arrow goes, 4 clear of the arc. A turned T read as
+// a hammer; an A turned 45°, its apex up and to the left, read as a pointer at 18 px.
 const TEXT_ROTATE = (() => {
-  const c = [15.75, 14.75];
-  const R = (x, y) => rot([c[0] + x, c[1] + y], c, -45);
+  const c = [15.75, 14.5];
+  const R = (x, y) => rot([c[0] + x, c[1] + y], c, -30);
   const [, arrow, tip] = rotateIcon(false);
   const k = 3.5 * (3.25 / 11);
   return [line(R(-3.5, 5.5), R(0, -5.5), R(3.5, 5.5)), line(R(-3.5 + k, 2.25), R(3.5 - k, 2.25)), arrow, tip];
@@ -2789,6 +2790,13 @@ icons['text-rotate'].small = sharp([
   line([12.75, 20.25], [12.75, 14.25], [14.25, 12.75], [17.25, 12.75], [18.75, 14.25], [18.75, 20.25]),
   hl(12.75, 18.75, 17.25),
 ]);
+// Round 12: a star with a badge: the badge's clearance took the star's lower point and the snapped rest
+// read as a pentagon. At 16 px the star shrinks to the top left (R 7.5) and keeps every point.
+{
+  const pts = Array.from({ length: 10 }, (_, i) => polar(9.75, 10, i % 2 ? 3.75 : 7.5, -90 + i * 36));
+  const star = snap(rpath(pts, pts.map((_, i) => (i % 2 ? 0.6 : 1.2)), { closed: true }));
+  for (const kind of ['plus', 'minus']) icons[`star-${kind}`].small = { d: [star], fill: { solid: [star] }, badge: badge(kind, { size: 16 }) };
+}
 // Round 12: word spacing on the pixels: the lines five rows apart, the words two pixels each and the
 // double arrow six pixels with one-step heads, two pixels clear of each word (snapped, it was a blot)
 {
@@ -3028,7 +3036,7 @@ icons['text-auto-width'].motion = { effect: 'beat', parts: ['arrows'], origin: [
 icons['text-auto-height'].motion = { effect: 'slide', parts: ['arrow'], vector: [0, 1.25] };
 icons['text-vertical'].motion = { effect: 'slide', parts: ['arrow'], vector: [0, 1.25] };
 // Round 12
-icons['text-rotate'].motion = { effect: 'wiggle', parts: ['text'], origin: [16, 15] };
+icons['text-rotate'].motion = { effect: 'wiggle', parts: ['text'], origin: [15.75, 14.5] };
 icons['star-plus'].motion = { effect: 'beat', parts: ['body'], origin: [12, 12.4] };
 
 // ── Automatic variants (DESIGN.md › Automatic variants) ──

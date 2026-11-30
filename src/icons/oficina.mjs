@@ -750,24 +750,14 @@ add('date-stamp', ['fechador', 'sello de fecha', 'recibido', 'date stamp', 'date
 ]);
 
 // ── Round 12 ──────────────────────────────────────────────────────────────────────────────────
-// The task with a time on it, and one that comes back: the engine's clock, and calendario's
-// recurrence loop (calendar-repeat's racetrack and its arrowhead) as a glyph badge in the badge's
-// circle, in the icon's style.
+// The task with a time on it, and one that comes back: the engine's clock, and the engine's sync,
+// the set's badge for what recurs (invoice-recurring, broom-sync, pill-bottle-sync). calendar-repeat's
+// racetrack loop, shrunk into the corner, read as a squiggle with a bare disc above it.
 add('task-clock', ['tarea con hora', 'recordatorio', 'vence a las', 'programada', 'task reminder', 'due time', 'scheduled task'], TASK, { badge: badge('clock') });
 // The room booked: meeting-room under the engine's check (the chair in the corner goes whole under
 // its clearance).
 add('meeting-room-check', ['sala reservada', 'reserva confirmada', 'sala de juntas', 'reservar sala', 'room booked', 'booking confirmed', 'meeting room'], icons['meeting-room'].d, { badge: badge('check') });
-{
-  const [dx, dy] = [BC[0] - 12, BC[1] - 16.15];
-  // The loop starts at -45°, 3 from the head's tip (at -60° it was 2.5: the two nearly met at bold).
-  // The head keeps only its outer arm: the inner one, between the top run and the left cap, made the
-  // loop's outline change between weights (no clean masters), and inside the loop it is hidden at
-  // 18 px anyway
-  const loop = `M${pt([13.5 + 2 * Math.cos(-Math.PI / 4) + dx, 16.15 + 2 * Math.sin(-Math.PI / 4) + dy])}${arc(13.5 + dx, 16.15 + dy, 2, -45, 90).d.replace(/^M[^A]*/, '')}H${N(10.5 + dx)}${arc(10.5 + dx, 16.15 + dy, 2, 90, 270).d.replace(/^M[^A]*/, '')}H${N(12 + dx)}`;
-  const arm = 2.15 * Math.SQRT1_2;
-  const tip = line([12 + dx - arm, 14.15 + dy - arm], [12 + dx, 14.15 + dy]);
-  add('task-recurring', ['tarea recurrente', 'repetir tarea', 'se repite', 'periódica', 'recurring task', 'repeat task', 'routine'], TASK, { badge: { d: [loop, tip], knock: RING } });
-}
+add('task-recurring', ['tarea recurrente', 'repetir tarea', 'se repite', 'periódica', 'recurring task', 'repeat task', 'routine'], TASK, { badge: badge('sync') });
 // The printer added, as printer-check is the printer done.
 add('printer-plus', ['agregar impresora', 'nueva impresora', 'instalar impresora', 'add printer', 'new printer', 'install printer'], PRINTER.d, { badge: badge('plus') });
 // More or fewer decimals: the decimal point and its zeros (the places are the concept), and the
@@ -799,11 +789,12 @@ add('data-validation', ['validación de datos', 'regla de celda', 'valores permi
   add('conditional-format', ['formato condicional', 'resaltar celdas', 'reglas de formato', 'escala de color', 'conditional formatting', 'highlight cells', 'color rules'], [...turned(strip(SY)), drop]);
 }
 // Ballpoint pen: the click pen at 45°, the point at the bottom left, the cone, the barrel with its
-// rounded cap, the plunger out of the cap and the clip along the barrel, 2.85 clear of it.
+// rounded cap, the plunger out of the cap and the clip along the barrel, 2.85 clear of it. Its box
+// is centered on the canvas, as Núcleo's pencil (from the corner, 16.5 long, it sat 1.5 low and left).
 {
-  const T = [3.25, 20.75];
+  const T = [4, 20];
   const at = (s, o) => [T[0] + (s + o) * Math.SQRT1_2, T[1] + (o - s) * Math.SQRT1_2];
-  const [hw, s1, s2] = [1.75, 4, 16.5];
+  const [hw, s1, s2] = [1.75, 4, 18];
   const R = halfChord(at(s2, -hw), at(s2, hw));
   const body = `M${pt(at(0, 0))}L${pt(at(s1, -hw))}L${pt(at(s2, -hw))}A${R} ${R} 0 0 1 ${pt(at(s2, hw))}L${pt(at(s1, hw))}Z`;
   const plunger = line(at(s2 + hw, 0), at(s2 + hw + 2.25, 0));
@@ -1107,7 +1098,7 @@ const MOTION = {
   'decimal-increase': { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] },
   'decimal-decrease': { effect: 'slide', parts: ['arrow'], vector: [-1.5, 0] },
   'conditional-format': { effect: 'bounce', parts: ['drop'], vector: [0, 1.5] },
-  'ballpoint-pen': { effect: 'wiggle', origin: [3.25, 20.75] },
+  'ballpoint-pen': { effect: 'wiggle', origin: [4, 20] },
 };
 for (const [name, motion] of Object.entries(MOTION)) icons[name].motion = motion;
 
@@ -1149,13 +1140,6 @@ const small = (name, d, fill) => {
   const h = pl([12, 8], [11, 9], [12, 10]);
   snapped16('task-reopen', { d: [a, h], knock: `${RING}${a}${h}` });
 }
-// Recurring: the racetrack loop on pixel centers (rows 10 and 12, its caps out to columns 8 and 14),
-// open at the top right, and its head at the end of the top run
-{
-  const a = `M${pt(g(13, 10))}A1.5 1.5 0 0 1 ${pt(g(13, 12))}H${N(px(9))}A1.5 1.5 0 0 1 ${pt(g(9, 10))}H${N(px(11))}`;
-  const h = pl([10, 9], [11, 10], [10, 11]);
-  snapped16('task-recurring', { d: [a, h], knock: `${RING}${a}${h}` });
-}
 // Moving a card: the card upright between the columns, the arrow under it
 {
   const d = [sq(...g(2, 2), 3, 16.5, 1.2), sq(...g(11, 2), 3, 16.5, 1.2), sq(...g(6, 4), 4.5, 4.5, 1), pl([6, 10], [9, 10]), pl([8, 9], [9, 10], [8, 11])];
@@ -1185,6 +1169,25 @@ const small = (name, d, fill) => {
   const a = (Math.acos(r / (c[1] - tip[1])) * 180) / Math.PI;
   d.push(`M${pt(tip)}L${pt(polar(...c, r, -90 + a))}${arc(...c, r, -90 + a, 270 - a).d.replace(/^M[^A]*/, '')}Z`);
   small('conditional-format', d, { solid: [d[0], d[3]], cut: [d[1], d[2]] });
+}
+// More or fewer decimals: each zero a ring three pixels wide and six tall (columns and rows on pixel
+// centers), the point two pixels square on the zeros' last row, a pixel clear of them, and the arrow
+// on row 12 with arms of two pixels (snapped, the zeros' sides fell between pixels: gray bars)
+{
+  const zero = (c) => sq(px(c), px(2), 3, 7.5, 1.2);
+  // A 2 × 2 block (a disc on the pixels' corner came out gray)
+  const point = (c) => sq(px(c), px(6), 1.5, 1.5, 0.3);
+  small('decimal-increase', [point(3), zero(6), zero(10), pl([4, 12], [11, 12]), pl([9, 10], [11, 12], [9, 14])]);
+  small('decimal-decrease', [point(5), zero(8), pl([11, 12], [4, 12]), pl([6, 10], [4, 12], [6, 14])]);
+}
+// The ballpoint pen on the pixel diagonal, as the engine's pixel pencil: the point a pixel corner,
+// the cone two pixels up and two across, the barrel's sides four diagonals apart, the cap's edge,
+// the plunger out of its middle and the clip two diagonals clear of the barrel (snapped, the barrel
+// and the clip ran together into a gray rod)
+{
+  const body = roundpoly([g(2, 13), g(2, 11), g(9, 4), g(11, 6), g(4, 13)], [0.3, 0.3, 0.6, 0.6, 0.3]);
+  const [clip, plunger] = [pl([9, 4], [7, 2], [4, 5]), pl([10, 5], [12, 3])];
+  small('ballpoint-pen', [body, clip, plunger], { solid: [body], wire: [clip, plunger] });
 }
 // Desk phone: the keypad's keys a pixel each, two apart
 {

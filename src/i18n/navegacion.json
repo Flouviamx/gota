@@ -1244,5 +1244,103 @@
       "es": ["altura completa", "página completa", "zoom", "escalar", "visor de pdf", "imagen", "ver la página entera"],
       "en": ["full height", "whole page", "zoom", "scale", "pdf viewer", "image", "stretch vertically"]
     }
+  },
+  "sort-a-z": {
+    "label": { "es": "Ordenar de la A a la Z", "en": "Sort A to Z", "pt": "Classificar de A a Z", "fr": "Trier de A à Z", "de": "Von A bis Z sortieren", "it": "Ordina dalla A alla Z", "ja": "AからZへ並べ替え", "zh": "按 A 到 Z 排序", "ko": "A부터 Z 순으로 정렬", "ar": "فرز من A إلى Z" },
+    "keywords": {
+      "es": ["orden alfabético", "alfabéticamente", "abecedario", "por nombre", "lista", "tabla", "ascendente"],
+      "en": ["alphabetical", "alphabetically", "by name", "letters", "list", "table", "ascending"]
+    }
+  },
+  "sort-z-a": {
+    "label": { "es": "Ordenar de la Z a la A", "en": "Sort Z to A", "pt": "Classificar de Z a A", "fr": "Trier de Z à A", "de": "Von Z bis A sortieren", "it": "Ordina dalla Z alla A", "ja": "ZからAへ並べ替え", "zh": "按 Z 到 A 排序", "ko": "Z부터 A 순으로 정렬", "ar": "فرز من Z إلى A" },
+    "keywords": {
+      "es": ["orden alfabético", "alfabéticamente", "abecedario", "por nombre", "lista", "tabla", "orden inverso"],
+      "en": ["alphabetical", "alphabetically", "by name", "letters", "list", "table", "reverse alphabetical"]
+    }
+  },
+  "sort-0-9": {
+    "label": { "es": "Ordenar del 0 al 9", "en": "Sort 0 to 9", "pt": "Classificar de 0 a 9", "fr": "Trier de 0 à 9", "de": "Von 0 bis 9 sortieren", "it": "Ordina da 0 a 9", "ja": "0から9へ並べ替え", "zh": "按 0 到 9 排序", "ko": "0부터 9 순으로 정렬", "ar": "فرز من 0 إلى 9" },
+    "keywords": {
+      "es": ["orden numérico", "números de menor a mayor", "valores numéricos", "cantidad", "precio", "tabla", "ascendente"],
+      "en": ["numeric order", "lowest number first", "numbers", "amount", "price", "table", "ascending"]
+    }
+  },
+  "sort-9-0": {
+    "label": { "es": "Ordenar del 9 al 0", "en": "Sort 9 to 0", "pt": "Classificar de 9 a 0", "fr": "Trier de 9 à 0", "de": "Von 9 bis 0 sortieren", "it": "Ordina da 9 a 0", "ja": "9から0へ並べ替え", "zh": "按 9 到 0 排序", "ko": "9부터 0 순으로 정렬", "ar": "فرز من 9 إلى 0" },
+    "keywords": {
+      "es": ["orden numérico", "números de mayor a menor", "valores numéricos", "cantidad", "precio", "tabla", "orden inverso"],
+      "en": ["numeric order", "highest number first", "numbers", "amount", "price", "table", "reverse numeric"]
+    }
+  },
+  "rows": {
+    "label": { "es": "Diseño en filas", "en": "Rows", "pt": "Layout em linhas", "fr": "Disposition en lignes", "de": "Zeilenlayout", "it": "Layout a righe", "ja": "行レイアウト", "zh": "行布局", "ko": "행 레이아웃", "ar": "تخطيط صفوف" },
+    "keywords": {
+      "es": ["franjas", "bandas horizontales", "filas de contenido", "secciones", "dividir en filas", "tabla", "estructura"],
+      "en": ["horizontal bands", "one above another", "layout", "sections", "table", "split horizontally", "grid"]
+    }
+  },
+  "columns-gear": {
+    "label": { "es": "Personalizar columnas", "en": "Customize columns", "pt": "Personalizar colunas", "fr": "Personnaliser les colonnes", "de": "Spalten anpassen", "it": "Personalizza colonne", "ja": "列をカスタマイズ", "zh": "自定义列", "ko": "열 맞춤 설정", "ar": "تخصيص الأعمدة" },
+    "keywords": {
+      "es": ["mostrar columnas", "ocultar columnas", "ordenar columnas", "tabla de datos", "campos visibles", "configurar tabla", "vista"],
+      "en": ["show columns", "hide columns", "column order", "data table", "visible fields", "table settings", "column picker"]
+    }
+  },
+  "search-check": {
+    "label": { "es": "Coincidencia encontrada", "en": "Match found", "pt": "Correspondência encontrada", "fr": "Correspondance trouvée", "de": "Treffer gefunden", "it": "Corrispondenza trovata", "ja": "一致あり", "zh": "已找到匹配项", "ko": "일치 항목 찾음", "ar": "تم العثور على تطابق" },
+    "keywords": {
+      "es": ["resultado", "encontrado", "búsqueda exitosa", "lupa", "verificado", "disponible", "hay resultados"],
+      "en": ["result", "found", "successful search", "magnifier", "verified", "available", "results found"]
+    }
+  },
+  "search-star": {
+    "label": { "es": "Búsqueda guardada", "en": "Saved search", "pt": "Pesquisa salva", "fr": "Recherche enregistrée", "de": "Gespeicherte Suche", "it": "Ricerca salvata", "ja": "保存した検索", "zh": "已保存的搜索", "ko": "저장된 검색", "ar": "بحث محفوظ" },
+    "keywords": {
+      "es": ["alerta de empleo", "alertas", "nuevos resultados", "búsqueda favorita", "lupa", "inmuebles", "seguir búsqueda"],
+      "en": ["job alert", "alerts", "new matches", "favorite search", "magnifier", "listings", "follow search"]
+    }
+  },
+  "arrow-turn-right-down": {
+    "label": { "es": "Girar a la derecha y bajar", "en": "Turn right and down", "pt": "Virar à direita e descer", "fr": "Tourner à droite puis descendre", "de": "Nach rechts, dann nach unten", "it": "Svolta a destra e scendi", "ja": "右へ曲がって下へ", "zh": "向右再向下", "ko": "오른쪽으로 돌아 아래로", "ar": "يمينًا ثم إلى الأسفل" },
+    "keywords": {
+      "es": ["esquina", "cambio de dirección", "bajar", "flecha en ángulo", "paso siguiente", "continuar abajo", "recorrido"],
+      "en": ["corner", "change direction", "go down", "angled arrow", "next step", "continue below", "path"]
+    }
+  },
+  "arrow-turn-left-down": {
+    "label": { "es": "Girar a la izquierda y bajar", "en": "Turn left and down", "pt": "Virar à esquerda e descer", "fr": "Tourner à gauche puis descendre", "de": "Nach links, dann nach unten", "it": "Svolta a sinistra e scendi", "ja": "左へ曲がって下へ", "zh": "向左再向下", "ko": "왼쪽으로 돌아 아래로", "ar": "يسارًا ثم إلى الأسفل" },
+    "keywords": {
+      "es": ["esquina", "cambio de dirección", "bajar", "flecha en ángulo", "siguiente renglón", "descender", "recorrido"],
+      "en": ["corner", "change direction", "go down", "angled arrow", "next line", "descend", "path"]
+    }
+  },
+  "scale-3d": {
+    "label": { "es": "Escalar en 3D", "en": "Scale in 3D", "pt": "Dimensionar em 3D", "fr": "Mise à l’échelle 3D", "de": "3D-Skalierung", "it": "Scala in 3D", "ja": "3D拡大縮小", "zh": "3D 缩放", "ko": "3D 크기 조정", "ar": "تحجيم ثلاثي الأبعاد" },
+    "keywords": {
+      "es": ["redimensionar", "modelo 3d", "ejes", "agrandar", "reducir", "transformar", "modelado"],
+      "en": ["resize", "3d model", "axes", "enlarge", "shrink", "transform", "modeling"]
+    }
+  },
+  "mouse-middle-click": {
+    "label": { "es": "Clic central", "en": "Middle click", "pt": "Clique do meio", "fr": "Clic du milieu", "de": "Mittelklick", "it": "Clic centrale", "ja": "中クリック", "zh": "中键单击", "ko": "가운데 클릭", "ar": "نقر بالزر الأوسط" },
+    "keywords": {
+      "es": ["botón central", "presionar la rueda", "abrir en pestaña nueva", "ratón", "mouse", "desplazar vista", "atajo"],
+      "en": ["middle button", "wheel click", "open in new tab", "mouse", "shortcut", "pan view", "instructions"]
+    }
+  },
+  "tabs-x": {
+    "label": { "es": "Cerrar pestaña", "en": "Close tab", "pt": "Fechar aba", "fr": "Fermer l’onglet", "de": "Tab schließen", "it": "Chiudi scheda", "ja": "タブを閉じる", "zh": "关闭标签页", "ko": "탭 닫기", "ar": "إغلاق علامة التبويب" },
+    "keywords": {
+      "es": ["cerrar otras pestañas", "navegador", "quitar pestaña", "descartar", "ctrl w", "ordenar pestañas", "salir"],
+      "en": ["close other tabs", "browser", "remove tab", "dismiss", "cmd w", "tidy tabs", "exit"]
+    }
+  },
+  "filter-star": {
+    "label": { "es": "Filtro guardado", "en": "Saved filter", "pt": "Filtro salvo", "fr": "Filtre enregistré", "de": "Gespeicherter Filter", "it": "Filtro salvato", "ja": "保存済みフィルター", "zh": "已保存的筛选", "ko": "저장된 필터", "ar": "عامل تصفية محفوظ" },
+    "keywords": {
+      "es": ["filtro favorito", "vista guardada", "embudo", "filtro con estrella", "reutilizar filtro", "búsqueda frecuente", "segmento"],
+      "en": ["favorite filter", "saved view", "funnel", "starred filter", "reuse filter", "frequent search", "segment"]
+    }
   }
 }

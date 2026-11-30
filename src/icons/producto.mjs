@@ -5,6 +5,7 @@
 // another shape is a custom badge, and the engine clears the base with a clearance of paper.
 import { arc, badge, circ, cursor, dot, drop, f, flipPath, head, line, polar, roundpoly, sq, turnPath } from '../../engine/geometry.mjs';
 import { transform } from '../../engine/variants.mjs';
+import edicion from './edicion.mjs';
 import nucleo from './nucleo.mjs';
 
 const N = nucleo.icons;
@@ -347,50 +348,41 @@ const statusBadge = (...sign) => {
 
 // ── Round 12 ──
 /**
- * A closed outline as dashes about `dash` long with gaps of `gap` (1.5 of paper between their round
- * caps), one dash centered on the outline's point nearest `center` (a square corner stays whole).
+ * Edicion's padding frame, dotted: dense dots (r 0.3) on a rectangle with corners of radius `r`, one
+ * at the middle of each corner and the rest spread evenly along each side, `step` or more apart.
  */
-function dashed(d, { dash = 2.5, gap = 3, center } = {}) {
-  const pts = samples(d, 0.05);
-  const acc = [0];
-  for (let k = 1; k < pts.length; k++) acc.push(acc[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
-  const L = acc.at(-1);
-  const n = Math.max(1, Math.round(L / (dash + gap)));
-  const per = L / n;
-  let phase = 0;
-  if (center) {
-    let best = 0;
-    pts.forEach((q, k) => {
-      if (Math.hypot(q[0] - center[0], q[1] - center[1]) < Math.hypot(pts[best][0] - center[0], pts[best][1] - center[1])) best = k;
-    });
-    phase = acc[best] - (per - gap) / 2;
-  }
-  const at = (t) => {
-    const u = ((t % L) + L) % L;
-    let k = 1;
-    while (k < acc.length - 1 && acc[k] < u) k++;
-    const w = (u - acc[k - 1]) / (acc[k] - acc[k - 1] || 1);
-    return [pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * w, pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * w];
-  };
+function dottedFrame(x0, y0, x1, y1, r = 1, step = 2.9) {
+  const corners = [[x0 + r, y0 + r, 180], [x1 - r, y0 + r, 270], [x1 - r, y1 - r, 360], [x0 + r, y1 - r, 450]];
+  const sides = [x1 - x0 - 2 * r, y1 - y0 - 2 * r, x1 - x0 - 2 * r, y1 - y0 - 2 * r];
+  const dirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+  const on = ([cx, cy], deg) => polar(cx, cy, r, deg);
+  const quarter = (r * Math.PI) / 4;
   const out = [];
-  for (let q = 0; q < n; q++) {
-    const s0 = phase + q * per;
-    const run = [];
-    for (let t = s0; t < s0 + per - gap; t += 0.25) run.push(at(t));
-    run.push(at(s0 + per - gap));
-    // Straight runs merge into one segment
-    const keep = run.filter((pt, j) => {
-      if (j === 0 || j === run.length - 1) return true;
-      const [a, b] = [run[j - 1], run[j + 1]];
-      return Math.abs((b[0] - a[0]) * (pt[1] - a[1]) - (b[1] - a[1]) * (pt[0] - a[0])) > 1e-3;
-    });
-    out.push(line(...keep));
-  }
-  return out;
+  corners.forEach((c, i) => {
+    const next = corners[(i + 1) % 4];
+    out.push(on(c, c[2] + 45));
+    const L = sides[i] + 2 * quarter;
+    const n = Math.max(1, Math.floor(L / step));
+    for (let j = 1; j < n; j++) {
+      const s = (j * L) / n;
+      if (s < quarter) out.push(on(c, c[2] + 45 + ((s / r) * 180) / Math.PI));
+      else if (s < quarter + sides[i]) {
+        const e = on(c, c[2] + 90);
+        out.push([e[0] + dirs[i][0] * (s - quarter), e[1] + dirs[i][1] * (s - quarter)]);
+      } else out.push(on(next, next[2] + (((s - quarter - sides[i]) / r) * 180) / Math.PI));
+    }
+  });
+  return out.map((p) => dot(...p, 0.3));
 }
 // Retrospective: núcleo's comment holding what went well (a plus) and what to change (a minus), side
 // by side (on a board split in two, with notes under them, it read as a calculator)
 const RETRO = [N.comment.d[0], line([8.5, 10], [8.5, 13.5]), line([6.75, 11.75], [10.25, 11.75]), line([13.75, 11.75], [17.25, 11.75])];
+// The phone of prototype-mobile: 8 wide (a 7.5 one has no room for its speaker slot, 3 clear of the
+// sides), as tall as the portrait keyline, its slot 3 below the top as in dispositivos' smartphone
+const PHONE = (x) => [box(x, 2.75, 8, 18.5, 2.5), line([x + 3, 5.75], [x + 5, 5.75])];
+// Layout grid: three columns across the landscape keyline, 3 apart (their holes stay open at 2.1; as
+// tall as the square keyline they went past the density limit)
+const COLUMN_W = (19 - 6) / 3;
 
 // ---------------------------------------------------------------------------------------------
 // Icons
@@ -437,11 +429,17 @@ const icons = {
   },
   'prototype-mobile': {
     tags: ['prototipo móvil', 'prototipo de app', 'pantallas de app', 'mobile prototype', 'app prototype', 'clickable app'],
-    // prototype on two phones: its screens as tall as the portrait keyline, the arrow from the hotspot
-    // on the first landing on the second (alone, a phone with an arrow leaving it read as log-out)
-    d: [box(2.5, 2.75, 7.5, 18.5, 2.5), box(14, 2.75, 7.5, 18.5, 2.5)],
+    // prototype on two phones, each with its speaker slot (without them the two tall screens were
+    // prototype's own, only taller), the arrow from the hotspot on the first landing on the second
+    // (alone, a phone with an arrow leaving it read as log-out). The tip stops 0.75 short of the second
+    // phone's middle: its arms' clearance then cuts that phone's edge in one run with the shaft's, and
+    // no sliver of the edge between them comes and goes with the weight
+    d: (() => {
+      const [a, b] = [PHONE(2.5), PHONE(13.5)];
+      return [a[0], b[0], a[1], b[1]];
+    })(),
     badge: (() => {
-      const [from, to] = [[6.25, 12], [17.25, 12]];
+      const [from, to] = [[6.5, 12], [16.75, 12]];
       const hotspot = dot(...from);
       const tip = head(to, [1, 0], 3.4);
       return own([hotspot, line(from, to), tip], `${hotspot}${retrace(from, to)}${tip}`);
@@ -449,9 +447,9 @@ const icons = {
   },
   'prototype-hotspot': {
     tags: ['zona interactiva', 'hotspot', 'área clicable', 'prototype hotspot', 'hotspot', 'clickable area'],
-    // The hotspot a designer draws: a dashed area on the square keyline, and the engine's pointer
-    // clicking inside it, 3 clear of its dashes
-    d: [...dashed(SQUARE, { center: [20.75, 20.75] }), cursor([9, 6.5], 0.58)],
+    // The hotspot a designer draws: edicion's selection marquee (the set's dashed area) and the
+    // engine's pointer clicking inside it, 3 or more clear of its dashes
+    d: [...edicion.icons.selection.d, cursor([9, 6.5], 0.58)],
   },
   moodboard: {
     tags: ['moodboard', 'tablero de inspiración', 'referencias', 'mood board', 'inspiration', 'collage'],
@@ -549,9 +547,17 @@ const icons = {
   },
   'safe-area': {
     tags: ['área segura', 'muesca', 'márgenes del sistema', 'safe area', 'notch', 'safe zone'],
-    // The phone with its notch, and the area clear of it and of the home bar: its four corners, the
-    // dashes of a dashed outline long enough to turn them
-    d: [PORT, pill(9.75, 6.1, 4.5, 0.8), ...dashed(box(7.75, 10.25, 8.5, 8, 2), { dash: 5, gap: 3, center: [16.25, 18.25] })],
+    // The phone's screen with its speaker slot, and the area clear of it as edicion's padding draws an
+    // inset: a dotted frame 3 in from the sides and the bottom and 3 below the slot. (Its four corners
+    // alone, as dashes, read as a scanner's viewfinder on the phone.)
+    d: [PORT, line([10.5, 5.75], [13.5, 5.75]), ...dottedFrame(7.75, 8.75, 16.25, 18.25)],
+  },
+  'layout-grid': {
+    tags: ['cuadrícula de columnas', 'retícula', 'columnas del diseño', 'layout grid', 'column grid', 'columns'],
+    // The column grid of a design tool: three columns side by side filling the landscape keyline, 3
+    // apart. (Inside a frame they had no room for their holes: a frame split by lines is navegacion's
+    // view-columns, and split by pairs of lines it read as a grille.)
+    d: [0, 1, 2].map((i) => box(2.5 + i * (COLUMN_W + 3), 5, COLUMN_W, 14, 1.25)),
   },
   'above-the-fold': {
     tags: ['above the fold', 'primera pantalla', 'pliegue', 'above the fold', 'first screen', 'page fold'],
@@ -700,8 +706,10 @@ const icons = {
   },
   'affinity-map': {
     tags: ['mapa de afinidad', 'agrupar notas', 'síntesis de investigación', 'affinity map', 'affinity diagram', 'clustering'],
-    // Research notes in two clusters: three at the top left, two at the right, 5 apart from them
-    d: [box(2.75, 2.75, 4, 4, 1), box(9.75, 2.75, 4, 4, 1), box(6.25, 9.75, 4, 4, 1), box(17.25, 10.75, 4, 4, 1), box(17.25, 17.75, 4, 4, 1)],
+    // Research notes in two clusters across the diagonal: three at the top left, two at the bottom
+    // right, 3 apart within a cluster and 5 apart between them, the middle left empty. (Three and two
+    // side by side stood barely farther apart than the notes in them: five scattered squares.)
+    d: [box(2.75, 2.75, 4, 4, 1), box(9.75, 2.75, 4, 4, 1), box(2.75, 9.75, 4, 4, 1), box(10.25, 17.25, 4, 4, 1), box(17.25, 17.25, 4, 4, 1)],
   },
   retrospective: {
     tags: ['retrospectiva', 'qué salió bien', 'qué mejorar', 'retrospective', 'retro', 'sprint review'],
@@ -1054,7 +1062,8 @@ const FILL = {
   'story-map': { solid: [0, 1, 2], lines: [3, 4, 5, 6, 7, 8] },
   'planning-poker': { solid: [0] },
   // Round 12
-  'prototype-mobile': { solid: [0, 1] },
+  // The speaker slots are cut out of the phones
+  'prototype-mobile': { solid: [0, 1], cut: [2, 3] },
   'prototype-hotspot': (() => {
     const n = icons['prototype-hotspot'].d.length;
     return { solid: [n - 1], lines: Array.from({ length: n - 1 }, (_, i) => i) };
@@ -1062,8 +1071,9 @@ const FILL = {
   'feature-flag-person': { solid: [1], wire: [0], cut: [2] },
   'affinity-map': { solid: [0, 1, 2, 3, 4] },
   retrospective: { solid: [0], cut: [1, 2, 3] },
-  // The safe area's corners are cut out with the notch: filled, without them it was only a phone
-  'safe-area': { solid: [0], cut: [1, 2, 3, 4, 5] },
+  // The slot and the safe area's dots are cut out: filled, without them it was only a phone
+  'safe-area': { solid: [0], cut: icons['safe-area'].d.map((_, i) => i).slice(1) },
+  'layout-grid': { solid: [0, 1, 2] },
   'above-the-fold': { solid: [0], cut: [1, 2, 3, 4, 5] },
 };
 for (const [name, spec] of Object.entries(FILL)) {
@@ -1173,14 +1183,21 @@ const PORT16 = pbox(3, 1, 12, 14, 3.5);
   icons['rage-click'].small = { d, fill: { solid: [d[0]], lines: [d[1], d[2]] } };
 }
 
-// Round 12. The phones, the badges of our own and the dashed areas on the pixel grid; the custom
-// badges lose their ring and keep a larger sign, as the engine's pixel badges do
+// Round 12. The phones, the badges of our own, the notes, the columns and the dotted area on the pixel
+// grid; the custom badges lose their ring and keep a larger sign, as the engine's pixel badges do
 {
   const RING16 = circ(17.25, 17.25, 4.25);
   const sign16 = (d, fill) => ({ d, knock: `${RING16}${d.join('')}`, ...(fill && { fill }) });
+  // The phones with their speaker slots a pixel each (without them, two tall frames and the arrow
+  // between them read as an H)
   const phones = [pbox(1, 1, 5, 14, 1.5), pbox(10, 1, 14, 14, 1.5)];
+  const slots = [circ(...g(3, 3), 0.1), circ(...g(12, 3), 0.1)];
   const arrow16 = [dot(px(3), px(7), 0.1), pl([3, 7], [11, 7]), pl([10, 6], [11, 7], [10, 8])];
-  icons['prototype-mobile'].small = { d: phones, fill: { solid: phones }, badge: { d: arrow16, knock: `${arrow16[0]}${retrace(g(3, 7), g(11, 7))}${arrow16[2]}` } };
+  icons['prototype-mobile'].small = {
+    d: [...phones, ...slots],
+    fill: { solid: phones, cut: slots },
+    badge: { d: arrow16, knock: `${arrow16[0]}${retrace(g(3, 7), g(11, 7))}${arrow16[2]}` },
+  };
   const play = roundpoly([g(10, 9), g(13, 11), g(10, 13)], 0.3);
   icons['sprint-play'].small = { d: icons['sprint-play'].d, badge: sign16([play], { solid: [play] }) };
   const head16 = circ(px(11), px(9), 1.5);
@@ -1192,10 +1209,20 @@ const PORT16 = pbox(3, 1, 12, 14, 3.5);
   };
   const retro = [N.comment.d[0], pl([5, 5], [5, 9]), pl([3, 7], [7, 7]), pl([9, 7], [12, 7])];
   icons.retrospective.small = { d: retro, fill: { solid: [retro[0]], cut: retro.slice(1) } };
+  // The safe area's dots a pixel each and a pixel apart, all round a frame five pixels across, a pixel
+  // clear of the screen's left edge and of the slot. Centered on the ten-pixel screen, the frame was
+  // six across and only its sides could keep the rhythm: two dotted columns read as a film strip
   const phone = pbox(3, 1, 12, 14, 2.5);
-  const island = pl([6, 3], [9, 3]);
-  const corners = [pl([5, 7], [5, 5], [7, 5]), pl([8, 5], [10, 5], [10, 7]), pl([10, 10], [10, 12], [8, 12]), pl([7, 12], [5, 12], [5, 10])];
-  icons['safe-area'].small = { d: [phone, island, ...corners], fill: { solid: [phone], cut: [island, ...corners] } };
+  const slot = pl([6, 3], [8, 3]);
+  const ring = [[5, 5], [7, 5], [9, 5], [9, 7], [9, 9], [9, 11], [7, 11], [5, 11], [5, 9], [5, 7]];
+  const area = ring.map(([c, r]) => circ(...g(c, r), 0.1));
+  icons['safe-area'].small = { d: [phone, slot, ...area], fill: { solid: [phone], cut: [slot, ...area] } };
+  // The notes three pixels across, two apart in a cluster
+  const notes = [[1, 1], [6, 1], [1, 6], [7, 11], [12, 11]].map(([c, r]) => pbox(c, r, c + 2, r + 2, 0.75));
+  icons['affinity-map'].small = { d: notes, fill: { solid: notes } };
+  // The columns four pixels across with a pixel of paper between them, on the landscape keyline's rows
+  const columns = [1, 6, 11].map((c) => pbox(c, 3, c + 3, 12, 1));
+  icons['layout-grid'].small = { d: columns, fill: { solid: columns } };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1267,11 +1294,12 @@ const PARTS = {
   'chart-velocity': { axis: [0], bars: [1, 2, 3, 4, 5, 6] },
   'planning-poker': { back: [0] },
   // Round 12
-  'prototype-mobile': { screens: [0, 1] },
+  'prototype-mobile': { screens: [0, 1], speakers: [2, 3] },
   'prototype-hotspot': { hotspot: icons['prototype-hotspot'].d.map((_, i) => i).slice(0, -1), pointer: [icons['prototype-hotspot'].d.length - 1] },
   'affinity-map': { notes: [0, 1, 2], cluster: [3, 4] },
   retrospective: { bubble: [0], well: [1, 2], change: [3] },
-  'safe-area': { screen: [0], notch: [1], area: icons['safe-area'].d.map((_, i) => i).slice(2) },
+  'safe-area': { screen: [0], speaker: [1], area: icons['safe-area'].d.map((_, i) => i).slice(2) },
+  'layout-grid': { columns: [0, 1, 2] },
   'above-the-fold': { page: [0], content: [1, 2], fold: [3, 4, 5] },
 };
 // Families that share a base
@@ -1299,8 +1327,12 @@ variants(['product-tour'], { square: false });
 variants(['tree-test'], { circle: false, square: false, slash: false });
 // Loose lines: slashing them says nothing
 variants(['double-diamond', 'multivariate-test', 'impact-effort', 'sprint'], { slash: false });
-// Round 12: square boards and frames aren't enclosed again; a dashed area takes no slash
+// Round 12: a bubble isn't enclosed in a circle; the hotspot's marquee, like edicion's selection,
+// isn't enclosed in a square nor slashed
 variants(['retrospective'], { circle: false });
+variants(['prototype-hotspot'], { square: false, slash: false });
+// Five small notes at 58 % in a ring turn to mush
+variants(['affinity-map'], { circle: false });
 
 // ---------------------------------------------------------------------------------------------
 // Mirroring (DESIGN.md › Mirroring): flows that read left to right

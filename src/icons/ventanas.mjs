@@ -446,10 +446,11 @@ const icons = {
   // Remote desktop: a monitor (screen, stem and foot) in front of the window's corner (a custom
   // badge: the engine clears the window around the screen and the box under it, out to the corner,
   // so no sliver of the corner survives). In the body it came out too small to read.
-  // Floating toolbar: the toolbar, shorter, over two lines of text it acts on
+  // Floating toolbar: the toolbar, shorter, over two lines of text it acts on, the three centered on
+  // the canvas
   'toolbar-floating': {
     tags: ['barra flotante', 'menú de selección', 'formato de texto', 'floating toolbar', 'selection menu', 'bubble menu'],
-    d: [capsule(4.25, 3.25, 15.5, 6.5), ...[8.5, 12, 15.5].map((x) => tool(x, 6.5)), line([3.25, 14.25], [20.75, 14.25]), line([3.25, 18.25], [14.75, 18.25])],
+    d: [capsule(4.25, 4.5, 15.5, 6.5), ...[8.5, 12, 15.5].map((x) => tool(x, 7.75)), line([3.25, 15.5], [20.75, 15.5]), line([3.25, 19.5], [14.75, 19.5])],
   },
   'remote-desktop': {
     tags: ['escritorio remoto', 'control remoto', 'otra computadora', 'remote desktop', 'remote access', 'vnc'],
@@ -1184,6 +1185,10 @@ small('window', WINDOW16, W16_FILL());
   const sign16 = (d) => ({ d, knock: `${BADGE_RING}${d.join('')}` });
   small('window-maximize', WINDOW16, W16_FILL(), sign16([pl([9, 13], [13, 9]), pl([11, 9], [13, 9], [13, 11]), pl([9, 11], [9, 13], [11, 13])]));
   for (const kind of ['clock', 'arrow-up']) small(`window-${kind === 'clock' ? 'clock' : 'update'}`, WINDOW16, W16_FILL(), badge(kind, { size: 16 }));
+  // Offline: the badge's empty ring as an octagon through pixel centers, seven pixels across (a
+  // circle there came out gray)
+  const ring = roundpoly([[10, 8], [12, 8], [14, 10], [14, 12], [12, 14], [10, 14], [8, 12], [8, 10]].map(([c, r]) => g(c, r)), 0.3);
+  small('window-offline', WINDOW16, W16_FILL(), own([ring], ring));
   // The thirds: two pixel columns each (a half takes three), a column of paper from the frame
   for (const [name, c0] of [['window-snap-left-third', 4], ['window-snap-center-third', 7], ['window-snap-right-third', 10]]) {
     const tile = box16(c0, 4, c0 + 1, 11, 0.75);
@@ -1207,7 +1212,7 @@ small('window', WINDOW16, W16_FILL());
   const sm = [FRAME16, pl([2, 9], [13, 9]), dot16(5, 11), cline([g(2, 4), g(8, 4), g(8, 9)], [0, 1.5, 0]), pl([4, 6], [6, 6])];
   small('start-menu', sm, { solid: [FRAME16], cut: [rowCut16(9), ...sm.slice(2)] });
   // Floating toolbar: the capsule six rows deep, its tools 2 × 2 blocks a pixel apart, and two lines
-  const tf = [capsule(px(2), px(1), 16.5, 7.5), block16(4, 3), block16(7, 3), block16(10, 3), pl([1, 9], [14, 9]), pl([1, 12], [10, 12])];
+  const tf = [capsule(px(2), px(2), 16.5, 7.5), block16(4, 4), block16(7, 4), block16(10, 4), pl([1, 10], [14, 10]), pl([1, 13], [10, 13])];
   small('toolbar-floating', tf, { solid: [tf[0]], cut: tf.slice(1, 4), lines: tf.slice(4) });
   // Hide the dock: dock's pixel screen, the bar sunk through its bottom row and a chevron with a
   // two-pixel point (the screen's middle falls between two columns) two rows above the bar

@@ -579,5 +579,54 @@
       "es": ["tamaño de pantalla", "pulgadas", "televisión", "monitor", "de esquina a esquina", "rectángulo"],
       "en": ["screen size", "inches", "tv", "monitor", "corner to corner", "rectangle"]
     }
+  },
+  "square": {
+    "label": { "es": "Cuadrado", "en": "Square", "pt": "Quadrado", "fr": "Carré", "de": "Quadrat", "it": "Quadrato", "ja": "正方形", "zh": "正方形", "ko": "정사각형", "ar": "مربع" },
+    "keywords": {
+      "es": ["forma básica", "figura", "cuatro lados iguales", "cuadro", "geometría", "proporción 1:1", "herramienta de rectángulo"],
+      "en": ["basic shape", "figure", "four equal sides", "box", "geometry", "1:1", "rectangle tool"]
+    }
+  },
+  "squircle": {
+    "label": { "es": "Superelipse", "en": "Squircle", "pt": "Superelipse", "fr": "Superellipse", "de": "Superellipse", "it": "Superellisse", "ja": "超楕円", "zh": "超椭圆", "ko": "슈퍼타원", "ar": "مربع بزوايا ناعمة" },
+    "keywords": {
+      "es": ["cuadrado suave", "forma de ícono de app", "esquinas continuas", "cuadrado redondeado", "contorno de ícono", "ios", "suavizado de esquinas"],
+      "en": ["superellipse", "app icon shape", "continuous corners", "rounded square", "icon outline", "ios", "corner smoothing"]
+    }
+  },
+  "dodecahedron": {
+    "label": { "es": "Dodecaedro", "en": "Dodecahedron", "pt": "Dodecaedro", "fr": "Dodécaèdre", "de": "Dodekaeder", "it": "Dodecaedro", "ja": "十二面体", "zh": "十二面体", "ko": "십이면체", "ar": "اثنا عشري الأوجه" },
+    "keywords": {
+      "es": ["sólido platónico", "doce caras", "pentágonos", "dado de 12 caras", "d12", "geometría", "poliedro"],
+      "en": ["platonic solid", "twelve faces", "pentagons", "12-sided die", "d12", "geometry", "polyhedron"]
+    }
+  },
+  "line-end-dot": {
+    "label": { "es": "Extremo de línea con punto", "en": "Dot line end", "pt": "Fim de linha com ponto", "fr": "Extrémité de ligne en point", "de": "Linienende mit Punkt", "it": "Fine linea a punto", "ja": "点の線端", "zh": "圆点线端", "ko": "점 모양 선 끝", "ar": "نهاية خط بنقطة" },
+    "keywords": {
+      "es": ["marcador", "conector", "línea de tiempo", "diagrama", "punta de línea", "nodo", "terminación"],
+      "en": ["marker", "connector", "timeline", "diagram", "endpoint", "node", "line ending"]
+    }
+  },
+  "line-end-diamond": {
+    "label": { "es": "Extremo de línea con rombo", "en": "Diamond line end", "pt": "Fim de linha com losango", "fr": "Extrémité de ligne en losange", "de": "Linienende mit Raute", "it": "Fine linea a rombo", "ja": "ひし形の線端", "zh": "菱形线端", "ko": "마름모 모양 선 끝", "ar": "نهاية خط بمعين" },
+    "keywords": {
+      "es": ["marcador", "conector", "agregación", "uml", "diagrama", "punta de línea", "diamante"],
+      "en": ["marker", "connector", "aggregation", "uml", "diagram", "line ending", "rhombus"]
+    }
+  },
+  "acute-angle": {
+    "label": { "es": "Ángulo agudo", "en": "Acute angle", "pt": "Ângulo agudo", "fr": "Angle aigu", "de": "Spitzer Winkel", "it": "Angolo acuto", "ja": "鋭角", "zh": "锐角", "ko": "예각", "ar": "زاوية حادة" },
+    "keywords": {
+      "es": ["menos de 90 grados", "geometría", "triángulo", "medir", "matemáticas", "escuela", "puntiagudo"],
+      "en": ["less than 90 degrees", "geometry", "triangle", "measure", "math", "school", "sharp"]
+    }
+  },
+  "symmetry-radial": {
+    "label": { "es": "Simetría radial", "en": "Radial symmetry", "pt": "Simetria radial", "fr": "Symétrie radiale", "de": "Radialsymmetrie", "it": "Simmetria radiale", "ja": "放射対称", "zh": "径向对称", "ko": "방사 대칭", "ar": "تناظر شعاعي" },
+    "keywords": {
+      "es": ["mandala", "caleidoscopio", "rotación", "repetir alrededor", "patrón circular", "dibujo", "espejo"],
+      "en": ["mandala", "kaleidoscope", "rotation", "repeat around center", "circular pattern", "drawing", "mirror"]
+    }
   }
 }

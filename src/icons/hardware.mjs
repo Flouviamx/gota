@@ -1286,8 +1286,9 @@ const icons = {
     tags: ['interruptor basculante', 'encendido y apagado', 'regleta', 'fuente de poder', 'rocker switch', 'power switch', 'on off switch'],
     // The rocker from the front, as on a power strip: the paddle split at its pivot, the line (on)
     // on the half that is up and the circle (off) on the other. From the side, its tilted paddle on
-    // the post read as a seesaw
-    d: [box(6.25, 2.75, 11.5, 18.5, 3), line([6.25, 11.5], [17.75, 11.5]), line([12, 5.75], [12, 8.5]), circ(12, 16.375, 1.875)],
+    // the post read as a seesaw. The paddle is a switch, not a container: round at every corner, as
+    // electrodomesticos' light-switch rocker and this file's slide switch
+    d: [sq(6.25, 2.75, 11.5, 18.5, 3), line([6.25, 11.5], [17.75, 11.5]), line([12, 5.75], [12, 8.5]), circ(12, 16.375, 1.875)],
   },
 };
 
@@ -1644,9 +1645,25 @@ variants(
     // Round 12, the rocker: the paddle 8 × 13 pixels around column 8, the pivot on a row, the line a
     // column of three pixels and the circle a ring of three, each three rows from the pivot (snapped,
     // both marks fell between pixels and the circle was a gray blot)
-    const paddle = plate(4, 1, 12, 14, 3);
+    const paddle = plate(4, 1, 12, 14, 3, true);
     const marks = [pl([4, 7], [12, 7]), pl([8, 3], [8, 5]), circ(...g(8, 10), 1.5)];
     small('rocker-switch', [paddle, ...marks], { solid: [paddle], cut: marks });
+  }
+  {
+    // Round 12, the two new ports on the plate the snap gives the others (columns and rows 2 to 13).
+    // USB-B: the mouth six pixels square, its top corners cut a pixel, and the tongue a 2 × 2 block
+    // a pixel clear of it. DisplayPort: the mouth ten pixels wide and five tall, its corner cut two
+    // pixels, and the tongue four pixels off the cut. Filled, the plate is solid with the mouth
+    // emptied and the tongue in ink, as at 24 px (snapped, the B's block and the DP's cut and tongue
+    // fell between pixels: gray smudges)
+    const face = plate(2, 2, 13, 13, 3.5);
+    const port = (name, pts, rr, inner) => {
+      const m = roundpoly(pts.map(([c, r]) => g(c, r)), rr);
+      const hole = roundpoly(pts.map(([c, r]) => g(c, r)).toReversed(), rr.toReversed());
+      small(name, [face, m, inner], { solid: [face + hole], cut: [m], wire: [inner] });
+    };
+    port('usb-b-port', [[7, 4], [8, 4], [10, 6], [10, 10], [5, 10], [5, 6]], [0.3, 0.3, 0.3, 0.3, 0.3, 0.3], sq(px(7), px(7), 1.5, 1.5, 0.3));
+    port('display-port', [[3, 5], [12, 5], [12, 9], [5, 9], [3, 7]], [0.5, 0.5, 0.5, 0.3, 0.3], pl([7, 7], [10, 7]));
   }
   {
     // The sensor breakout: four holes, the window and three pins one pixel apart; under a badge, the

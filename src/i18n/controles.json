@@ -754,5 +754,96 @@
       "es": ["progreso", "etapas", "asistente", "pago", "paso actual", "flujo", "checkout"],
       "en": ["progress", "stages", "wizard", "checkout", "current step", "stepper", "flow"]
     }
+  },
+  "input-copy": {
+    "label": { "es": "Campo con botón de copiar", "en": "Field with copy button", "pt": "Campo com botão de copiar", "fr": "Champ avec bouton de copie", "de": "Feld mit Kopieren-Button", "it": "Campo con pulsante di copia", "ja": "コピーボタン付き入力欄", "zh": "带复制按钮的输入框", "ko": "복사 버튼이 있는 입력란", "ar": "حقل مع زر نسخ" },
+    "keywords": {
+      "es": ["clave de API", "enlace de invitación", "copiar al portapapeles", "token", "solo lectura", "compartir enlace", "código de referido"],
+      "en": ["API key", "invite link", "copy to clipboard", "token", "read-only", "share link", "referral code"]
+    }
+  },
+  "input-card": {
+    "label": { "es": "Campo de tarjeta", "en": "Card number field", "pt": "Campo do cartão", "fr": "Champ de carte bancaire", "de": "Kartennummernfeld", "it": "Campo numero di carta", "ja": "カード番号入力欄", "zh": "银行卡号输入框", "ko": "카드 번호 입력란", "ar": "حقل رقم البطاقة" },
+    "keywords": {
+      "es": ["número de tarjeta", "checkout", "pago con tarjeta", "datos de pago", "formulario de pago", "crédito o débito", "cvv"],
+      "en": ["credit card", "checkout", "card payment", "payment details", "payment form", "debit card", "cvv"]
+    }
+  },
+  "input-signature": {
+    "label": { "es": "Campo de firma", "en": "Signature field", "pt": "Campo de assinatura", "fr": "Champ de signature", "de": "Unterschriftsfeld", "it": "Campo firma", "ja": "署名欄", "zh": "签名栏", "ko": "서명란", "ar": "حقل التوقيع" },
+    "keywords": {
+      "es": ["firmar con el dedo", "firma electrónica", "rúbrica", "firmar aquí", "contrato", "conformidad", "formulario"],
+      "en": ["sign with finger", "e-signature", "sign here", "signature pad", "contract", "consent", "form builder"]
+    }
+  },
+  "input-formula": {
+    "label": { "es": "Campo de fórmula", "en": "Formula field", "pt": "Campo de fórmula", "fr": "Champ de formule", "de": "Formelfeld", "it": "Campo formula", "ja": "数式フィールド", "zh": "公式字段", "ko": "수식 필드", "ar": "حقل صيغة" },
+    "keywords": {
+      "es": ["campo calculado", "valor calculado", "base de datos", "total automático", "fx", "propiedad de fórmula", "cálculo"],
+      "en": ["calculated field", "computed value", "database", "auto total", "fx", "rollup", "formula property"]
+    }
+  },
+  "textarea-rich": {
+    "label": { "es": "Campo de texto enriquecido", "en": "Rich text field", "pt": "Campo de texto formatado", "fr": "Champ de texte enrichi", "de": "Rich-Text-Feld", "it": "Campo di testo formattato", "ja": "リッチテキスト欄", "zh": "富文本框", "ko": "서식 있는 텍스트 필드", "ar": "حقل نص منسق" },
+    "keywords": {
+      "es": ["editor", "negritas", "formato", "barra de formato", "WYSIWYG", "descripción", "listas y enlaces"],
+      "en": ["editor", "bold", "formatting", "formatting toolbar", "WYSIWYG", "description", "markdown"]
+    }
+  },
+  "select-multiple": {
+    "label": { "es": "Desplegable de selección múltiple", "en": "Multi-select dropdown", "pt": "Menu suspenso de seleção múltipla", "fr": "Liste déroulante à sélection multiple", "de": "Dropdown mit Mehrfachauswahl", "it": "Menu a tendina a selezione multipla", "ja": "複数選択ドロップダウン", "zh": "多选下拉框", "ko": "다중 선택 드롭다운", "ar": "قائمة منسدلة متعددة الاختيار" },
+    "keywords": {
+      "es": ["multiselect", "elegir varios", "varias opciones", "chips", "valores seleccionados", "filtros", "asignar etiquetas"],
+      "en": ["multiselect", "pick many", "several values", "chips", "selected values", "filters", "assign tags"]
+    }
+  },
+  "select-cascade": {
+    "label": { "es": "Selector en cascada", "en": "Cascading select", "pt": "Seletor em cascata", "fr": "Sélecteur en cascade", "de": "Kaskadenauswahl", "it": "Selettore a cascata", "ja": "カスケード選択", "zh": "级联选择器", "ko": "계단식 선택기", "ar": "منتقي متسلسل" },
+    "keywords": {
+      "es": ["cascader", "país, estado y ciudad", "categorías anidadas", "niveles", "jerarquía", "subcategoría", "menú dependiente"],
+      "en": ["cascader", "country, state, city", "nested categories", "levels", "hierarchy", "subcategory", "dependent dropdown"]
+    }
+  },
+  "radio-group-alert": {
+    "label": { "es": "Error en los botones de opción", "en": "Radio button error", "pt": "Erro nos botões de opção", "fr": "Erreur de bouton radio", "de": "Fehler bei Optionsfeldern", "it": "Errore nei pulsanti di opzione", "ja": "ラジオボタンのエラー", "zh": "单选按钮错误", "ko": "라디오 버튼 오류", "ar": "خطأ في أزرار الاختيار" },
+    "keywords": {
+      "es": ["sin seleccionar", "pregunta obligatoria", "validación", "estado de error", "falta elegir", "radio", "opción requerida"],
+      "en": ["nothing selected", "required question", "validation", "error state", "pick one", "radio group", "required choice"]
+    }
+  },
+  "button-check": {
+    "label": { "es": "Botón completado", "en": "Completed button", "pt": "Botão concluído", "fr": "Bouton terminé", "de": "Schaltfläche abgeschlossen", "it": "Pulsante completato", "ja": "完了したボタン", "zh": "已完成的按钮", "ko": "완료된 버튼", "ar": "زر مكتمل" },
+    "keywords": {
+      "es": ["éxito", "hecho", "enviado", "guardado", "confirmado", "acción terminada", "palomita"],
+      "en": ["success", "done", "sent", "saved", "confirmed", "action complete", "check mark"]
+    }
+  },
+  "button-floating-menu": {
+    "label": { "es": "Menú de botón flotante", "en": "Floating action menu", "pt": "Menu do botão flutuante", "fr": "Menu du bouton flottant", "de": "Speed-Dial-Menü", "it": "Menu del pulsante mobile", "ja": "スピードダイヤル", "zh": "悬浮按钮菜单", "ko": "스피드 다이얼", "ar": "قائمة زر الإجراء العائم" },
+    "keywords": {
+      "es": ["speed dial", "fab", "acciones rápidas", "menú del fab", "crear", "botón redondo", "desplegar acciones"],
+      "en": ["speed dial", "fab", "quick actions", "fab menu", "create", "round button", "expand actions"]
+    }
+  },
+  "form-reset": {
+    "label": { "es": "Restablecer formulario", "en": "Reset form", "pt": "Redefinir formulário", "fr": "Réinitialiser le formulaire", "de": "Formular zurücksetzen", "it": "Reimposta modulo", "ja": "フォームをリセット", "zh": "重置表单", "ko": "양식 초기화", "ar": "إعادة تعيين النموذج" },
+    "keywords": {
+      "es": ["limpiar formulario", "limpiar todos los campos", "valores iniciales", "empezar de nuevo", "deshacer cambios", "vaciar campos", "descartar"],
+      "en": ["clear form", "clear all fields", "initial values", "start over", "discard changes", "empty fields", "undo edits"]
+    }
+  },
+  "fieldset-plus": {
+    "label": { "es": "Agregar grupo de campos", "en": "Add field group", "pt": "Adicionar grupo de campos", "fr": "Ajouter un groupe de champs", "de": "Feldgruppe hinzufügen", "it": "Aggiungi gruppo di campi", "ja": "フィールドグループを追加", "zh": "添加字段组", "ko": "필드 그룹 추가", "ar": "إضافة مجموعة حقول" },
+    "keywords": {
+      "es": ["repetir campos", "otra dirección", "otro invitado", "agregar otro", "campos repetibles", "bloque dinámico", "más registros"],
+      "en": ["repeat fields", "another address", "another guest", "add another", "repeater", "dynamic fieldset", "add more"]
+    }
+  },
+  "form-responses": {
+    "label": { "es": "Respuestas del formulario", "en": "Form responses", "pt": "Respostas do formulário", "fr": "Réponses au formulaire", "de": "Formularantworten", "it": "Risposte al modulo", "ja": "フォームの回答", "zh": "表单回复", "ko": "양식 응답", "ar": "ردود النموذج" },
+    "keywords": {
+      "es": ["envíos", "respuestas de encuesta", "registros recibidos", "ver envíos", "exportar respuestas", "participantes", "resumen de respuestas"],
+      "en": ["form submissions", "survey answers", "entries", "received answers", "view responses", "export responses", "respondents"]
+    }
   }
 }

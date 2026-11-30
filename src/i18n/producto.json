@@ -530,5 +530,75 @@
       "es": ["estimación", "puntos de historia", "cartas", "Fibonacci", "estimar tareas", "scrum", "votación del equipo"],
       "en": ["estimation", "story points", "cards", "Fibonacci", "estimate tasks", "scrum", "team vote"]
     }
+  },
+  "prototype-mobile": {
+    "label": { "es": "Prototipo móvil", "en": "Mobile prototype", "pt": "Protótipo mobile", "fr": "Prototype mobile", "de": "Mobiler Prototyp", "it": "Prototipo mobile", "ja": "モバイルのプロトタイプ", "zh": "移动端原型", "ko": "모바일 프로토타입", "ar": "نموذج أولي للجوال" },
+    "keywords": {
+      "es": ["app", "celular", "interactivo", "pantallas enlazadas", "probar en el teléfono", "clicable", "demo"],
+      "en": ["app", "phone", "interactive", "linked screens", "test on device", "clickable", "demo"]
+    }
+  },
+  "prototype-hotspot": {
+    "label": { "es": "Zona interactiva del prototipo", "en": "Prototype hotspot", "pt": "Área clicável do protótipo", "fr": "Zone cliquable du prototype", "de": "Hotspot im Prototyp", "it": "Area cliccabile del prototipo", "ja": "プロトタイプのホットスポット", "zh": "原型热区", "ko": "프로토타입 핫스팟", "ar": "منطقة تفاعلية في النموذج الأولي" },
+    "keywords": {
+      "es": ["área clicable", "enlace entre pantallas", "conexión", "interacción", "flujo", "vincular", "zona de clic"],
+      "en": ["clickable area", "link screens", "connection", "interaction", "flow", "tap target", "link"]
+    }
+  },
+  "safe-area": {
+    "label": { "es": "Área segura", "en": "Safe area", "pt": "Área segura", "fr": "Zone de sécurité", "de": "Sicherer Bereich", "it": "Area sicura", "ja": "セーフエリア", "zh": "安全区域", "ko": "안전 영역", "ar": "المنطقة الآمنة" },
+    "keywords": {
+      "es": ["muesca de pantalla", "isla dinámica", "barra de estado", "márgenes seguros", "celular", "diseño móvil", "insets"],
+      "en": ["screen notch", "dynamic island", "status bar", "insets", "phone", "mobile design", "system bars"]
+    }
+  },
+  "layout-grid": {
+    "label": { "es": "Retícula de columnas", "en": "Layout grid", "pt": "Grade de layout", "fr": "Grille de mise en page", "de": "Layoutraster", "it": "Griglia di layout", "ja": "レイアウトグリッド", "zh": "布局网格", "ko": "레이아웃 그리드", "ar": "شبكة التخطيط" },
+    "keywords": {
+      "es": ["columnas", "columnas y medianiles", "cuadrícula de diseño", "12 columnas", "márgenes", "maquetación", "sistema de diseño"],
+      "en": ["columns", "gutter", "column grid", "12 columns", "margins", "design system", "frame grid"]
+    }
+  },
+  "above-the-fold": {
+    "label": { "es": "Por encima del pliegue", "en": "Above the fold", "pt": "Acima da dobra", "fr": "Au-dessus de la ligne de flottaison", "de": "Above the Fold", "it": "Sopra la piega", "ja": "ファーストビュー", "zh": "首屏", "ko": "첫 화면 영역", "ar": "الجزء الظاهر دون تمرير" },
+    "keywords": {
+      "es": ["parte superior de la página", "primera pantalla", "sin hacer scroll", "lo primero que se ve", "hero", "landing", "portada"],
+      "en": ["first screen", "before scrolling", "hero section", "landing page", "viewport", "initial view", "fold line"]
+    }
+  },
+  "affinity-map": {
+    "label": { "es": "Mapa de afinidad", "en": "Affinity map", "pt": "Mapa de afinidade", "fr": "Diagramme d’affinités", "de": "Affinitätsdiagramm", "it": "Mappa di affinità", "ja": "親和図", "zh": "亲和图", "ko": "친화도", "ar": "مخطط التقارب" },
+    "keywords": {
+      "es": ["agrupar notas", "notas adhesivas", "temas", "hallazgos", "investigación", "síntesis", "clústeres"],
+      "en": ["group notes", "sticky notes", "themes", "findings", "research", "synthesis", "clusters"]
+    }
+  },
+  "retrospective": {
+    "label": { "es": "Retrospectiva", "en": "Retrospective", "pt": "Retrospectiva", "fr": "Rétrospective", "de": "Retrospektive", "it": "Retrospettiva", "ja": "振り返り", "zh": "回顾会议", "ko": "회고", "ar": "اجتماع المراجعة" },
+    "keywords": {
+      "es": ["retro", "qué salió bien", "qué mejorar", "aprendizajes", "scrum", "reunión de equipo", "mejora continua"],
+      "en": ["retro", "what went well", "what to improve", "lessons learned", "scrum", "team meeting", "continuous improvement"]
+    }
+  },
+  "feature-flag-person": {
+    "label": { "es": "Bandera segmentada", "en": "Targeted flag", "pt": "Sinalizador segmentado", "fr": "Indicateur ciblé", "de": "Zielgerichtetes Feature-Flag", "it": "Flag mirato", "ja": "ターゲット指定のフィーチャーフラグ", "zh": "定向功能开关", "ko": "타기팅된 기능 플래그", "ar": "علامة ميزة مستهدفة" },
+    "keywords": {
+      "es": ["segmentación", "usuarios elegidos", "beta cerrada", "acceso anticipado", "por segmento", "activar para", "lista de usuarios"],
+      "en": ["targeting", "chosen users", "closed beta", "early access", "by segment", "enable for", "user list"]
+    }
+  },
+  "release-check": {
+    "label": { "es": "Versión publicada", "en": "Shipped release", "pt": "Versão lançada", "fr": "Version publiée", "de": "Veröffentlichtes Release", "it": "Versione rilasciata", "ja": "リリース済み", "zh": "已发布版本", "ko": "출시된 릴리스", "ar": "إصدار منشور" },
+    "keywords": {
+      "es": ["lanzado", "en producción", "disponible", "entregado", "versión en vivo", "lanzamiento", "ya salió"],
+      "en": ["out now", "live", "published", "available", "delivered", "new version", "launch"]
+    }
+  },
+  "sprint-play": {
+    "label": { "es": "Iniciar sprint", "en": "Start sprint", "pt": "Iniciar sprint", "fr": "Démarrer le sprint", "de": "Sprint starten", "it": "Avvia sprint", "ja": "スプリントを開始", "zh": "开始冲刺", "ko": "스프린트 시작", "ar": "بدء السبرنت" },
+    "keywords": {
+      "es": ["comenzar iteración", "arrancar", "planeación", "scrum", "nuevo ciclo", "ágil", "kickoff"],
+      "en": ["begin iteration", "kick off", "planning", "scrum", "new cycle", "agile", "go"]
+    }
   }
 }

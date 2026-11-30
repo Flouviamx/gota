@@ -1,0 +1,16 @@
+{
+  "group": "interface-4",
+  "count": 27,
+  "redesigned": [
+    "select-multiple",
+    "form-responses"
+  ],
+  "dropped": [
+    {
+      "name": "input-range",
+      "reason": "It was never drawn, and it can't reach the bar on the field's base. Two fields with a dash between them need 2.85 of clearance on each side of the dash, so on the 24 grid each field would be under 6 wide. At that size they read as two squares and a dash, like a link or slider-range (o-o). One field split in two, with a value in each half, read as two minus signs, and putting a dash between two values in one field reads as a dashed line (input-hidden). Stacking the min field over the max field went over the density limit (29.5%) and read as a form."
+    }
+  ],
+  "qaWarnings": 0,
+  "notes": "Of the 28 approved names, 27 are drawn and judged; input-range is dropped. I changed only src/icons/controles.mjs (C:/Users/PC/Desktop/flouvia-icons/src/icons/controles.mjs). navegacion needed no changes. No older icon was touched.\n\nChecks:\n- `node scripts/qa.mjs controles,navegacion`: 313 icons checked, 0 warnings.\n- `build.mjs --check` for both categories: clean apart from the missing i18n entries for the round's icons (13 in controles, 14 in navegacion), which belong to the languages agent.\n- `weights-sheet.mjs` for both categories: every icon keeps its structure from 0.9 to 2.1.\n- I also looked at a weights sheet for a selection of the round's icons. search-star counts 4/4/6 contours there, but the masters pass and the star's hole stays open at 2.1, so I kept it.\n\nRedesigned:\n- select-multiple: redrawn on select-open's exact panel, divider, chevron and check size. Two checks of that size only fit 2.85 apart if the panel is 0.5 deeper. The first drawing used a narrower, re-centered panel (a second base), and its lower check sat 2.19 from the edge, so it nearly merged at bold. Ink is now 27.8%, the same as select-open.\n- form-responses: the front page now uses survey's width (14.5), and its two answers are 3 apart from each other and from the page edges. Before, the dot and the radio circle were 2.51 apart, under the 2.85 rule. Its 16 px drawing now shows survey's pixel radios; with two text lines it read as a stack of documents.\n\nKept after judging:\n- button-floating-menu: I tried bigger action discs, but at r 1.25 the engine strokes them as rings with a hole (dots must be r ≤ 1), so I put the original back. A three-disc radial layout read as a planet with moons.\n- The other 25 icons are on their family's base and read clearly:\n  - controles: input-copy, input-card, input-signature, input-formula, textarea-rich, select-cascade, radio-group-alert, button-check, form-reset, fieldset-plus.\n  - navegacion (all 14): the four sorts with the simbolos letters, the two turn arrows, rows, columns-gear, scale-3d, search-check, search-star (star inside the lens, matching search-x and search-check), mouse-middle-click, tabs-x and filter-star.\n\nMy temporary files are in F:/gota-tmp/tmp.NRIJ2JySM0."
+}

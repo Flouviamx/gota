@@ -1629,5 +1629,208 @@
       "es": ["información confidencial", "datos sensibles", "barra negra", "ocultar datos", "privacidad", "documento legal", "anonimizar"],
       "en": ["sensitive data", "confidential", "black bar", "blackout", "hide text", "privacy", "anonymize"]
     }
+  },
+  "justify-start": {
+    "label": { "es": "Justificar al inicio", "en": "Justify start", "pt": "Justificar no início", "fr": "Justifier au début", "de": "Am Zeilenanfang anordnen", "it": "Giustifica all’inizio", "ja": "先頭に詰める", "zh": "主轴起点排列", "ko": "시작 쪽으로 배치", "ar": "ضبط إلى البداية" },
+    "keywords": {
+      "es": ["justify-content", "flex-start", "flexbox", "eje principal", "agrupar al inicio", "auto layout", "maquetación"],
+      "en": ["justify-content", "flex-start", "flexbox", "main axis", "pack items", "auto layout", "layout"]
+    }
+  },
+  "justify-center": {
+    "label": { "es": "Justificar al centro", "en": "Justify center", "pt": "Justificar no centro", "fr": "Justifier au centre", "de": "In der Zeilenmitte anordnen", "it": "Giustifica al centro", "ja": "中央に詰める", "zh": "主轴居中排列", "ko": "가운데로 배치", "ar": "ضبط إلى المنتصف" },
+    "keywords": {
+      "es": ["justify-content", "justify-content center", "flexbox", "eje principal", "centrar en la fila", "auto layout", "maquetación"],
+      "en": ["justify-content", "flexbox", "main axis", "center in row", "pack items", "auto layout", "layout"]
+    }
+  },
+  "justify-end": {
+    "label": { "es": "Justificar al final", "en": "Justify end", "pt": "Justificar no fim", "fr": "Justifier à la fin", "de": "Am Zeilenende anordnen", "it": "Giustifica alla fine", "ja": "末尾に詰める", "zh": "主轴终点排列", "ko": "끝 쪽으로 배치", "ar": "ضبط إلى النهاية" },
+    "keywords": {
+      "es": ["justify-content", "flex-end", "flexbox", "eje principal", "agrupar al final", "auto layout", "maquetación"],
+      "en": ["justify-content", "flex-end", "flexbox", "main axis", "push to end", "auto layout", "layout"]
+    }
+  },
+  "justify-between": {
+    "label": { "es": "Justificar con espacio entre", "en": "Space between", "pt": "Justificar com espaço entre", "fr": "Justifier avec espace entre", "de": "Mit Abstand dazwischen anordnen", "it": "Giustifica con spazio tra", "ja": "両端から均等配置", "zh": "两端分布", "ko": "사이 간격 균등", "ar": "توزيع بمسافات بينية" },
+    "keywords": {
+      "es": ["space-between", "justify-content", "flexbox", "repartir espacio", "de extremo a extremo", "auto layout", "barra de navegación"],
+      "en": ["justify-content", "flexbox", "spread items", "edge to edge", "auto layout", "distribute", "navbar"]
+    }
+  },
+  "padding-top": {
+    "label": { "es": "Margen interior superior", "en": "Top padding", "pt": "Espaçamento interno superior", "fr": "Marge intérieure en haut", "de": "Innenabstand oben", "it": "Spaziatura interna superiore", "ja": "上のパディング", "zh": "上内边距", "ko": "위쪽 안쪽 여백", "ar": "الحشو العلوي" },
+    "keywords": {
+      "es": ["relleno superior", "padding", "espacio interno", "auto layout", "modelo de caja", "css", "contenedor"],
+      "en": ["top inset", "inner spacing", "inset", "auto layout", "box model", "css", "container"]
+    }
+  },
+  "padding-right": {
+    "label": { "es": "Margen interior derecho", "en": "Right padding", "pt": "Espaçamento interno direito", "fr": "Marge intérieure à droite", "de": "Innenabstand rechts", "it": "Spaziatura interna destra", "ja": "右のパディング", "zh": "右内边距", "ko": "오른쪽 안쪽 여백", "ar": "الحشو الأيمن" },
+    "keywords": {
+      "es": ["relleno derecho", "padding", "espacio interno", "auto layout", "modelo de caja", "css", "contenedor"],
+      "en": ["right inset", "inner spacing", "inset", "auto layout", "box model", "css", "container"]
+    }
+  },
+  "padding-bottom": {
+    "label": { "es": "Margen interior inferior", "en": "Bottom padding", "pt": "Espaçamento interno inferior", "fr": "Marge intérieure en bas", "de": "Innenabstand unten", "it": "Spaziatura interna inferiore", "ja": "下のパディング", "zh": "下内边距", "ko": "아래쪽 안쪽 여백", "ar": "الحشو السفلي" },
+    "keywords": {
+      "es": ["relleno inferior", "padding", "espacio interno", "auto layout", "modelo de caja", "css", "contenedor"],
+      "en": ["bottom inset", "inner spacing", "inset", "auto layout", "box model", "css", "container"]
+    }
+  },
+  "padding-left": {
+    "label": { "es": "Margen interior izquierdo", "en": "Left padding", "pt": "Espaçamento interno esquerdo", "fr": "Marge intérieure à gauche", "de": "Innenabstand links", "it": "Spaziatura interna sinistra", "ja": "左のパディング", "zh": "左内边距", "ko": "왼쪽 안쪽 여백", "ar": "الحشو الأيسر" },
+    "keywords": {
+      "es": ["relleno izquierdo", "padding", "espacio interno", "auto layout", "modelo de caja", "css", "contenedor"],
+      "en": ["left inset", "inner spacing", "inset", "auto layout", "box model", "css", "container"]
+    }
+  },
+  "padding-horizontal": {
+    "label": { "es": "Margen interior horizontal", "en": "Horizontal padding", "pt": "Espaçamento interno horizontal", "fr": "Marge intérieure horizontale", "de": "Horizontaler Innenabstand", "it": "Spaziatura interna orizzontale", "ja": "左右のパディング", "zh": "水平内边距", "ko": "가로 안쪽 여백", "ar": "الحشو الأفقي" },
+    "keywords": {
+      "es": ["padding-inline", "izquierda y derecha", "relleno lateral", "espacio interno", "auto layout", "modelo de caja", "css"],
+      "en": ["padding-inline", "left and right", "side padding", "inner spacing", "auto layout", "box model", "css"]
+    }
+  },
+  "padding-vertical": {
+    "label": { "es": "Margen interior vertical", "en": "Vertical padding", "pt": "Espaçamento interno vertical", "fr": "Marge intérieure verticale", "de": "Vertikaler Innenabstand", "it": "Spaziatura interna verticale", "ja": "上下のパディング", "zh": "垂直内边距", "ko": "세로 안쪽 여백", "ar": "الحشو العمودي" },
+    "keywords": {
+      "es": ["padding-block", "arriba y abajo", "relleno superior e inferior", "espacio interno", "auto layout", "modelo de caja", "css"],
+      "en": ["padding-block", "top and bottom", "inner spacing", "inset", "auto layout", "box model", "css"]
+    }
+  },
+  "margin-top": {
+    "label": { "es": "Margen superior", "en": "Top margin", "pt": "Margem superior", "fr": "Marge supérieure", "de": "Außenabstand oben", "it": "Margine superiore", "ja": "上の余白", "zh": "上边距", "ko": "위쪽 여백", "ar": "الهامش العلوي" },
+    "keywords": {
+      "es": ["margin", "espacio exterior", "separación", "modelo de caja", "css", "maquetación web", "espaciado"],
+      "en": ["space above", "outer spacing", "spacing", "box model", "css", "web layout", "margin space"]
+    }
+  },
+  "margin-right": {
+    "label": { "es": "Margen derecho", "en": "Right margin", "pt": "Margem direita", "fr": "Marge droite", "de": "Außenabstand rechts", "it": "Margine destro", "ja": "右の余白", "zh": "右边距", "ko": "오른쪽 여백", "ar": "الهامش الأيمن" },
+    "keywords": {
+      "es": ["margin", "espacio exterior", "separación", "modelo de caja", "css", "maquetación web", "espaciado"],
+      "en": ["right side spacing", "outer spacing", "spacing", "box model", "css", "web layout", "margin space"]
+    }
+  },
+  "margin-bottom": {
+    "label": { "es": "Margen inferior", "en": "Bottom margin", "pt": "Margem inferior", "fr": "Marge inférieure", "de": "Außenabstand unten", "it": "Margine inferiore", "ja": "下の余白", "zh": "下边距", "ko": "아래쪽 여백", "ar": "الهامش السفلي" },
+    "keywords": {
+      "es": ["margin", "espacio exterior", "separación", "modelo de caja", "css", "maquetación web", "espaciado"],
+      "en": ["space below", "outer spacing", "spacing", "box model", "css", "web layout", "margin space"]
+    }
+  },
+  "margin-left": {
+    "label": { "es": "Margen izquierdo", "en": "Left margin", "pt": "Margem esquerda", "fr": "Marge gauche", "de": "Außenabstand links", "it": "Margine sinistro", "ja": "左の余白", "zh": "左边距", "ko": "왼쪽 여백", "ar": "الهامش الأيسر" },
+    "keywords": {
+      "es": ["margin", "espacio exterior", "separación", "modelo de caja", "css", "maquetación web", "espaciado"],
+      "en": ["left side spacing", "outer spacing", "spacing", "box model", "css", "web layout", "margin space"]
+    }
+  },
+  "margin-horizontal": {
+    "label": { "es": "Margen horizontal", "en": "Horizontal margin", "pt": "Margem horizontal", "fr": "Marge horizontale", "de": "Horizontaler Außenabstand", "it": "Margine orizzontale", "ja": "左右の余白", "zh": "水平边距", "ko": "가로 여백", "ar": "الهامش الأفقي" },
+    "keywords": {
+      "es": ["margin-inline", "izquierda y derecha", "márgenes laterales", "espacio exterior", "centrar con auto", "modelo de caja", "css"],
+      "en": ["margin-inline", "left and right", "side margins", "outer spacing", "margin auto", "box model", "css"]
+    }
+  },
+  "margin-vertical": {
+    "label": { "es": "Margen vertical", "en": "Vertical margin", "pt": "Margem vertical", "fr": "Marge verticale", "de": "Vertikaler Außenabstand", "it": "Margine verticale", "ja": "上下の余白", "zh": "垂直边距", "ko": "세로 여백", "ar": "الهامش العمودي" },
+    "keywords": {
+      "es": ["margin-block", "arriba y abajo", "separación entre bloques", "espacio exterior", "modelo de caja", "css", "espaciado"],
+      "en": ["margin-block", "top and bottom", "space between blocks", "outer spacing", "box model", "css", "spacing"]
+    }
+  },
+  "layers-plus": {
+    "label": { "es": "Nueva capa", "en": "New layer", "pt": "Nova camada", "fr": "Nouveau calque", "de": "Neue Ebene", "it": "Nuovo livello", "ja": "新規レイヤー", "zh": "新建图层", "ko": "새 레이어", "ar": "طبقة جديدة" },
+    "keywords": {
+      "es": ["agregar capa", "crear capa", "panel de capas", "edición de imagen", "diseño", "superponer", "nivel"],
+      "en": ["add layer", "create layer", "layers panel", "image editing", "design", "overlay", "stack"]
+    }
+  },
+  "list-minus": {
+    "label": { "es": "Quitar de la lista", "en": "Remove from list", "pt": "Remover da lista", "fr": "Retirer de la liste", "de": "Aus Liste entfernen", "it": "Rimuovi dall’elenco", "ja": "リストから削除", "zh": "从列表中移除", "ko": "목록에서 삭제", "ar": "إزالة من القائمة" },
+    "keywords": {
+      "es": ["eliminar elemento", "descartar", "borrar entrada", "playlist", "lista de deseos", "colección", "quitar renglón"],
+      "en": ["remove item", "take off list", "delete entry", "playlist", "wishlist", "collection", "remove row"]
+    }
+  },
+  "star-plus": {
+    "label": { "es": "Agregar a favoritos", "en": "Add to favorites", "pt": "Adicionar aos favoritos", "fr": "Ajouter aux favoris", "de": "Zu Favoriten hinzufügen", "it": "Aggiungi ai preferiti", "ja": "お気に入りに追加", "zh": "添加到收藏", "ko": "즐겨찾기에 추가", "ar": "إضافة إلى المفضلة" },
+    "keywords": {
+      "es": ["marcar con estrella", "destacar", "guardar", "favorito", "acceso rápido", "colección", "seguir"],
+      "en": ["star", "mark as favorite", "save", "bookmark", "quick access", "collection", "follow"]
+    }
+  },
+  "star-minus": {
+    "label": { "es": "Quitar de favoritos", "en": "Remove from favorites", "pt": "Remover dos favoritos", "fr": "Retirer des favoris", "de": "Aus Favoriten entfernen", "it": "Rimuovi dai preferiti", "ja": "お気に入りから削除", "zh": "从收藏中移除", "ko": "즐겨찾기에서 삭제", "ar": "إزالة من المفضلة" },
+    "keywords": {
+      "es": ["quitar estrella", "quitar de destacados", "dejar de destacar", "eliminar favorito", "olvidar", "colección", "limpiar"],
+      "en": ["unstar", "unfavorite", "remove from starred", "remove star", "forget", "collection", "clean up"]
+    }
+  },
+  "save-check": {
+    "label": { "es": "Todo guardado", "en": "All changes saved", "pt": "Tudo salvo", "fr": "Tout est enregistré", "de": "Alles gespeichert", "it": "Tutto salvato", "ja": "すべて保存済み", "zh": "已全部保存", "ko": "모두 저장됨", "ar": "تم حفظ كل التغييرات" },
+    "keywords": {
+      "es": ["cambios guardados", "al día", "sin cambios pendientes", "disquete", "documento guardado", "ctrl s", "guardado automático"],
+      "en": ["changes saved", "up to date", "no unsaved changes", "floppy disk", "document saved", "cmd s", "saved state"]
+    }
+  },
+  "paste-text": {
+    "label": { "es": "Pegar sin formato", "en": "Paste as plain text", "pt": "Colar sem formatação", "fr": "Coller sans mise en forme", "de": "Als reinen Text einfügen", "it": "Incolla senza formattazione", "ja": "書式なしで貼り付け", "zh": "粘贴为纯文本", "ko": "서식 없이 붙여넣기", "ar": "لصق كنص عادي" },
+    "keywords": {
+      "es": ["texto plano", "pegar texto", "ctrl shift v", "portapapeles", "pegado especial", "solo texto", "sin negritas ni colores"],
+      "en": ["strip formatting", "cmd shift v", "clipboard", "paste special", "text only", "plain paste", "unformatted"]
+    }
+  },
+  "text-outline": {
+    "label": { "es": "Convertir texto en contornos", "en": "Convert text to outlines", "pt": "Converter texto em contornos", "fr": "Vectoriser le texte", "de": "Text in Pfade umwandeln", "it": "Converti testo in profili", "ja": "文字をアウトライン化", "zh": "文字转为轮廓", "ko": "텍스트 윤곽선 만들기", "ar": "تحويل النص إلى مسارات" },
+    "keywords": {
+      "es": ["crear contornos", "vectorizar texto", "texto a trazos", "rutas", "ctrl shift o", "logotipo", "listo para imprenta"],
+      "en": ["create outlines", "vectorize text", "type to paths", "paths", "cmd shift o", "logo", "print ready"]
+    }
+  },
+  "word-spacing": {
+    "label": { "es": "Espaciado entre palabras", "en": "Word spacing", "pt": "Espaçamento entre palavras", "fr": "Espacement des mots", "de": "Wortabstand", "it": "Spaziatura tra le parole", "ja": "単語間隔", "zh": "词间距", "ko": "단어 간격", "ar": "تباعد الكلمات" },
+    "keywords": {
+      "es": ["separación de palabras", "tipografía", "justificación", "css", "separación", "texto suelto", "composición"],
+      "en": ["interword space", "typography", "justification", "css", "loose text", "typesetting"]
+    }
+  },
+  "stroke-variable": {
+    "label": { "es": "Trazo de grosor variable", "en": "Variable-width stroke", "pt": "Contorno de largura variável", "fr": "Contour d’épaisseur variable", "de": "Kontur mit variabler Breite", "it": "Traccia a spessore variabile", "ja": "可変幅の線", "zh": "可变宽度描边", "ko": "가변 두께 획", "ar": "حد متغير السماكة" },
+    "keywords": {
+      "es": ["perfil de ancho", "pincel", "caligrafía", "trazo a mano", "grosor cambiante", "ilustración", "punta afilada"],
+      "en": ["width profile", "brush", "calligraphy", "hand-drawn stroke", "thickness", "illustration", "taper"]
+    }
+  },
+  "layout-freeform": {
+    "label": { "es": "Diseño libre", "en": "Freeform layout", "pt": "Layout livre", "fr": "Disposition libre", "de": "Freie Anordnung", "it": "Layout libero", "ja": "自由配置", "zh": "自由布局", "ko": "자유 배치", "ar": "تخطيط حر" },
+    "keywords": {
+      "es": ["posición absoluta", "sin auto layout", "lienzo libre", "colocar a mano", "mover libremente", "maquetación", "capas"],
+      "en": ["absolute position", "no auto layout", "free canvas", "place by hand", "move freely", "layout", "layers"]
+    }
+  },
+  "table-x": {
+    "label": { "es": "Eliminar tabla", "en": "Delete table", "pt": "Excluir tabela", "fr": "Supprimer le tableau", "de": "Tabelle löschen", "it": "Elimina tabella", "ja": "表を削除", "zh": "删除表格", "ko": "표 삭제", "ar": "حذف الجدول" },
+    "keywords": {
+      "es": ["borrar tabla", "quitar tabla", "documento", "filas y columnas", "descartar", "quitar cuadrícula", "procesador de texto"],
+      "en": ["remove table", "erase table", "document", "rows and columns", "discard", "delete grid", "word processor"]
+    }
+  },
+  "lasso-polygon": {
+    "label": { "es": "Lazo poligonal", "en": "Polygonal lasso", "pt": "Laço poligonal", "fr": "Lasso polygonal", "de": "Polygon-Lasso", "it": "Lazo poligonale", "ja": "多角形選択ツール", "zh": "多边形套索", "ko": "다각형 올가미", "ar": "أداة التحديد المضلع" },
+    "keywords": {
+      "es": ["selección poligonal", "líneas rectas", "recortar", "aislar", "esquinas", "seleccionar por clics", "edición de fotos"],
+      "en": ["polygon selection", "straight lines", "cut out", "isolate", "corners", "click to select", "photo editing"]
+    }
+  },
+  "text-rotate": {
+    "label": { "es": "Girar texto", "en": "Rotate text", "pt": "Girar texto", "fr": "Faire pivoter le texte", "de": "Text drehen", "it": "Ruota testo", "ja": "文字の回転", "zh": "文字旋转", "ko": "텍스트 회전", "ar": "تدوير النص" },
+    "keywords": {
+      "es": ["rotación de texto", "orientación", "inclinar", "ángulo", "celda", "hoja de cálculo", "texto diagonal"],
+      "en": ["turn text", "orientation", "tilt", "angle", "cell", "spreadsheet", "diagonal text"]
+    }
   }
 }

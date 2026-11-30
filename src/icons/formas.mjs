@@ -722,9 +722,10 @@ function cuboid(x0, y0, x1, y1, k, r = 1.25) {
 const toward = (p, deg, d) => add(p, [Math.cos(rad(deg)) * d, Math.sin(rad(deg)) * d]);
 
 // ── Round 12 ──
-// Square: the regular polygon of four sides on the square keyline, with the polygons' corner (2).
+// Square: the square keyline with continuous corners on all four, as the rectangle (a rectangle is
+// never drawn with circular arcs), and a tight radius (2.25) so it stays a square beside the squircle.
 // A shape, not a container: sistema's checkbox is the continuous box with the signature corner.
-const SQUARE = poly([[3.25, 3.25], [20.75, 3.25], [20.75, 20.75], [3.25, 20.75]]);
+const SQUARE = sq(3.25, 3.25, 17.5, 17.5, 2.25);
 // Squircle: the superellipse |x|⁴ + |y|⁴ = a⁴, halfway between the square and the circle, sampled
 // every 7.5° of its polar angle and drawn through as one smooth closed curve
 const SQUIRCLE = smoothClosed(
@@ -1197,9 +1198,10 @@ icons['dimensions-3d'].small = (() => {
   );
   icons.squircle.small = small([q], { solid: [q] });
 }
-// Six petals, narrow and long: at their full width they ran into one blot
+// Six petals, narrow and long, their inner tips 4.25 out: at their full width they ran into one blot,
+// and from 3.75 out their tips met in the middle and drew an asterisk
 {
-  const d = [-90, -30, 30, 90, 150, 210].map((a) => petal(a, 3.75, 10, 2.4));
+  const d = [-90, -30, 30, 90, 150, 210].map((a) => petal(a, 4.25, 10, 2.4));
   icons['symmetry-radial'].small = small(d, { solid: d });
 }
 // The silhouette and the front face: the five edges between them clogged
