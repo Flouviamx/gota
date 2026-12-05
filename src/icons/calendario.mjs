@@ -13,7 +13,7 @@
 // in the engine's badges. A mark keeps to about 25 of stroke length: the calendar alone is 22 % ink
 // at 32 px and QA's ceiling is 28 %.
 import { arc, badge, circ, dot, f, halfChord, head, line, polar, rot, roundpoly, sq, turnPath } from '../../engine/geometry.mjs';
-import { transform } from '../../engine/variants.mjs';
+import { snapper, transform } from '../../engine/variants.mjs';
 import edicion from './edicion.mjs';
 import lugares from './lugares.mjs';
 import nucleo from './nucleo.mjs';
@@ -955,5 +955,25 @@ const offV = (names, v) => {
 offV(Object.keys(icons).filter((n) => icons[n].badge), { circle: false, square: false, slash: false });
 // Clocks: they already come in their own ring.
 offV(['clock-range', 'clock-in', 'clock-out'], { circle: false });
+// Sorted by date and by time: no slash, as navegacion's sort family
+offV(['calendar-sort', 'clock-sort'], { slash: false });
+
+// ── 16 px (DESIGN.md › 16 px) ───────────────────────────────────────────────────────────────
+// The scheduling poll: the check and the open option's ring fell between pixels (a gray smudge).
+// The calendar as the engine snaps it, the check on the pixel diagonals and the ring 3 × 3 pixels,
+// a pixel between them and from the body's edges.
+{
+  const px = (k) => 0.75 + 1.5 * k;
+  const g = (c, r) => [px(c), px(r)];
+  const icon = icons['calendar-poll'];
+  const sn = snapper(icon.d);
+  const d = [...icon.d.slice(0, 4).map(sn), line(g(3, 10), g(5, 12), g(8, 9)), circ(...g(11, 10), 1.5)];
+  icon.small = { d, fill: { solid: [d[0]], lines: d.slice(1, 3), cut: d.slice(3) } };
+  // Sorted by time: the r 5 face fell between pixels (a gray ring). The arrow down column 4, the
+  // face a ring of 6 pixels on pixel (10, 7) and its hands on the pixel's column and diagonal
+  const sort = icons['clock-sort'];
+  const s = [line(g(4, 2), g(4, 12)), line(g(2, 10), g(4, 12), g(6, 10)), circ(...g(10, 7), 4.5), line(g(10, 5), g(10, 7), g(11, 8))];
+  sort.small = { d: s, fill: { solid: [s[2]], lines: s.slice(0, 2), cut: [s[3]] } };
+}
 
 export default { category: 'calendario', label: 'Calendario y tiempo', icons };

@@ -130,6 +130,17 @@ function flame(c, r, tip) {
   return [out, drop];
 }
 
+/**
+ * electrodomesticos' flame of two tongues, standing on (cx, by), `w` wide and `h` tall: a round foot,
+ * its main tip leaning right and a smaller one on its left (a single tongue read as a drop at this size).
+ */
+const blaze = (cx, by, w, h) => {
+  const r = w / 2;
+  const T = [cx + 0.12 * w, by - h];
+  const S = [cx - 0.36 * w, by - 0.68 * h];
+  const N = [cx - 0.1 * w, by - 0.5 * h];
+  return `M${pt(T)}C${pt([cx + 0.2 * w, by - 0.72 * h])} ${pt([cx + r, by - 0.62 * h])} ${pt([cx + r, by - r])}A${f(r)} ${f(r)} 0 0 1 ${pt([cx - r, by - r])}C${pt([cx - r, by - 0.45 * h])} ${pt([cx - 0.45 * w, by - 0.58 * h])} ${pt(S)}C${pt([cx - 0.25 * w, by - 0.6 * h])} ${pt([cx - 0.18 * w, by - 0.55 * h])} ${pt(N)}C${pt([cx - 0.12 * w, by - 0.75 * h])} ${pt([cx, by - 0.85 * h])} ${pt(T)}Z`;
+};
 /** The set's drop (lugares' droplet): a circle whose corner points up. */
 const droplet = (c, r) => `M${pt(polar(...c, r, -45))}A${f(r)} ${f(r)} 0 1 1 ${pt(polar(...c, r, -135))}L${pt([c[0], c[1] - r * Math.SQRT2])}Z`;
 
@@ -215,6 +226,23 @@ function tunnel(hoops, g, ds, dx) {
   add('tent-bell', ['tienda campana', 'glamping', 'tienda de lona', 'yurta', 'bell tent', 'glamping', 'canvas tent'], [body, vl(12, top, 2.75), rl([[9.25, GROUND], [12, 14.25], [14.75, GROUND]], [0, 0.6, 0])]);
   FILL['tent-bell'] = { solid: [0], wire: [1], cut: [2] };
   PARTS['tent-bell'] = { tent: [0], pole: [1], door: [2] };
+}
+{
+  // Tipi: a tall narrow cone on the ground, its two edges the poles, which cross at the top and run on
+  // past it (what sets it apart from the tent and the bell tent), and the round-topped doorway at its
+  // foot.
+  const apex = [12, 6.25];
+  const feet = [[4.5, GROUND], [19.5, GROUND]];
+  const cone = roundpoly([feet[0], apex, feet[1]], [1, 0, 1]);
+  const past = (foot) => go(apex, deg(Math.atan2(apex[1] - foot[1], apex[0] - foot[0])), 3.75);
+  add('tipi', ['tipi', 'tienda india', 'glamping', 'hospedaje', 'tipi', 'teepee', 'glamping tent'], [
+    cone,
+    line(apex, past(feet[0])),
+    line(apex, past(feet[1])),
+    `M10 ${GROUND}V16.75A2 2 0 0 1 14 16.75V${GROUND}`,
+  ]);
+  FILL.tipi = { solid: [0], wire: [1, 2], cut: [3] };
+  PARTS.tipi = { tent: [0], poles: [1, 2], door: [3] };
 }
 {
   // Rooftop tent: a small SUV in profile (vehiculos' construction: the tires are arcs under the sill),
@@ -508,6 +536,23 @@ const cup = (x, y, w, h, r) => sq(x, y, w, h, r, { square: ['tl', 'tr', 'br'] })
   add('mess-kit', ['olla de campamento', 'kit de cocina', 'menaje', 'cocinar', 'mess kit', 'cook kit', 'camp pot'], [cup(4.25, 11, 15.5, 10, 3), lid, 'M5.5 8A6.5 4.5 0 0 1 18.5 8']);
   FILL['mess-kit'] = { solid: [shut(icons['mess-kit'].d[0]), 1], wire: [2] };
   PARTS['mess-kit'] = { pot: [0], lid: [1], handle: [2] };
+}
+{
+  // Cooking over the fire: two poles of a tripod crossed at the top, the cauldron hanging under where
+  // they cross on its chain (in front of the poles: a custom badge, the engine clears them behind it),
+  // its rim wider than its round bowl, over a fire of two tongues (electrodomesticos' gas-burner flame:
+  // lugares' flame without its drop read as a ring under the pot, a drop of water).
+  const X = [12, 4.75];
+  const pole = (foot) => line(foot, go(X, deg(Math.atan2(X[1] - foot[1], X[0] - foot[0])), 2.25));
+  const rim = hl(7.75, 6.5, 17.5);
+  const bowl = 'M7.75 7.75V8.5A4.25 4.25 0 0 0 16.25 8.5V7.75';
+  const chain = vl(12, X[1], 7.75);
+  add('campfire-cooking', ['cocinar en fogata', 'olla de campamento', 'trípode', 'fuego', 'campfire cooking', 'cooking over fire', 'tripod pot'], [pole([3.25, 21.25]), pole([20.75, 21.25]), blaze(12, 21.25, 5.5, 7.25)], {
+    badge: { d: [bowl, rim, chain], knock: `${bowl}Z${there(rim)}`, fill: { solid: [`${bowl}Z`], wire: [rim, chain] } },
+  });
+  FILL['campfire-cooking'] = { solid: [2], wire: [0, 1] };
+  PARTS['campfire-cooking'] = { tripod: [0, 1], flame: [2] };
+  MOTION['campfire-cooking'] = { effect: 'wiggle', parts: ['flame'], origin: [12, 21.25] };
 }
 {
   // Bear canister: a stout body under a wider lid band, two lock tabs latched across their seam.
@@ -1191,6 +1236,19 @@ function hook(x, top, r = 4, rise = 4.25, barb = true) {
   FILL['id-card-fish'] = { solid: [0], cut: [1, 2, 3, 4, 5] };
   PARTS['id-card-fish'] = { card: [0], fish: [1, 2, 3], lines: [4, 5] };
 }
+{
+  // Fishing spot: lugares' pin with id-card-fish's fish in its head (its round body, the eye at its
+  // middle and its tail open as a V), the fish centered on the head, 3 inside the pin.
+  const s = 0.44;
+  const c = [12, 10.25];
+  const cx = c[0] - (12.13 - 12) * s;
+  const at = (d) => place(d, s, [12, 12], [cx, c[1]]);
+  const fish = [at(L.fish.d[0]), at(line([21, 9.25], [17.13, 12], [21, 14.75])), dot(cx + (9.01 - 12) * s, c[1], 0.3)];
+  add('map-pin-fish', ['lugar de pesca', 'zona de pesca', 'pesca en el mapa', 'ubicación', 'fishing spot', 'fishing location', 'map pin'], [L['map-pin'].d[0], ...fish]);
+  FILL['map-pin-fish'] = { solid: [0], cut: [1, 2, 3] };
+  PARTS['map-pin-fish'] = { pin: [0], fish: [1, 2, 3] };
+  MOTION['map-pin-fish'] = { effect: 'bounce', vector: [0, -2] };
+}
 
 // ── 16 px (DESIGN.md › 16 px) ─────────────────────────────────────────────────────────────────
 // The engine snaps every drawing; these didn't read after it (a pole, a spiral or baffles a pixel from
@@ -1245,6 +1303,12 @@ function hook(x, top, r = 4, rise = 4.25, barb = true) {
   {
     const d = [CARD[0], circ(7.5, 12, 2.25), line([12.75, 9.75], [9.75, 12], [12.75, 14.25]), hl(9.75, 15.75, 18.75), hl(14.25, 15.75, 18.75)];
     small('id-card-fish', d, { solid: [d[0]], cut: d.slice(1) });
+  }
+  // Fishing spot: lugares' pixel pin with the fish as a ring of 2 pixels and its V tail on pixel diagonals
+  {
+    const pin = L['map-pin-minus'].small.d[0];
+    const fish = [circ(11.25, 9.75, 1.5), line([14.25, 8.25], [12.75, 9.75], [14.25, 11.25])];
+    small('map-pin-fish', [pin, ...fish], { solid: [pin], cut: fish });
   }
   // Camp shower: the drops straight down and 2 pixels apart, under a flatter head
   {

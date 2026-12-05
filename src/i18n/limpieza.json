@@ -600,5 +600,19 @@
       "es": ["hongos", "humedad", "pared húmeda", "salitre", "manchas negras", "filtración", "mal olor", "remediación"],
       "en": ["mildew", "damp", "damp wall", "black mold", "fungus", "leak", "musty smell", "mold remediation"]
     }
+  },
+  "broom-sparkle": {
+    "label": { "es": "Limpieza profunda", "en": "Deep clean", "pt": "Limpeza profunda", "fr": "Grand ménage", "de": "Grundreinigung", "it": "Pulizia a fondo", "ja": "徹底清掃", "zh": "深度清洁", "ko": "대청소", "ar": "تنظيف عميق" },
+    "keywords": {
+      "es": ["impecable", "reluciente", "rechinando de limpio", "limpieza con IA", "limpieza inteligente", "dejar como nuevo", "limpieza a fondo"],
+      "en": ["spotless", "sparkling clean", "squeaky clean", "AI cleanup", "smart clean", "good as new", "thorough clean"]
+    }
+  },
+  "dry-clean": {
+    "label": { "es": "Lavar en seco", "en": "Dry clean", "pt": "Lavar a seco", "fr": "Nettoyage à sec", "de": "Chemisch reinigen", "it": "Lavare a secco", "ja": "ドライクリーニング可", "zh": "可干洗", "ko": "드라이클리닝 가능", "ar": "يُسمح بالتنظيف الجاف" },
+    "keywords": {
+      "es": ["solo en tintorería", "limpieza profesional", "círculo", "solventes", "prendas delicadas", "etiqueta de cuidado", "símbolo de cuidado"],
+      "en": ["dry clean only", "professional cleaning", "circle", "solvent", "delicate garments", "care label", "care symbol"]
+    }
   }
 }

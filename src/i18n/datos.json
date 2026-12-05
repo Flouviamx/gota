@@ -1356,5 +1356,40 @@
       "es": ["Jupyter", "cuaderno de análisis", "celdas de código", "análisis exploratorio", "Python", "ciencia de datos", "resultados y gráficas"],
       "en": ["Jupyter", "code cells", "exploratory analysis", "Python", "data science", "results and charts", "interactive analysis"]
     }
+  },
+  "chart-bar-sorted": {
+    "label": { "es": "Gráfica de barras ordenadas", "en": "Sorted bar chart", "pt": "Gráfico de barras ordenadas", "fr": "Graphique à barres triées", "de": "Sortiertes Balkendiagramm", "it": "Grafico a barre ordinate", "ja": "並べ替えた棒グラフ", "zh": "排序柱状图", "ko": "정렬된 막대 차트", "ar": "مخطط شريطي مرتب" },
+    "keywords": {
+      "es": ["pareto", "ordenar por valor", "de menor a mayor", "valores ascendentes", "ranking", "clasificación", "ordenar gráfica"],
+      "en": ["pareto", "sort by value", "ascending", "ranked values", "smallest to largest", "ranking", "sort chart"]
+    }
+  },
+  "database-minus": {
+    "label": { "es": "Quitar base de datos", "en": "Remove database", "pt": "Remover banco de dados", "fr": "Supprimer la base de données", "de": "Datenbank entfernen", "it": "Rimuovi database", "ja": "データベースを削除", "zh": "移除数据库", "ko": "데이터베이스 제거", "ar": "إزالة قاعدة البيانات" },
+    "keywords": {
+      "es": ["desconectar fuente", "eliminar base", "borrar tabla", "quitar conexión", "drop", "borrar datos", "fuente de datos"],
+      "en": ["disconnect source", "delete database", "drop table", "remove connection", "drop", "delete data", "data source"]
+    }
+  },
+  "database-pause": {
+    "label": { "es": "Base de datos en pausa", "en": "Database paused", "pt": "Banco de dados pausado", "fr": "Base de données en pause", "de": "Datenbank pausiert", "it": "Database in pausa", "ja": "データベース一時停止中", "zh": "数据库已暂停", "ko": "데이터베이스 일시 중지됨", "ar": "قاعدة البيانات متوقفة مؤقتًا" },
+    "keywords": {
+      "es": ["suspender", "reanudar", "proyecto pausado", "cómputo suspendido", "ahorro de costos", "inactiva", "almacén de datos"],
+      "en": ["suspend", "resume", "paused project", "suspended compute", "auto-pause", "idle", "warehouse"]
+    }
+  },
+  "dashboard-gear": {
+    "label": { "es": "Configuración del tablero", "en": "Dashboard settings", "pt": "Configurações do painel", "fr": "Paramètres du tableau de bord", "de": "Dashboard-Einstellungen", "it": "Impostazioni dashboard", "ja": "ダッシュボードの設定", "zh": "仪表板设置", "ko": "대시보드 설정", "ar": "إعدادات لوحة المعلومات" },
+    "keywords": {
+      "es": ["variables", "frecuencia de actualización", "permisos", "filtros globales", "zona horaria", "ajustes", "preferencias"],
+      "en": ["variables", "refresh interval", "permissions", "global filters", "time zone", "preferences", "options"]
+    }
+  },
+  "data-pipeline-check": {
+    "label": { "es": "Pipeline completado", "en": "Pipeline completed", "pt": "Pipeline concluído", "fr": "Pipeline terminé", "de": "Pipeline abgeschlossen", "it": "Pipeline completata", "ja": "パイプライン完了", "zh": "管道运行成功", "ko": "파이프라인 완료", "ar": "خط معالجة مكتمل" },
+    "keywords": {
+      "es": ["ETL exitoso", "ejecución correcta", "sincronización completa", "datos cargados", "trabajo terminado", "éxito", "última ejecución"],
+      "en": ["ETL success", "successful run", "sync complete", "data loaded", "job finished", "success", "last run"]
+    }
   }
 }

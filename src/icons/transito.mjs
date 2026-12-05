@@ -314,6 +314,24 @@ add('train-carriage', ['vagón', 'coche de pasajeros', 'número de vagón', 'tra
   ]);
 }
 
+{
+  // Trolleybus: the city bus (bus-side's body, band and wheels), 1.25 shorter and set lower, its two
+  // trolley poles raised back from the roof to the overhead wire (3.75 apart along the roof, so they
+  // stand 2.94 apart across their slope); the band's pillars are left out, under the set's density
+  const sill = 18;
+  const roof = 7.5;
+  const T = roof + 3;
+  add('trolleybus', ['trolebús', 'línea de trolebús', 'transporte eléctrico', 'trolleybus', 'trolley bus', 'electric trolley'], [
+    roundpoly([[3, sill], [3, roof], [21, roof], [21, sill]], [1.25, 2, 2, 1.25]),
+    busWheel(7, sill),
+    busWheel(17, sill),
+    band(6, 21, T),
+    line([11.25, roof], [7.5, 2.75]),
+    line([15, roof], [11.25, 2.75]),
+    hl(2.75, 2.75, 21.25),
+  ]);
+}
+
 // ── Other rail ──
 {
   // Steam: the cab behind and higher, the boiler ahead with a flared chimney standing on it, the
@@ -426,6 +444,7 @@ add('bus-clock', ['próximo autobús', 'horario', 'salidas', 'next bus', 'depart
 add('train-alert', ['aviso de servicio', 'estado de la línea', 'obras', 'rail disruption', 'line status', 'service alert'], TRAIN_B, { badge: badge('alert') });
 add('train-clock', ['próximo tren', 'salidas', 'retraso', 'next train', 'departures', 'delay'], TRAIN_B, { badge: badge('clock') });
 add('train-x', ['tren cancelado', 'viaje cancelado', 'sin servicio', 'cancelled train', 'trip cancelled', 'no service'], TRAIN_B, { badge: badge('x') });
+add('bus-x', ['autobús cancelado', 'servicio cancelado', 'sin servicio', 'cancelled bus', 'bus cancelled', 'no service'], BUS_B, { badge: badge('x') });
 
 // ── Stops and stations ──
 {
@@ -580,6 +599,7 @@ add('tap-out', ['salida', 'terminar viaje', 'validar al bajar', 'tap out', 'chec
   const face = [N.card.d[0], sq(7, 8, 10, 4.5, 1.25), dot(7.75, 15.75), dot(16.25, 15.75)];
   add('transit-card', ['tarjeta de transporte', 'abono', 'saldo', 'transit card', 'travel card', 'pass'], face);
   add('transit-card-plus', ['recargar tarjeta', 'agregar saldo', 'nuevo abono', 'top up', 'reload card', 'add pass'], face, { badge: badge('plus') });
+  add('transit-card-sync', ['recarga automática', 'saldo automático', 'autorrecarga', 'auto top-up', 'autoload', 'auto reload'], face, { badge: badge('sync') });
 }
 {
   // Mobile ticket: the phone at the left (comercio's mobile-top-up) with nucleo's ticket in front of
@@ -829,6 +849,7 @@ const FILL = {
   'train-sleeper': { solid: [0, 1, 2], cut: [3, 4, 5, 6] },
   'train-high-speed': { solid: [0], cut: [1], lines: [2] },
   'bus-side': { solid: [0, 1, 2], cut: [3, 4, 5] },
+  trolleybus: { solid: [0, 1, 2], cut: [3], wire: [4, 5, 6] },
   'bus-ramp': { solid: [0, 1, 2], cut: [3], wire: [4] },
   'bus-double-decker': { solid: [0, 1, 2], cut: [3, 4] },
   'bus-coach': { solid: [0, 1, 2], cut: [3, 4] },
@@ -860,6 +881,7 @@ const FILL = {
   'fare-gate': { solid: [0, 1, 2, 3] },
   'transit-card': { solid: [0], cut: [1, 2, 3] },
   'transit-card-plus': { solid: [0], cut: [1, 2, 3] },
+  'transit-card-sync': { solid: [0], cut: [1, 2, 3] },
   'mobile-ticket': { solid: [0], cut: [1] },
   timetable: { solid: [0], cut: [1, 2, 3, 4, 5, 6] },
   'transit-line': { solid: [0, 2, 4], wire: [1, 3] },
@@ -886,6 +908,7 @@ for (const [name, spec] of Object.entries(FILL)) {
 for (const name of ['bus-electric', 'bus-night']) icons[name].fill = L.bus.fill;
 for (const name of ['bus-alert', 'bus-clock']) icons[name].fill = shift(L.bus.fill, -0.5);
 for (const name of ['train-alert', 'train-clock', 'train-x']) icons[name].fill = shift(L.train.fill, -1);
+icons['bus-x'].fill = shift(L.bus.fill, -0.5);
 // The car's (lugares's): its cabin closed along the body, the cut between them, the riders' heads
 // and the lights cut out; the taxi in front of its stop carries its own fill, scaled with it
 {
@@ -910,6 +933,7 @@ for (const name of ['train-alert', 'train-clock', 'train-x']) icons[name].fill =
     icons[name].fill.cut = [bandCut, ...pillarIx.map((i) => shorten(d[i], 0.6)), ...cut];
   };
   glass('bus-side', 3, [4, 5], [21, 11]);
+  glass('trolleybus', 3, [], [21, 10.5]);
   glass('school-bus', 3, [4], [16.75, 10.5]);
   glass('bus-ramp', 3, [], [16, 10.5]);
   glass('train-carriage', 3, [4, 5, 6]);
@@ -930,6 +954,7 @@ const PARTS = {
   'train-sleeper': { ...SIDE, windows: [3, 4, 5, 6] },
   'train-high-speed': { body: [0], windows: [1], rail: [2] },
   'bus-side': { ...SIDE, windows: [3, 4, 5] },
+  trolleybus: { ...SIDE, windows: [3], poles: [4, 5], wire: [6] },
   'bus-ramp': { ...SIDE, windows: [3], ramp: [4] },
   'bus-double-decker': { ...SIDE, windows: [3, 4] },
   'bus-coach': { ...SIDE, windows: [3], hatch: [4] },
@@ -949,6 +974,7 @@ const PARTS = {
   'train-alert': L.train.parts,
   'train-clock': L.train.parts,
   'train-x': L.train.parts,
+  'bus-x': L.bus.parts,
   'stop-display': { screen: [0], rows: [1, 2, 3, 4, 5, 6], pole: [7] },
   'bus-stop': { sign: [0], pole: [1, 2], timetable: [3] },
   'bus-stop-star': { sign: [0], pole: [1, 2], timetable: [3] },
@@ -970,6 +996,7 @@ const PARTS = {
   'fare-gate': { cabinets: [0, 1], paddles: [2, 3] },
   'transit-card': { card: [0], window: [1], lights: [2, 3] },
   'transit-card-plus': { card: [0], window: [1], lights: [2, 3] },
+  'transit-card-sync': { card: [0], window: [1], lights: [2, 3] },
   'mobile-ticket': { phone: [0, 1] },
   timetable: { panel: [0], clock: [1], hands: [2], rows: [3, 4, 5, 6] },
   'transit-line': { stops: [0, 2, 4], line: [1, 3] },
@@ -1001,6 +1028,7 @@ const MOTION = {
   'train-side': { effect: 'slide', parts: ['body', 'wheels', 'windows'], vector: [2, 0] },
   'train-high-speed': { effect: 'slide', parts: ['body', 'windows'], vector: [2.5, 0] },
   'bus-side': { effect: 'slide', vector: [2, 0] },
+  trolleybus: { effect: 'slide', parts: ['body', 'wheels', 'windows', 'poles'], vector: [2, 0] },
   'bus-ramp': { effect: 'wiggle', parts: ['ramp'], origin: [16, 15.75] },
   'bus-double-decker': { effect: 'bounce', vector: [0, -1.5] },
   'bus-coach': { effect: 'slide', vector: [2, 0] },
@@ -1022,6 +1050,7 @@ const MOTION = {
   'train-alert': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] },
   'train-clock': { effect: 'spin', parts: ['badge'], origin: BADGE },
   'train-x': { effect: 'beat', parts: ['badge'], origin: BADGE },
+  'bus-x': { effect: 'beat', parts: ['badge'], origin: BADGE },
   'bus-stop': { effect: 'wiggle', origin: [12, 21.25] },
   'bus-stop-star': { effect: 'beat', parts: ['badge'], origin: BADGE },
   'train-station': { effect: 'spin', parts: ['hands'], origin: [12, 9] },
@@ -1034,6 +1063,7 @@ const MOTION = {
   'tap-in': { effect: 'slide', parts: ['badge'], vector: [1.5, 0] },
   'tap-out': { effect: 'slide', parts: ['badge'], vector: [-1.5, 0] },
   'transit-card-plus': { effect: 'beat', parts: ['badge'], origin: BADGE },
+  'transit-card-sync': { effect: 'spin', parts: ['badge'], origin: BADGE },
   'mobile-ticket': { effect: 'wiggle', parts: ['badge'], origin: [15, 16.5] },
   timetable: { effect: 'spin', parts: ['hands'], origin: [12, 8.5] },
   'walk-transfer': { effect: 'slide', parts: ['person'], vector: [1.5, 0] },
@@ -1051,11 +1081,11 @@ for (const [name, motion] of Object.entries(MOTION)) icons[name].motion = motion
 // What faces or moves one way flips in right-to-left languages: the vehicles seen from the side (as
 // vehiculos's), the walk, the hop across the gap and the tap in and out; symmetric fronts and
 // coaches, and fixed things (stairs, a shelter, a validator alone) don't
-for (const name of ['train-side', 'train-high-speed', 'bus-side', 'bus-ramp', 'bus-coach', 'school-bus', 'minibus', 'locomotive', 'monorail', 'funicular', 'cable-car', 'walk-transfer', 'tap-in', 'tap-out']) icons[name].mirror = true;
+for (const name of ['train-side', 'train-high-speed', 'bus-side', 'trolleybus', 'bus-ramp', 'bus-coach', 'school-bus', 'minibus', 'locomotive', 'monorail', 'funicular', 'cable-car', 'walk-transfer', 'tap-in', 'tap-out']) icons[name].mirror = true;
 // Occupancy lights one, two or three riders
 icons.occupancy.levels = [[0, 1], [2, 3], [4, 5]];
 // A slash says nothing over a status badge
-for (const name of ['bus-alert', 'bus-clock', 'train-alert', 'train-clock', 'train-x', 'bus-stop-star', 'train-platform-sync', 'tap-in', 'tap-out', 'transit-card-plus']) icons[name].variants = { slash: false };
+for (const name of ['bus-alert', 'bus-clock', 'train-alert', 'train-clock', 'train-x', 'bus-x', 'bus-stop-star', 'train-platform-sync', 'tap-in', 'tap-out', 'transit-card-plus', 'transit-card-sync']) icons[name].variants = { slash: false };
 
 // ── 16 px (DESIGN.md › 16 px) ─────────────────────────────────────────────────────────────────
 // Drawn on the pixel grid (pixel centers at 0.75 + 1.5k): fewer pieces, crisp lines.

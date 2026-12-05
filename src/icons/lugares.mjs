@@ -1121,6 +1121,9 @@ const BADGE_MOTION = {
   clock: { effect: 'spin', parts: ['badge'], origin: BADGE },
   gear: { effect: 'spin', parts: ['badge'], origin: BADGE },
   'arrow-down': { effect: 'slide', parts: ['badge'], vector: [0, 1.5] },
+  minus: { effect: 'beat', parts: ['badge'], origin: BADGE },
+  heart: { effect: 'beat', parts: ['badge'], origin: BADGE },
+  x: { effect: 'wiggle', parts: ['badge'], origin: BADGE },
 };
 
 // ── Measuring and dashing a path (a dashed outline is the outline, broken) ───────────────────
@@ -1220,6 +1223,8 @@ for (const [name, kind, tags] of [
   ['map-pin-clock', 'clock', ['historial de ubicaciones', 'hora de llegada', 'lugares recientes', 'location history', 'arrival time']],
   ['map-pin-lock', 'lock', ['ubicación privada', 'ubicación protegida', 'privacidad', 'private location', 'location privacy']],
   ['map-pin-gear', 'gear', ['ajustes de ubicación', 'servicios de ubicación', 'permisos', 'location settings', 'location services']],
+  // Round 12: a place the person saved (map-pin-star is one the app features)
+  ['map-pin-heart', 'heart', ['lugar guardado', 'lugares favoritos', 'lista de deseos', 'saved place', 'favorite places', 'wishlist']],
 ])
   // The lock clears a taller corner than the round badges: the hole shrinks to r 2 so the lock's
   // clearance passes it by at every weight (at r 2.5 it was cut into a C at the light weights)
@@ -1235,6 +1240,8 @@ for (const [name, kind, tags] of [
   ['map-search', 'search', ['buscar en el mapa', 'buscar en esta zona', 'explorar', 'search map', 'search this area']],
   ['map-edit', 'edit', ['editar mapa', 'sugerir cambio', 'reportar lugar', 'edit map', 'suggest an edit']],
   ['map-arrow-down', 'arrow-down', ['descargar mapa', 'mapa sin conexión', 'offline', 'download map', 'offline map']],
+  // Round 12: removing a map, or an offline area downloaded with map-arrow-down
+  ['map-minus', 'minus', ['quitar mapa', 'borrar mapa sin conexión', 'eliminar área', 'remove map', 'delete offline map']],
 ])
   put(name, tags, [...icons.map.d], { badge: badge(kind), fill: { solid: [0], cut: [1, 2] }, parts: { map: [0], folds: [1, 2] }, motion: BADGE_MOTION[kind] });
 // The route's path runs through the badge's corner (cleared, it left the ring, a stub and the pin):
@@ -1246,6 +1253,8 @@ for (const [name, kind, tags] of [
   ['route-alert', 'alert', ['problema en la ruta', 'cierre', 'incidente', 'route issue', 'road closure']],
   ['route-check', 'check', ['ruta completada', 'viaje terminado', 'llegada', 'route complete', 'trip done']],
   ['route-clock', 'clock', ['duración del viaje', 'ruta programada', 'hora de salida', 'travel time', 'scheduled route']],
+  // Round 12: no route, or a trip cancelled (route-alert is a route that still exists)
+  ['route-x', 'x', ['sin ruta', 'ruta no encontrada', 'viaje cancelado', 'no route found', 'trip cancelled']],
 ])
   put(name, tags, [...ROUTE_BADGED], { badge: badge(kind), fill: { solid: [1], wire: [0] }, parts: { path: [0], end: [1] }, motion: BADGE_MOTION[kind] });
 

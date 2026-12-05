@@ -19,6 +19,7 @@ import comercio from './comercio.mjs';
 import datos from './datos.mjs';
 import lugares from './lugares.mjs';
 import nucleo from './nucleo.mjs';
+import vehiculos from './vehiculos.mjs';
 
 // ── Local utilities ───────────────────────────────────────────────────────────────────────────
 const P = (p) => `${f(p[0])} ${f(p[1])}`;
@@ -316,6 +317,8 @@ const KEEP = {};
 /** The badges' center (DESIGN.md › Badges). */
 const BC = [17.25, 17.25];
 const rad = (deg) => (deg * Math.PI) / 180;
+/** Exactly half the chord as written: a half circle that never bulges (DESIGN.md › Circles). */
+const halfChordLocal = (a, b) => f(Math.round((Math.hypot(Number(f(b[0])) - Number(f(a[0])), Number(f(b[1])) - Number(f(a[1]))) / 2) * 1000) / 1000);
 
 // ── The set's pieces ──────────────────────────────────────────────────────────────────────────
 // cocina's plate in profile (its meal slots stand things over it): the symbol icons below share it.
@@ -380,6 +383,7 @@ add('reservation', ['reservación', 'reservado', 'mesa reservada', 'booking', 'r
 add('reservation-check', ['reservación confirmada', 'mesa asignada', 'llegó', 'confirmed booking', 'seated', 'checked in'], RESERVED, { badge: badge('check') });
 add('reservation-clock', ['hora de la reservación', 'próxima reservación', 'retraso', 'booking time', 'upcoming', 'running late'], RESERVED, { badge: badge('clock') });
 add('reservation-plus', ['nueva reservación', 'reservar mesa', 'agregar reservación', 'new booking', 'book a table', 'add reservation'], RESERVED, { badge: badge('plus') });
+add('reservation-x', ['reservación cancelada', 'cancelar reservación', 'no se presentó', 'cancelled booking', 'no-show', 'cancel reservation'], RESERVED, { badge: badge('x') });
 {
   // Walk-in: the walking figure (lugares') stepping into a door frame from the left; the frame's
   // jamb passes behind the figure.
@@ -596,6 +600,34 @@ add('bill-presenter-check', ['cuenta pagada', 'mesa cerrada', 'pago recibido', '
   add('place-setting-alert', ['alergia', 'aviso de alergia', 'restricción alimentaria', 'allergy', 'allergy alert', 'dietary restriction'], SETTING, { badge: badge('alert') });
   add('place-setting-search', ['buscar restaurante', 'dónde comer', 'lugares para comer', 'find restaurant', 'places to eat', 'search restaurants'], SETTING, { badge: badge('search') });
 }
+{
+  // Bread basket: fiestas' egg basket without its handle (the bowl, woven by a wave round its
+  // middle), two ribs down its side crossing the wave (with the wave alone, the bowl read as soup),
+  // a round roll and a baguette standing in it on its rim, the baguette leaning out with two scores
+  // across it (thin and plain, it read as a spoon)
+  const [rim, rx, ry] = [13.25, 9.25, 7.25];
+  const bowlD = `M2.75 ${rim}H21.25A${rx} ${ry} 0 0 1 2.75 ${rim}Z`;
+  const wall = (yy) => rx * Math.sqrt(1 - ((yy - rim) / ry) ** 2);
+  const wy = rim + 3.5;
+  const weave = smooth(Array.from({ length: 13 }, (_, i) => [12 - wall(wy) + (2 * wall(wy) * i) / 12, wy - 0.6 * Math.sin((i / 12) * 3 * 2 * Math.PI)]));
+  const roll = `M3.75 ${rim}A2.5 4.25 0 0 1 8.75 ${rim}`;
+  const [B, T, hw] = [[14.25, rim], [18.25, 4.75], 2.25];
+  const L = Math.hypot(T[0] - B[0], T[1] - B[1]);
+  const u = [(T[0] - B[0]) / L, (T[1] - B[1]) / L];
+  const nrm = [-u[1], u[0]];
+  const at = (t, w) => [B[0] + u[0] * t + nrm[0] * w, B[1] + u[1] * t + nrm[1] * w];
+  const onRim = (w) => {
+    const q = at(0, w);
+    const t = (q[1] - rim) / -u[1];
+    return [q[0] + u[0] * t, rim];
+  };
+  const R = halfChordLocal(at(L, hw), at(L, -hw));
+  const bread = `M${P(onRim(hw))}L${P(at(L, hw))}A${R} ${R} 0 0 0 ${P(at(L, -hw))}L${P(onRim(-hw))}`;
+  const score = (t) => line(at(t - 0.9, -hw), at(t + 0.9, hw));
+  const bottom = (x) => rim + ry * Math.sqrt(1 - ((x - 12) / rx) ** 2);
+  const ribs = [8.5, 15.5].map((x) => line([x, rim], [x, bottom(x)]));
+  add('bread-basket', ['canasta de pan', 'panera', 'pan de cortesía', 'servicio de pan', 'bread basket', 'bread service', 'complimentary bread'], [bowlD, weave, ...ribs, roll, bread, score(3.5), score(6.75)]);
+}
 
 // ── Takeaway ──────────────────────────────────────────────────────────────────────────────────
 /**
@@ -625,6 +657,7 @@ const BAG = (() => {
 })();
 add('takeout-bag', ['bolsa para llevar', 'para llevar', 'recoger pedido', 'pedido', 'takeout bag', 'to go', 'pickup order'], BAG);
 add('takeout-bag-check', ['pedido listo', 'listo para recoger', 'orden lista', 'order ready', 'ready for pickup', 'pickup ready'], BAG, { badge: badge('check') });
+add('takeout-bag-clock', ['pedido programado', 'ordenar con anticipación', 'hora de recogida', 'scheduled order', 'order ahead', 'pickup time'], BAG, { badge: badge('clock') });
 {
   // Takeaway meal: the bag, smaller and behind, and a lidded cup with its straw in front (the bag
   // stops 3 from the cup).
@@ -698,6 +731,38 @@ add('pickup-counter', ['mostrador de recolección', 'recoger en mostrador', 'pic
     `M2.75 7.25A6.5 4.25 0 0 1 15.75 7.25Z`,
     vl(9.25, 7.25, 10.5),
   ]);
+}
+{
+  // Drive-through: a stand built as lugares' corner shop (its striped awning over the walls), open
+  // between its posts down to the counter, and vehiculos' car from the side, small, pulled up at its
+  // corner in front of it (a custom piece: the engine clears the wall behind the car). A window cut in
+  // the wall had no room 3 from its sides; on a narrow booth beside the car the awning read as a 1.
+  // Its tires, this small, are dots on the sill (as arcs, the gap under them closed at bold): one
+  // shape with the body at every weight. The counter stands 3.6 clear of the car, so its corner with
+  // the post is never cleared (where the clearance reached it, the window opened at some weights)
+  const [k, ground] = [0.5, 21.25];
+  const at = (x, y) => [2.75 + (x - 2.5) * k, ground + (y - 19.75) * k];
+  const body = place(vehiculos.icons['car-side'].d[0], k, [2.5, 19.75], [2.75, ground]);
+  const car = [body, dot(at(6.75, 0)[0], at(0, 16.5)[1] + 1.15), dot(at(17.25, 0)[0], at(0, 16.5)[1] + 1.15)];
+  const A = [[12.25, 3.25], [19.75, 3.25], [21.25, 8.25], [10.75, 8.25]];
+  const stripe = (t) => line([A[0][0] + (A[1][0] - A[0][0]) * t, 3.25], [A[3][0] + (A[2][0] - A[3][0]) * t, 8.25]);
+  const walls = rline([[11.75, 8.25], [11.75, ground], [20.25, ground], [20.25, 8.25]], [0, 1.75, 0, 0]);
+  add('drive-through', ['autoservicio', 'drive-thru', 'pedir desde el auto', 'ventanilla', 'drive-through', 'drive-thru', 'pickup window'], [roundpoly(A, 0.75), stripe(1 / 2), walls, hl(11.75, 20.25, 12.25)], {
+    badge: { d: car, knock: car.join(''), fill: { solid: car } },
+  });
+}
+{
+  // On the map: lugares' pin with what the place is in its head, as mascotas' map-pin-paw: the fork
+  // (the place setting's, two tines in a U) and the knife for restaurants, the cup (lugares' coffee,
+  // the signature's corner and its handle a D) for cafés
+  const pinD = lugares.icons['map-pin'].d[0];
+  // The knife's blade is a narrow point (ink at every weight): with a round blade the pair read as
+  // the letters «UP»; with the fork's tines merged into one head, it read as a spatula
+  const knife = [`M14.75 7.25L15.75 9.25V10.75L14.75 11.25Z`, vl(14.75, 7.25, 13.25)];
+  add('map-pin-utensils', ['restaurante en el mapa', 'restaurantes cercanos', 'dónde comer', 'restaurant location', 'restaurants nearby', 'places to eat'], [pinD, ...fork2(10.25, 7.75, 14.25), ...knife]);
+  const cup = roundpoly([[8.5, 8.75], [13.25, 8.75], [13.25, 13.25], [8.5, 13.25]], [0.5, 0.5, 0, 1.75]);
+  const handle = rline([[13.25, 9.75], [15.75, 9.75], [15.75, 12.25], [13.25, 12.25]], [0, 1, 1, 0]);
+  add('map-pin-coffee', ['café en el mapa', 'cafeterías cercanas', 'encontrar sucursal', 'cafe location', 'coffee nearby', 'store locator'], [pinD, cup, handle]);
 }
 // Buffet: the long serving table (the reserved table's slab and legs) with two covered dishes on it,
 // the cloche's dome with a dot for its handle. (The chafing dish from its end, lid half open over a
@@ -944,6 +1009,11 @@ const FILL = {
   'bill-presenter': { solid: [0], cut: [1], wire: [2] },
   'place-setting': { solid: [0, 3], lines: [1, 2], wire: [4] },
   'takeout-bag': { solid: [0], cut: [1] },
+  'bread-basket': { solid: [0, '~4', '~5'], cut: [1, 2, 3, 6, 7, hl(2.75, 21.25, 13.25)] },
+  // The stripe's cut stops short of the awning's edges (ending on them, it split the awning at bold)
+  'drive-through': { solid: [0, sq(11.75, 12.25, 8.5, 9, 1.75, { square: ['tl', 'tr', 'br'] })], cut: [vl(16, 4.75, 6.75)], wire: [2] },
+  'map-pin-utensils': { solid: [0], cut: [1, 2, 3, 4] },
+  'map-pin-coffee': { solid: [0], cut: [1, 2] },
   'takeout-meal': { solid: [1, 2], lines: [0], cut: [hl(10.5, 22.5, 12.5)], wire: [3] },
   'takeout-box': { solid: [0, '~1'], wire: [2], cut: [hl(4.5, 19.5, 10.25)] },
   'clamshell-box': { solid: [0, 1] },
@@ -979,12 +1049,12 @@ const FILL = {
 // A badge's icon is filled as its base
 const BASE = {
   'menu-card': ['menu-card-star', 'menu-card-edit'],
-  reservation: ['reservation-check', 'reservation-clock', 'reservation-plus'],
+  reservation: ['reservation-check', 'reservation-clock', 'reservation-plus', 'reservation-x'],
   'seating-four': ['seating-four-check', 'seating-four-clock'],
   cloche: ['cloche-block', 'cloche-clock', 'cloche-check'],
   'bill-presenter': ['bill-presenter-check'],
   'place-setting': ['place-setting-alert', 'place-setting-search'],
-  'takeout-bag': ['takeout-bag-check'],
+  'takeout-bag': ['takeout-bag-check', 'takeout-bag-clock'],
 };
 for (const [base, kids] of Object.entries(BASE)) for (const kid of kids) FILL[kid] = FILL[base];
 for (const [name, spec] of Object.entries(FILL)) {
@@ -1025,6 +1095,10 @@ const PARTS = {
   'bill-presenter': { folder: [0, 1], receipt: [2] },
   'place-setting': { plate: [0], fork: [1, 2], knife: [3, 4] },
   'takeout-bag': { bag: [0], fold: [1] },
+  'bread-basket': { basket: [0, 1, 2, 3], bread: [4, 5, 6, 7] },
+  'drive-through': { awning: [0, 1], stand: [2, 3] },
+  'map-pin-utensils': { pin: [0], utensils: [1, 2, 3, 4] },
+  'map-pin-coffee': { pin: [0], cup: [1, 2] },
   'takeout-meal': { bag: [0], cup: [1, 2, 3] },
   'takeout-box': { box: [0, 1], handle: [2] },
   'clamshell-box': { tray: [0], lid: [1] },
@@ -1066,7 +1140,7 @@ for (const icon of Object.values(icons)) if (icon.badge) icon.variants = { circl
 for (const name of ['veg-mark', 'non-veg-mark']) icons[name].variants = { square: false };
 
 // ── Mirroring: whatever moves or grows toward one side ────────────────────────────────────────
-for (const name of ['walk-in', 'seating-transfer', 'portion-size', 'food-truck']) icons[name].mirror = true;
+for (const name of ['walk-in', 'seating-transfer', 'portion-size', 'food-truck', 'drive-through']) icons[name].mirror = true;
 
 // ── Levels: the sizes, the price and the heat light up from the first ─────────────────────────
 icons['portion-size'].levels = [[0], [1], [2]];
@@ -1086,6 +1160,11 @@ const MOTION = {
   'menu-card-star': { effect: 'beat', parts: ['badge'], origin: BC },
   'menu-card-edit': { effect: 'wiggle', parts: ['badge'], origin: [12.5, 21] },
   'reservation-clock': { effect: 'spin', parts: ['badge'], origin: BC },
+  'reservation-x': { effect: 'wiggle', parts: ['badge'], origin: BC },
+  'takeout-bag-clock': { effect: 'spin', parts: ['badge'], origin: BC },
+  'drive-through': { effect: 'slide', parts: ['badge'], vector: [1.5, 0] },
+  'map-pin-utensils': { effect: 'bounce', vector: [0, -2] },
+  'map-pin-coffee': { effect: 'bounce', vector: [0, -2] },
   'seating-four-clock': { effect: 'spin', parts: ['badge'], origin: BC },
   'cloche-clock': { effect: 'spin', parts: ['badge'], origin: BC },
   'walk-in': { effect: 'slide', parts: ['person'], vector: [2, 0] },
@@ -1156,6 +1235,37 @@ const smallOf = (d, fill, kind) => ({ d, fill, ...(kind && { badge: badge(kind, 
   const d = snapAll([paperBag(5.25, 18.75, 2.75, 21.25, 3, 1.5, 3), BAG[1]]);
   icons['takeout-bag'].small = smallOf(d, { solid: [d[0]], cut: [d[1]] });
   icons['takeout-bag-check'].small = smallOf(d, { solid: [d[0]], cut: [d[1]] }, 'check');
+  icons['takeout-bag-clock'].small = smallOf(d, { solid: [d[0]], cut: [d[1]] }, 'clock');
+}
+{
+  // The bread basket: its weave and the baguette's scores clog. The bowl with one band and its two
+  // ribs, the roll a pixel dome, the baguette a bar on the pixel diagonal.
+  const bowlD = `M${P(g(1, 8))}H${f(px(14))}A9.75 7.5 0 0 1 ${P(g(1, 8))}Z`;
+  const band = hl(3.75, 20.25, px(10));
+  const ribs = [vl(px(5), px(8), 19.5), vl(px(10), px(8), 19.5)];
+  const roll = pl([2, 8], [2, 6], [3, 5], [5, 5], [6, 6], [6, 8]);
+  const bread = pl([8, 8], [12, 4], [14, 6], [12, 8]);
+  icons['bread-basket'].small = smallOf([bowlD, band, ...ribs, roll, bread], { solid: [bowlD, shut(roll), shut(bread)], cut: [band, ...ribs, pl([1, 8], [14, 8])] });
+}
+{
+  // The drive-through: the car smaller and clear of the stand (cleared at this size, the stand's wall
+  // broke into stubs), the awning without its stripe (it turned the awning into a spire), the counter
+  // across the stand.
+  const awning = roundpoly([g(10, 2), g(13, 2), g(14, 5), g(9, 5)], 0.5);
+  const walls = pl([10, 5], [10, 13], [13, 13], [13, 5]);
+  const body = roundpoly([g(1, 12), g(1, 9), g(2, 8), g(5, 8), g(7, 10), g(8, 10), g(8, 12)], [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]);
+  const wheels = [`M${P(g(2, 12))}A1.5 1.5 0 0 0 ${P(g(4, 12))}`, `M${P(g(6, 12))}A1.5 1.5 0 0 0 ${P(g(8, 12))}`];
+  const lower = sq(px(10), px(8), 4.5, 7.5, 0.75, { square: ['tl', 'tr', 'br'] });
+  icons['drive-through'].small = { d: [awning, walls, pl([10, 8], [13, 8]), body, ...wheels], fill: { solid: [awning, lower, body, ...wheels.map(shut)], wire: [walls] } };
+}
+{
+  // The pins: on lugares' pixel pin (map-pin-minus's), the place setting's fork and a plain knife, and
+  // the cup with a one-pixel handle.
+  const pin = lugares.icons['map-pin-minus'].small.d[0];
+  const utensils = [pl([6, 4], [6, 6], [7, 7], [8, 6], [8, 4]), pl([7, 7], [7, 9]), pl([10, 4], [10, 9])];
+  icons['map-pin-utensils'].small = smallOf([pin, ...utensils], { solid: [pin], cut: utensils });
+  const cup = [sq(px(6), px(5), 4.5, 4.5, 0.75, BR), pl([9, 6], [10, 6], [10, 7], [9, 7])];
+  icons['map-pin-coffee'].small = smallOf([pin, ...cup], { solid: [pin], cut: cup });
 }
 {
   // Rings of four pixels with a hole of two: the price level's coins (their center dots clog them)

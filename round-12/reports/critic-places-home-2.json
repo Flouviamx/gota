@@ -1,0 +1,24 @@
+{
+  "group": "places-home-2",
+  "count": 17,
+  "redesigned": [
+    "penny-farthing",
+    "trailer-teardrop"
+  ],
+  "dropped": [
+    {
+      "name": "motor-grader",
+      "reason": "Dropped by the illustrator and not in the file. I agree: every profile tried read as a pram, a faucet or a pistol at 24 px."
+    },
+    {
+      "name": "asphalt-paver",
+      "reason": "Dropped by the illustrator and not in the file. I agree: hopper, canopy and screed read as stacked boxes or furniture at 24 px, the risk named at approval."
+    },
+    {
+      "name": "auto-rickshaw",
+      "reason": "Dropped by the illustrator and not in the file. I agree: in profile it read as a car, van, pram or golf cart, and head-on as a face or a plug."
+    }
+  ],
+  "qaWarnings": 0,
+  "notes": "All my edits are to round icons in C:/Users/PC/Desktop/flouvia-icons/src/icons/vehiculos.mjs. No older icon was changed, and no names were added or changed. Final checks: `qa.mjs vehiculos` checked 123 icons with 0 warnings. `weights-sheet vehiculos` says every icon holds from 0.9 to 2.1. `build --check vehiculos` reports exactly 17 problems, all `i18n/vehiculos/<new icon>: missing`, which belong to the languages agent.\n\nRedesigns:\n- penny-farthing: the bare big rim with the fork going down to its center read as a stopwatch at 24 and 18 px, as the illustrator feared. I redrew it with bicycle-wheel's construction: a hub ring of r 1.5 and six spokes, the fork from the head down to the hub serving as the sixth. The rim is now r 6.5 at (15.25, 14.25), down from the illustrator's r 6.25 at (15, 14.5). The small wheel is r 1.5 at (4.75, 19.25), and the backbone clears the rim by 3.0. I tried r 7 first, but ink was 30.1% against the 28% dense limit; at r 6.5 it measures about 27%. Parts are now wheels, frame, hub, spokes, handlebar. It also has a new 16 px drawing in `small`, added next to backhoe-loader's: a rim 4 px round with a pixel-row cross for spokes (six spokes clogged the hub and diagonals blurred).\n- trailer-teardrop: the round window read as an eye or a helmet. It is now caravan's window, a rounded slot `sq(9, 9, 4.5, 3, 1)` kept at least 3 from the roof.\n\nKept after a close look:\n- telehandler, site-dumper, concrete-pump-truck, monster-truck, dune-buggy, pedicab, moped-electric, bicycle-lock and the four car badge icons (car-minus, car-x, car-heart, car-gear). I tried two dune-buggy cages (a diagonal brace, no brace); neither beat the original.\n- backhoe-loader: I tried 8 redraws, using wheel-loader's bucket at mid-height and a ledge behind the cab for the boom. Two tires, the rear arm and a front bucket do not fit 20 units without tiny wheels, and none read better at 24 px, so I kept the illustrator's version and its 16 px drawing.\n- motorcycle-sidecar: a low pod running level from axle to axle (sc3) read better at 24 px, as a motorcycle plus a pod instead of a tilted tub. But every variant I tried failed QA `weights`: the fork merged with the front wheel at bold, the tail's slit stayed a hole at light only, or the swingarm's end was left as a crumb at the rear hub. The illustrator's raised back is what keeps one structure, so I restored their exact geometry and only extended its comment with what I tried.\n- logging-truck (no stakes) is borderline: it can still read as a truck carrying pipes. A version with bigger logs was not clearly better, so I kept it as is.\n\nOther agents' files modified in the tree were not touched. My temporary files are in F:/gota-tmp/tmp.devpE4dlBl."
+}

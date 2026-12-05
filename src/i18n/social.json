@@ -558,5 +558,68 @@
       "es": ["cerca de mí", "descubrir gente", "radar", "ubicación", "conocer personas", "vecinos", "en la zona"],
       "en": ["near me", "discover people", "radar", "location", "meet people", "around you", "local"]
     }
+  },
+  "post-hide": {
+    "label": { "es": "Ocultar publicación", "en": "Hide post", "pt": "Ocultar publicação", "fr": "Masquer la publication", "de": "Beitrag ausblenden", "it": "Nascondi post", "ja": "投稿を非表示", "zh": "隐藏帖子", "ko": "게시물 숨기기", "ar": "إخفاء المنشور" },
+    "keywords": {
+      "es": ["ver menos", "no me interesa", "quitar del feed", "ocultar contenido", "preferencias del feed", "dejar de ver", "filtrar"],
+      "en": ["see less", "not interested", "remove from feed", "hide content", "feed preferences", "show fewer", "filter"]
+    }
+  },
+  "post-embed": {
+    "label": { "es": "Insertar publicación", "en": "Embed post", "pt": "Incorporar publicação", "fr": "Intégrer la publication", "de": "Beitrag einbetten", "it": "Incorpora post", "ja": "投稿を埋め込む", "zh": "嵌入帖子", "ko": "게시물 삽입", "ar": "تضمين المنشور" },
+    "keywords": {
+      "es": ["código para insertar", "incrustar", "poner en tu sitio", "iframe", "blog", "compartir en página web", "widget"],
+      "en": ["embed code", "put on your site", "iframe", "blog", "share on website", "html snippet", "widget"]
+    }
+  },
+  "post-carousel": {
+    "label": { "es": "Publicación en carrusel", "en": "Carousel post", "pt": "Publicação em carrossel", "fr": "Publication carrousel", "de": "Karussell-Beitrag", "it": "Post a carosello", "ja": "カルーセル投稿", "zh": "轮播帖子", "ko": "캐러셀 게시물", "ar": "منشور دوّار" },
+    "keywords": {
+      "es": ["varias fotos", "deslizar", "álbum", "galería", "instagram", "varias imágenes", "swipe"],
+      "en": ["multiple photos", "swipe", "album", "gallery", "instagram", "multi-image post", "slides"]
+    }
+  },
+  "story-highlight": {
+    "label": { "es": "Historias destacadas", "en": "Story highlights", "pt": "Destaques dos stories", "fr": "Stories à la une", "de": "Story-Highlights", "it": "Storie in evidenza", "ja": "ストーリーズハイライト", "zh": "精选快拍", "ko": "스토리 하이라이트", "ar": "القصص المميزة" },
+    "keywords": {
+      "es": ["destacadas", "guardar historias", "perfil", "colección de historias", "portada", "archivo de historias", "fijar"],
+      "en": ["highlights", "saved stories", "profile", "story collection", "cover", "story archive", "pin"]
+    }
+  },
+  "friend-suggestions": {
+    "label": { "es": "Personas que quizá conozcas", "en": "People you may know", "pt": "Pessoas que você talvez conheça", "fr": "Vous connaissez peut-être", "de": "Personen, die du kennen könntest", "it": "Persone che potresti conoscere", "ja": "知り合いかも", "zh": "你可能认识的人", "ko": "알 수도 있는 사람", "ar": "أشخاص قد تعرفهم" },
+    "keywords": {
+      "es": ["sugerencias de amistad", "a quién seguir", "cuentas sugeridas", "agregar amigos", "recomendaciones", "conocidos", "descubrir personas"],
+      "en": ["friend suggestions", "who to follow", "suggested accounts", "add friends", "recommendations", "discover people", "follow suggestions"]
+    }
+  },
+  "member-requests": {
+    "label": { "es": "Solicitudes para unirse", "en": "Join requests", "pt": "Solicitações de participação", "fr": "Demandes d’adhésion", "de": "Beitrittsanfragen", "it": "Richieste di partecipazione", "ja": "参加リクエスト", "zh": "入群申请", "ko": "가입 요청", "ar": "طلبات الانضمام" },
+    "keywords": {
+      "es": ["aprobar miembros", "rechazar", "solicitudes pendientes", "moderar grupo", "administrador", "aceptar", "lista de espera"],
+      "en": ["approve members", "decline", "pending requests", "moderate group", "admin", "accept", "waitlist"]
+    }
+  },
+  "people-globe": {
+    "label": { "es": "Grupo público", "en": "Public group", "pt": "Grupo público", "fr": "Groupe public", "de": "Öffentliche Gruppe", "it": "Gruppo pubblico", "ja": "公開グループ", "zh": "公开群组", "ko": "공개 그룹", "ar": "مجموعة عامة" },
+    "keywords": {
+      "es": ["abierto", "cualquiera puede unirse", "comunidad abierta", "visible para todos", "sin aprobación", "descubrir grupos", "comunidad"],
+      "en": ["open", "anyone can join", "open community", "visible to everyone", "no approval", "discover groups", "community"]
+    }
+  },
+  "person-alert": {
+    "label": { "es": "Cuenta reportada", "en": "Flagged account", "pt": "Conta denunciada", "fr": "Compte signalé", "de": "Gemeldetes Konto", "it": "Account segnalato", "ja": "報告されたアカウント", "zh": "被举报的账号", "ko": "신고된 계정", "ar": "حساب مُبلَّغ عنه" },
+    "keywords": {
+      "es": ["en revisión", "denunciar usuario", "moderación", "cuenta sospechosa", "advertencia", "perfil marcado", "infracción"],
+      "en": ["under review", "report user", "moderation", "suspicious account", "warning", "flagged profile", "violation"]
+    }
+  },
+  "review-reply": {
+    "label": { "es": "Responder reseña", "en": "Reply to review", "pt": "Responder avaliação", "fr": "Répondre à l’avis", "de": "Auf Bewertung antworten", "it": "Rispondi alla recensione", "ja": "レビューに返信", "zh": "回复评价", "ko": "리뷰에 답글 달기", "ar": "الرد على المراجعة" },
+    "keywords": {
+      "es": ["respuesta del dueño", "contestar opinión", "atención al cliente", "comentario del negocio", "agradecer reseña", "reseñas de google", "reputación"],
+      "en": ["owner response", "answer feedback", "customer service", "business reply", "thank reviewer", "google reviews", "reputation"]
+    }
   }
 }

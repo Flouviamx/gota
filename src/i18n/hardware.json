@@ -817,5 +817,26 @@
       "es": ["abanico detenido", "rpm en cero", "sobrecalentamiento", "monitor de hardware", "salud del servidor", "alerta", "falla de enfriamiento"],
       "en": ["fan stopped", "zero rpm", "overheating", "hardware monitor", "server health", "alert", "cooling failure"]
     }
+  },
+  "display-port": {
+    "label": { "es": "Puerto DisplayPort", "en": "DisplayPort", "pt": "Porta DisplayPort", "fr": "Port DisplayPort", "de": "DisplayPort-Anschluss", "it": "Porta DisplayPort", "ja": "DisplayPortポート", "zh": "DisplayPort接口", "ko": "DisplayPort 포트", "ar": "منفذ DisplayPort" },
+    "keywords": {
+      "es": ["dp", "salida de video", "monitor gamer", "tarjeta de video", "mini displayport", "conectar pantalla", "alta tasa de refresco"],
+      "en": ["dp", "video output", "gaming monitor", "graphics card", "mini displayport", "connect display", "high refresh rate"]
+    }
+  },
+  "usb-b-port": {
+    "label": { "es": "Puerto USB-B", "en": "USB-B port", "pt": "Porta USB-B", "fr": "Port USB-B", "de": "USB-B-Anschluss", "it": "Porta USB-B", "ja": "USB-Bポート", "zh": "USB-B接口", "ko": "USB-B 포트", "ar": "منفذ USB-B" },
+    "keywords": {
+      "es": ["usb tipo b", "puerto de impresora", "arduino", "interfaz de audio", "cable de impresora", "conector cuadrado", "escáner"],
+      "en": ["usb type b", "printer cable", "arduino", "audio interface", "square connector", "scanner", "midi controller"]
+    }
+  },
+  "rocker-switch": {
+    "label": { "es": "Interruptor de balancín", "en": "Rocker switch", "pt": "Chave gangorra", "fr": "Interrupteur à bascule", "de": "Wippschalter", "it": "Interruttore a bilanciere", "ja": "ロッカースイッチ", "zh": "船型开关", "ko": "로커 스위치", "ar": "مفتاح متأرجح" },
+    "keywords": {
+      "es": ["encender y apagar", "fuente de poder", "multicontacto", "switch", "i/o", "botón de encendido", "aparato"],
+      "en": ["on off", "power supply", "power strip", "i/o switch", "psu switch", "appliance", "mains switch"]
+    }
   }
 }

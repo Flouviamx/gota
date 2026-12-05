@@ -859,5 +859,12 @@
       "es": ["inundación", "fuga", "humedad", "reclamo de seguro", "siniestro", "filtración", "reporte de fuga"],
       "en": ["flood", "leak", "moisture", "insurance claim", "leak report", "mold", "plumbing failure"]
     }
+  },
+  "windowpane-alert": {
+    "label": { "es": "Aviso de ventana abierta", "en": "Window left open", "pt": "Alerta de janela aberta", "fr": "Fenêtre restée ouverte", "de": "Fenster noch offen", "it": "Finestra rimasta aperta", "ja": "窓が開いたまま", "zh": "窗户未关", "ko": "창문 열림 경고", "ar": "النافذة لا تزال مفتوحة" },
+    "keywords": {
+      "es": ["sensor de ventana", "ventana sin cerrar", "alarma", "seguridad en casa", "calefacción", "termostato", "ahorro de energía"],
+      "en": ["window sensor", "open window detection", "home alarm", "home security", "heating", "thermostat", "energy loss"]
+    }
   }
 }

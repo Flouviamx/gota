@@ -3,13 +3,15 @@
 // stains and pest control. Everything is computed with the engine (engine/geometry.mjs) and the
 // rules in DESIGN.md: a 1.5 stroke, keylines, continuous corners and a square bottom-right corner on
 // containers. Families share one base: the broom, the laundry basket and the stain carry the
-// engine's badges; the care symbols are one grid (the same tub, square, triangle and iron, the
-// temperatures as dots 4.5 apart). The house is lugares' and the shirt comercio's; a piece on top of
-// another (a leaf, a broom, a brush, a hand, a wipe, a bubble) is a custom badge and the engine
-// clears what it covers. The leaning ones carry their own 16 px drawing (at the end).
+// engine's badges (the broom also datos' sparkle); the care symbols are one grid (the same tub,
+// square, triangle, circle and iron, the temperatures as dots 4.5 apart). The house is lugares' and
+// the shirt comercio's; a piece on top of another (a leaf, a broom, a brush, a hand, a wipe, a
+// bubble) is a custom badge and the engine clears what it covers. The leaning ones carry their own
+// 16 px drawing (at the end).
 import { arc, badge, circ, dot, f, line, polar, rot, roundpoly, sq, turnPath } from '../../engine/geometry.mjs';
 import { transform } from '../../engine/variants.mjs';
 import comercio from './comercio.mjs';
+import datos from './datos.mjs';
 import lugares from './lugares.mjs';
 
 // ── Local utilities ───────────────────────────────────────────────────────────────────────────
@@ -133,6 +135,14 @@ const BROOM = (() => {
   return { d: [handle, head, band, ...bristles], P };
 })();
 const BROOM_FILL = { solid: [BROOM.d[1]], cut: [BROOM.d[2], BROOM.d[3], BROOM.d[4]], wire: [BROOM.d[0]] };
+// datos' sparkle at the badges' size, the set's mark for clean and for smart (as calendario's and
+// social's): a glyph, so it keeps the icon's style, and it clears the badges' ring, so the broom is cut
+// as under its other badges
+const SPARKLE = (() => {
+  const k = 4.25 / 9.25;
+  const d = transform(datos.icons.sparkle.d[0], k, BC[0] - 12 * k, BC[1] - 12 * k);
+  return own([d], RING_K, { solid: [d] });
+})();
 const BROOM_PARTS = { handle: [0], head: [1, 2, 3, 4] };
 
 // ── Icons ─────────────────────────────────────────────────────────────────────────────────────
@@ -143,6 +153,7 @@ const icons = {
   'broom-alert': { tags: ['requiere limpieza', 'cuarto sucio', 'limpieza atrasada', 'needs cleaning', 'dirty room'], d: BROOM.d, badge: badge('alert') },
   'broom-plus': { tags: ['agendar limpieza', 'nueva limpieza', 'agregar tarea', 'book cleaning', 'add cleaning'], d: BROOM.d, badge: badge('plus') },
   'broom-sync': { tags: ['limpieza recurrente', 'limpieza semanal', 'plan de limpieza', 'recurring cleaning', 'weekly cleaning'], d: BROOM.d, badge: badge('sync') },
+  'broom-sparkle': { tags: ['limpieza profunda', 'impecable', 'reluciente', 'limpieza inteligente', 'deep clean', 'spotless', 'clean up'], d: BROOM.d, badge: SPARKLE },
 };
 
 // Push broom: the handle comes down to the middle of a wide bar, and a row of short bristles hangs
@@ -688,6 +699,10 @@ icons['dry-drip'] = { tags: ['secar escurriendo', 'sin exprimir', 'etiqueta de c
 icons['dry-flat'] = { tags: ['secar en plano', 'extender', 'etiqueta de cuidado', 'dry flat', 'lay flat'], d: [SQUARE, line([6.5, 12], [17.5, 12])] };
 icons['dry-shade'] = { tags: ['secar a la sombra', 'sin sol', 'etiqueta de cuidado', 'dry in shade', 'shade dry'], d: [SQUARE, line([3.25, 10.75], [10.75, 3.25]), line([3.25, 15], [15, 3.25])] };
 
+// Professional care: the label's circle, as wide as its square (dry clean); its "do not" is the
+// engine's slash.
+icons['dry-clean'] = { tags: ['lavado en seco', 'tintorería', 'limpieza profesional', 'etiqueta de cuidado', 'dry clean', 'professional cleaning'], d: [circ(12, 12, 8.75)] };
+
 // Ironing: the label's iron, its nose to the left (as on care labels), the handle arching over its
 // back; the temperature as dots on its body, the steam as lines under its soleplate.
 function iron(dy = 0) {
@@ -830,6 +845,7 @@ const FILL = {
   'broom-alert': BROOM_FILL,
   'broom-plus': BROOM_FILL,
   'broom-sync': BROOM_FILL,
+  'broom-sparkle': BROOM_FILL,
   'push-broom': { solid: [1], wire: [0, 2, 3, 4, 5, 6] },
   dustpan: { solid: [0], cut: [1], wire: [2] },
   mop: { solid: [1], wire: [0, 2, 3, 4, 5, 6] },
@@ -878,6 +894,7 @@ const FILL = {
   'garment-bag-check': { solid: [0], cut: [2], wire: [1] },
   'bleach-non-chlorine': { solid: [0], cut: [1, 2] },
   bleach: { solid: [0] },
+  'dry-clean': { solid: [0] },
   'fly-swatter': { solid: [0], cut: [1, 2, 3, 4], wire: [5] },
   cockroach: { solid: [z(0), 1], cut: [2, line([7, 11], [17, 11])], wire: [3, 4, 5, 6, 7, 8, 9, 10] },
   rat: { solid: [0], cut: [2], wire: [1] },
@@ -927,6 +944,7 @@ const PARTS = {
   'broom-alert': BROOM_PARTS,
   'broom-plus': BROOM_PARTS,
   'broom-sync': BROOM_PARTS,
+  'broom-sparkle': BROOM_PARTS,
   'push-broom': { handle: [0], head: [1], bristles: range(2, 6) },
   dustpan: { pan: [0, 1], handle: [2] },
   mop: { handle: [0], head: range(1, 5), floor: [6] },
@@ -1007,6 +1025,7 @@ const MOTION = {
   'broom-clock': { effect: 'spin', parts: ['badge'], origin: BC },
   'broom-sync': { effect: 'spin', parts: ['badge'], origin: BC },
   'broom-alert': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] },
+  'broom-sparkle': { effect: 'beat', parts: ['badge'], origin: BC },
   'push-broom': { effect: 'slide', vector: [1.5, 0] },
   mop: { effect: 'wiggle', parts: ['handle', 'head'], origin: [20.25, 2.75] },
   'mop-flat': { effect: 'slide', vector: [1.5, 0] },
@@ -1070,6 +1089,9 @@ const rp = (pts, r) => roundpoly(pts.map(([c, rr]) => g(c, rr)), r);
   icons.broom.small = small;
   for (const [name, kind] of [['broom-check', 'check'], ['broom-clock', 'clock'], ['broom-alert', 'alert'], ['broom-plus', 'plus'], ['broom-sync', 'sync']])
     icons[name].small = { ...small, badge: badge(kind, { size: 16 }) };
+  // The sparkle on the pixels: four points three pixels out, its waist a pixel from the center
+  const spark = rp([[11, 8], [12, 10], [14, 11], [12, 12], [11, 14], [10, 12], [8, 11], [10, 10]], [0.3, 0.25, 0.3, 0.25, 0.3, 0.25, 0.3, 0.25]);
+  icons['broom-sparkle'].small = { ...small, badge: own([spark], `${RING_K}${spark}`, { solid: [spark] }) };
 }
 {
   // The dustpan without its brush: the scoop, its back and its handle

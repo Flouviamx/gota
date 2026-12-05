@@ -712,5 +712,124 @@
       "es": ["REPUVE", "historial del vehículo", "auto robado", "adeudos", "multas", "verificar placas", "registro vehicular"],
       "en": ["plate check", "vehicle history", "stolen car check", "registry check", "VIN lookup", "fines", "registration search"]
     }
+  },
+  "dune-buggy": {
+    "label": { "es": "Buggy arenero", "en": "Dune buggy", "pt": "Bugue", "fr": "Buggy des sables", "de": "Strandbuggy", "it": "Dune buggy", "ja": "サンドバギー", "zh": "沙滩越野车", "ko": "버기카", "ar": "عربة الكثبان الرملية" },
+    "keywords": {
+      "es": ["dunas", "jaula antivuelco", "tour de aventura", "paseo en la playa", "renta de areneros", "UTV", "todoterreno"],
+      "en": ["beach buggy", "sand rail", "roll cage", "off-road tour", "UTV", "side-by-side", "desert ride"]
+    }
+  },
+  "monster-truck": {
+    "label": { "es": "Monster truck", "en": "Monster truck", "pt": "Monster truck", "fr": "Monster truck", "de": "Monstertruck", "it": "Monster truck", "ja": "モンスタートラック", "zh": "怪兽卡车", "ko": "몬스터 트럭", "ar": "شاحنة الوحش" },
+    "keywords": {
+      "es": ["camión monstruo", "llantas gigantes", "espectáculo", "acrobacias", "aplastar autos", "todoterreno", "carrito de juguete"],
+      "en": ["big wheels", "giant tires", "truck show", "stunts", "car crushing", "off-road", "toy truck"]
+    }
+  },
+  "car-minus": {
+    "label": { "es": "Quitar vehículo", "en": "Remove vehicle", "pt": "Remover veículo", "fr": "Retirer un véhicule", "de": "Fahrzeug entfernen", "it": "Rimuovi veicolo", "ja": "車両を削除", "zh": "移除车辆", "ko": "차량 삭제", "ar": "إزالة مركبة" },
+    "keywords": {
+      "es": ["dar de baja el auto", "eliminar auto", "sacar de la flotilla", "mi garaje", "quitar de la cuenta", "desvincular auto", "borrar anuncio"],
+      "en": ["delete vehicle", "remove car", "my garage", "fleet", "deregister", "unlink vehicle", "delete listing"]
+    }
+  },
+  "car-x": {
+    "label": { "es": "Vehículo no disponible", "en": "Vehicle unavailable", "pt": "Veículo indisponível", "fr": "Véhicule indisponible", "de": "Fahrzeug nicht verfügbar", "it": "Veicolo non disponibile", "ja": "利用できない車両", "zh": "车辆不可用", "ko": "이용할 수 없는 차량", "ar": "المركبة غير متاحة" },
+    "keywords": {
+      "es": ["reserva cancelada", "renta cancelada", "viaje cancelado", "cancelación", "sin autos disponibles", "auto ocupado", "reembolso"],
+      "en": ["booking canceled", "rental canceled", "ride cancelled", "cancellation", "no cars available", "car taken", "refund"]
+    }
+  },
+  "car-heart": {
+    "label": { "es": "Vehículos guardados", "en": "Saved vehicles", "pt": "Veículos salvos", "fr": "Véhicules enregistrés", "de": "Gespeicherte Fahrzeuge", "it": "Veicoli salvati", "ja": "保存した車両", "zh": "收藏的车辆", "ko": "저장한 차량", "ar": "المركبات المحفوظة" },
+    "keywords": {
+      "es": ["favoritos", "autos favoritos", "lista de deseos", "me gusta", "guardar auto", "para después", "comparar autos"],
+      "en": ["favorites", "favorite cars", "wishlist", "like", "save car", "for later", "shortlist"]
+    }
+  },
+  "car-gear": {
+    "label": { "es": "Configuración del vehículo", "en": "Vehicle settings", "pt": "Configurações do veículo", "fr": "Paramètres du véhicule", "de": "Fahrzeugeinstellungen", "it": "Impostazioni del veicolo", "ja": "車両の設定", "zh": "车辆设置", "ko": "차량 설정", "ar": "إعدادات المركبة" },
+    "keywords": {
+      "es": ["ajustes del auto", "preferencias", "app del auto", "personalizar", "perfil del conductor", "modo de manejo", "ajustes de la flotilla"],
+      "en": ["car settings", "preferences", "car app", "configure", "driver profile", "drive mode", "fleet settings"]
+    }
+  },
+  "concrete-pump-truck": {
+    "label": { "es": "Bomba de concreto", "en": "Concrete pump truck", "pt": "Caminhão bomba de concreto", "fr": "Camion pompe à béton", "de": "Autobetonpumpe", "it": "Autopompa per calcestruzzo", "ja": "コンクリートポンプ車", "zh": "混凝土泵车", "ko": "콘크리트 펌프카", "ar": "شاحنة ضخ الخرسانة" },
+    "keywords": {
+      "es": ["bomba pluma", "camión bomba", "colado de losa", "concreto premezclado", "concreto en altura", "obra", "construcción"],
+      "en": ["boom pump", "concrete pour", "slab pour", "ready-mix", "placing boom", "high-rise", "construction site"]
+    }
+  },
+  "logging-truck": {
+    "label": { "es": "Camión maderero", "en": "Logging truck", "pt": "Caminhão de toras", "fr": "Grumier", "de": "Holztransporter", "it": "Camion per legname", "ja": "木材運搬トラック", "zh": "运木车", "ko": "목재 운반 트럭", "ar": "شاحنة نقل الأخشاب" },
+    "keywords": {
+      "es": ["troncos", "trocero", "transporte de madera", "tala", "aserradero", "industria forestal", "madera en rollo"],
+      "en": ["log truck", "timber truck", "logs", "sawmill", "forestry", "lumber", "timber haul"]
+    }
+  },
+  "backhoe-loader": {
+    "label": { "es": "Retroexcavadora", "en": "Backhoe loader", "pt": "Retroescavadeira", "fr": "Tractopelle", "de": "Baggerlader", "it": "Terna", "ja": "バックホーローダー", "zh": "挖掘装载机", "ko": "백호 로더", "ar": "لودر حفار" },
+    "keywords": {
+      "es": ["renta de retro", "maquinaria pesada", "zanjas", "excavación", "drenaje y tuberías", "obra", "movimiento de tierras"],
+      "en": ["digger", "trenching", "excavation", "heavy equipment", "equipment rental", "construction site", "utility work"]
+    }
+  },
+  "telehandler": {
+    "label": { "es": "Manipulador telescópico", "en": "Telehandler", "pt": "Manipulador telescópico", "fr": "Chariot télescopique", "de": "Teleskoplader", "it": "Sollevatore telescopico", "ja": "テレハンドラー", "zh": "伸缩臂叉装车", "ko": "텔레핸들러", "ar": "رافعة شوكية تلسكوبية" },
+    "keywords": {
+      "es": ["telehandler", "montacargas telescópico", "brazo telescópico", "levantar tarimas", "carga en altura", "renta de maquinaria", "obra"],
+      "en": ["telescopic handler", "telescopic forklift", "zoom boom", "lifting loads", "pallets at height", "equipment rental", "construction site"]
+    }
+  },
+  "site-dumper": {
+    "label": { "es": "Dumper de obra", "en": "Site dumper", "pt": "Dumper de obra", "fr": "Dumper de chantier", "de": "Baustellendumper", "it": "Dumper da cantiere", "ja": "現場用ダンパー", "zh": "工地翻斗车", "ko": "현장용 덤퍼", "ar": "قلابة مواقع البناء" },
+    "keywords": {
+      "es": ["minidumper", "volquete", "carretilla motorizada", "acarreo de material", "escombro", "renta de maquinaria", "construcción"],
+      "en": ["mini dumper", "power barrow", "front tipper", "moving material", "rubble", "equipment rental", "construction site"]
+    }
+  },
+  "motorcycle-sidecar": {
+    "label": { "es": "Moto con sidecar", "en": "Motorcycle with sidecar", "pt": "Moto com sidecar", "fr": "Moto avec side-car", "de": "Motorrad mit Beiwagen", "it": "Moto con sidecar", "ja": "サイドカー", "zh": "边三轮摩托车", "ko": "사이드카", "ar": "دراجة نارية بعربة جانبية" },
+    "keywords": {
+      "es": ["carro lateral", "acompañante", "paseo en moto", "moto clásica", "rodada", "tour en moto", "moto de tres ruedas"],
+      "en": ["sidecar rig", "passenger", "vintage motorcycle", "touring", "three-wheeler", "classic bike", "road trip"]
+    }
+  },
+  "moped-electric": {
+    "label": { "es": "Motoneta eléctrica", "en": "Electric moped", "pt": "Scooter elétrica", "fr": "Scooter électrique", "de": "Elektro-Motorroller", "it": "Scooter elettrico", "ja": "電動スクーター", "zh": "电动踏板摩托车", "ko": "전기 스쿠터", "ar": "دراجة نارية صغيرة كهربائية" },
+    "keywords": {
+      "es": ["motonetas compartidas", "e-moped", "movilidad eléctrica", "batería", "recargar", "reparto", "cero emisiones"],
+      "en": ["e-moped", "moped sharing", "e-mobility", "battery", "charging", "delivery", "zero emissions"]
+    }
+  },
+  "bicycle-lock": {
+    "label": { "es": "Bici con candado", "en": "Bike locked", "pt": "Bicicleta trancada", "fr": "Vélo cadenassé", "de": "Fahrrad abgeschlossen", "it": "Bici con lucchetto", "ja": "施錠した自転車", "zh": "自行车已上锁", "ko": "자전거 잠김", "ar": "الدراجة مقفلة" },
+    "keywords": {
+      "es": ["bici asegurada", "antirrobo", "terminar viaje", "bici compartida", "estacionar la bici", "cerrar la bici", "bloquear"],
+      "en": ["bike lock", "padlock", "secured bike", "anti-theft", "end ride", "bike share", "park bike"]
+    }
+  },
+  "pedicab": {
+    "label": { "es": "Bicitaxi", "en": "Pedicab", "pt": "Bicitáxi", "fr": "Vélo-taxi", "de": "Fahrradrikscha", "it": "Risciò", "ja": "自転車タクシー", "zh": "人力三轮车", "ko": "자전거 택시", "ar": "دراجة أجرة" },
+    "keywords": {
+      "es": ["rickshaw", "triciclo de pasajeros", "taxi en bici", "recorrido turístico", "centro histórico", "paseo", "transporte ecológico"],
+      "en": ["cycle rickshaw", "bike taxi", "trishaw", "pedal taxi", "city tour", "sightseeing", "eco transport"]
+    }
+  },
+  "penny-farthing": {
+    "label": { "es": "Biciclo", "en": "Penny-farthing", "pt": "Biciclo", "fr": "Grand-bi", "de": "Hochrad", "it": "Biciclo", "ja": "だるま自転車", "zh": "高轮自行车", "ko": "페니파딩 자전거", "ar": "دراجة بيني فارذينغ" },
+    "keywords": {
+      "es": ["bicicleta antigua", "velocípedo", "rueda gigante", "bici vintage", "ciclismo de época", "museo", "bicicleta clásica"],
+      "en": ["high wheeler", "ordinary bicycle", "vintage bicycle", "antique bike", "big wheel", "heritage", "Victorian"]
+    }
+  },
+  "trailer-teardrop": {
+    "label": { "es": "Remolque teardrop", "en": "Teardrop trailer", "pt": "Trailer teardrop", "fr": "Caravane teardrop", "de": "Teardrop-Anhänger", "it": "Roulotte teardrop", "ja": "ティアドロップトレーラー", "zh": "水滴型露营拖车", "ko": "티어드롭 트레일러", "ar": "مقطورة تخييم صغيرة" },
+    "keywords": {
+      "es": ["mini camper", "remolque tipo gota", "camper para dos", "acampar", "remolque para dormir", "viaje por carretera", "overlanding"],
+      "en": ["mini camper", "tiny trailer", "sleeper trailer", "camping", "tow-behind camper", "road trip", "overlanding"]
+    }
   }
 }

@@ -635,5 +635,40 @@
       "es": ["csirt", "contención", "emergencia", "plan de respuesta", "soc", "alerta", "atender ataque"],
       "en": ["csirt", "containment", "emergency", "response plan", "soc", "alert", "on call"]
     }
+  },
+  "qr-phishing": {
+    "label": { "es": "Fraude con código QR", "en": "QR code phishing", "pt": "Golpe por QR code", "fr": "Hameçonnage par QR code", "de": "QR-Code-Phishing", "it": "Phishing tramite QR", "ja": "QRコードフィッシング", "zh": "二维码钓鱼", "ko": "큐싱", "ar": "التصيد عبر رموز QR" },
+    "keywords": {
+      "es": ["quishing", "qr falso", "qr malicioso", "estafa con qr", "parquímetro", "sitio falso", "phishing"],
+      "en": ["quishing", "fake qr", "malicious qr code", "qr scam", "parking meter", "fake site", "phishing"]
+    }
+  },
+  "sim-swap": {
+    "label": { "es": "Fraude por cambio de SIM", "en": "SIM swap fraud", "pt": "Golpe da troca de chip", "fr": "Fraude à la carte SIM", "de": "SIM-Swapping", "it": "Frode SIM swap", "ja": "SIMスワップ詐欺", "zh": "SIM 卡劫持", "ko": "심 스와핑", "ar": "احتيال تبديل شريحة SIM" },
+    "keywords": {
+      "es": ["sim swapping", "duplicado de chip", "portabilidad fraudulenta", "robo de número", "secuestro de línea", "códigos por sms", "toma de cuenta"],
+      "en": ["sim swapping", "port-out fraud", "number hijack", "stolen phone number", "sms codes", "account takeover", "sim hijacking"]
+    }
+  },
+  "bot-detection": {
+    "label": { "es": "Detección de bots", "en": "Bot detection", "pt": "Detecção de bots", "fr": "Détection des bots", "de": "Bot-Erkennung", "it": "Rilevamento dei bot", "ja": "ボット検出", "zh": "机器人流量检测", "ko": "봇 탐지", "ar": "كشف البوتات" },
+    "keywords": {
+      "es": ["tráfico automatizado", "bots maliciosos", "humano o bot", "gestión de bots", "scraping", "antifraude", "firewall web"],
+      "en": ["automated traffic", "bad bots", "human or bot", "bot management", "scraping", "anti-fraud", "waf"]
+    }
+  },
+  "key-pair": {
+    "label": { "es": "Par de claves", "en": "Key pair", "pt": "Par de chaves", "fr": "Paire de clés", "de": "Schlüsselpaar", "it": "Coppia di chiavi", "ja": "鍵ペア", "zh": "密钥对", "ko": "키 쌍", "ar": "زوج المفاتيح" },
+    "keywords": {
+      "es": ["clave pública", "clave privada", "criptografía asimétrica", "pki", "certificado", "rsa", "generar claves"],
+      "en": ["public key", "private key", "asymmetric cryptography", "pki", "certificate", "rsa", "keygen"]
+    }
+  },
+  "security-key-plus": {
+    "label": { "es": "Agregar llave de seguridad", "en": "Add security key", "pt": "Adicionar chave de segurança", "fr": "Ajouter une clé de sécurité", "de": "Sicherheitsschlüssel hinzufügen", "it": "Aggiungi chiave di sicurezza", "ja": "セキュリティキーを追加", "zh": "添加安全密钥", "ko": "보안 키 추가", "ar": "إضافة مفتاح أمان" },
+    "keywords": {
+      "es": ["registrar yubikey", "fido2", "nueva llave física", "verificación en dos pasos", "métodos de inicio de sesión", "token usb", "configurar"],
+      "en": ["register yubikey", "fido2", "new hardware key", "two-factor", "sign-in methods", "usb token", "set up"]
+    }
   }
 }

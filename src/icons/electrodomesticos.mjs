@@ -297,6 +297,22 @@ const ICE = [cube([8, 15.6], 4.25, -10), cube([16, 15.6], 4.25, -12), cube([12, 
  * it. (A cartridge read as a bottle, a can or a battery whatever its bands and neck.)
  */
 const FUNNEL = roundpoly([[4.75, 2.75], [19.25, 2.75], [14, 9], [14, 12], [10, 12], [10, 9]], [1.75, 1.75, 1, 1, 1, 1]);
+/** The juicer's body: its chamber over its motor base. */
+const JUICER_BODY = sq(3.25, 8.75, 10.5, 12.5, 3, BR);
+/** A tall drinking glass, narrower at its foot. */
+const JUICER_GLASS = roundpoly([[15.75, 15.25], [21.5, 15.25], [20.75, 21.25], [16.5, 21.25]], [0.5, 0.5, 1, 1]);
+/** The waffle maker's base, in front of its raised lid (the signature corner). */
+const WAFFLE_BASE = [sq(2.75, 15.5, 16, 5.75, 2.5, BR), line([18.75, 18.25], [21.25, 18.25])];
+/**
+ * The waffle maker's round lid, raised upright behind the base, its plate facing us: the grid of two
+ * lines each way runs from rim to rim (stopping short of it, they read as a #).
+ */
+const WAFFLE_LID = (() => {
+  const [c, r, k] = [[12, 9.5], 6.75, 2.25];
+  const h = Math.sqrt(r * r - k * k);
+  const grid = (over) => [-k, k].flatMap((o) => [line([c[0] + o, c[1] - h - over], [c[0] + o, c[1] + h + over]), line([c[0] - h - over, c[1] + o], [c[0] + h + over, c[1] + o])]);
+  return { d: [circ(...c, r), ...grid(0)], cut: grid(1.5) };
+})();
 
 // ── Laundry care and cleaning ──
 /**
@@ -474,6 +490,13 @@ const icons = {
     tags: ['horno eléctrico', 'horno tostador', 'hornito', 'toaster oven', 'countertop oven', 'electric oven'],
     d: [sq(2.5, 6, 19, 12, 3, BR), line([7.5, 18], [7.5, 20.25]), line([16.5, 18], [16.5, 20.25]), sq(5.5, 9, 9.5, 6, 1.5), line([5.5, 12], [15, 12]), dot(18.25, 9.75), dot(18.25, 14.25)],
   },
+  'waffle-maker': {
+    tags: ['wafflera', 'máquina de waffles', 'gofrera', 'desayuno', 'waffle maker', 'waffle iron', 'breakfast'],
+    // Open: the round lid raised upright behind the base, its grid plate facing us; the base in front
+    // with its handle out to the side (the engine clears the lid's foot around it)
+    d: WAFFLE_LID.d,
+    badge: { d: WAFFLE_BASE, knock: `${WAFFLE_BASE[0]}${WAFFLE_BASE[1]}L18.75 18.25Z`, fill: { solid: [WAFFLE_BASE[0]], wire: [WAFFLE_BASE[1]] } },
+  },
   'air-fryer': {
     tags: ['freidora de aire', 'freír sin aceite', 'cocina', 'air fryer', 'fryer', 'kitchen'],
     // Wider at its base; the lower half is the basket drawer with its handle, the dial on top
@@ -514,6 +537,19 @@ const icons = {
       dot(12, 17.75),
       line([11, 9.85], [13, 11.35]),
       line([13, 9.85], [11, 11.35]),
+    ],
+  },
+  juicer: {
+    tags: ['extractor de jugos', 'juguera', 'jugo natural', 'prensado en frío', 'juicer', 'juice extractor', 'cold-press juicer'],
+    // In profile: the body, the seam between its chamber and its motor base, the feed chute rising
+    // from its top, and the spout reaching out of the chamber over a tall glass of juice (its level)
+    d: [
+      JUICER_BODY,
+      line([3.25, 13.75], [13.75, 13.75]),
+      rline([[5.75, 8.75], [5.75, 3.25], [10.25, 3.25], [10.25, 8.75]], [0, 1.25, 1.25, 0]),
+      rline([[13.75, 10.25], [18.75, 10.25], [18.75, 12.25]], [0, 1, 0]),
+      JUICER_GLASS,
+      line([16.13, 18.25], [21.13, 18.25]),
     ],
   },
   'food-processor': {
@@ -749,6 +785,20 @@ const icons = {
     tags: ['calentador', 'calefactor', 'estufa eléctrica', 'space heater', 'heater', 'heating'],
     d: [sq(5.75, 9.75, 12.5, 11.5, 3, BR), line([8.75, 12.75], [8.75, 18.25]), line([12, 12.75], [12, 18.25]), line([15.25, 12.75], [15.25, 18.25]), wisp(8.5, 6.75, 4, 0.5), wisp(12, 6.75, 4, 0.5), wisp(15.5, 6.75, 4, 0.5)],
   },
+  'patio-heater': {
+    tags: ['calentador de exterior', 'calentador de terraza', 'hongo calefactor', 'terraza', 'patio heater', 'outdoor heater', 'heated terrace'],
+    // Tall on its base: the reflector hood a wide shallow dome over the burner's glass, the pole down
+    // to the base, and the heat waving down from under the hood on either side (the space heater's
+    // heat, as it rises off the indoor unit)
+    d: [
+      roundpoly([[12, 2.75], [21.25, 7.75], [2.75, 7.75]], [1.25, 1, 1]),
+      sq(10.5, 7.75, 3, 4.75, 1.5),
+      line([12, 12.5], [12, 18]),
+      sq(8, 18, 8, 3.25, 1.25, BR),
+      wisp(6, 17.25, 6, 0.6),
+      wisp(18, 17.25, 6, 0.6),
+    ],
+  },
   'heated-floor': {
     tags: ['piso radiante', 'calefacción de piso', 'suelo radiante', 'heated floor', 'underfloor heating', 'radiant floor'],
     // Heat rising from the floor, the pipe winding under it
@@ -816,6 +866,12 @@ const icons = {
     tags: ['temperatura interior', 'temperatura de la casa', 'termómetro', 'indoor temperature', 'home temperature', 'thermometer'],
     // Lugares' house, its door and window giving way to lugares' thermometer at half size
     d: [HOUSE[0], HOUSE[1], transform(THERMOMETER, 0.5, 6, 19.25 - 21.75 * 0.5)],
+  },
+  'house-humidity': {
+    tags: ['humedad interior', 'humedad de la casa', 'termostato', 'indoor humidity', 'home humidity', 'humidity reading'],
+    // The other reading the thermostat shows: the house as house-temperature's, lugares' drop in the
+    // thermometer's place, 3 clear of the floor
+    d: [HOUSE[0], HOUSE[1], droplet(12, 15.1, 2.6)],
   },
   'hand-dryer': {
     tags: ['secador de manos', 'baño', 'secar manos', 'hand dryer', 'restroom', 'dry hands'],
@@ -952,6 +1008,10 @@ Object.assign(icons, {
   'robot-vacuum-alert': badged(ROBOT_B, 'alert', ['robot atascado', 'depósito lleno', 'robot aspirador', 'robot stuck', 'bin full', 'robot vacuum']),
   'robot-vacuum-clock': badged(ROBOT_B, 'clock', ['limpieza programada', 'horario', 'robot aspirador', 'scheduled cleaning', 'cleaning schedule', 'robot vacuum']),
   'laundry-clock': badged(LAUNDRY, 'clock', ['tiempo de lavado', 'inicio diferido', 'lavadora', 'wash timer', 'delayed start', 'washer']),
+  // The house as bienes-raices' house badges carry it (lugares' house): the automations' triggers,
+  // arriving (the arrow toward the house) and leaving (the arrow away from it)
+  'house-arrow-left': badged(bienes.icons['house-check'].d, 'arrow-left', ['llegar a casa', 'modo en casa', 'presencia detectada', 'automatización', 'arrive home', 'home mode', 'presence detected']),
+  'house-arrow-right': badged(bienes.icons['house-check'].d, 'arrow-right', ['salir de casa', 'modo ausente', 'todos salieron', 'automatización', 'leave home', 'away mode', 'everyone left']),
 });
 
 // ── Fill (DESIGN.md › Fill) ───────────────────────────────────────────────────────────────────
@@ -980,11 +1040,13 @@ const FILL = {
   'range-hood': { solid: [0, 'shut:1'], lines: [2] },
   toaster: { solid: [0, 'shut:1', 'shut:2'], wire: [3] },
   'toaster-oven': { solid: [0], wire: [1, 2], cut: [3, 4, 5, 6] },
+  'waffle-maker': { solid: [0], cut: WAFFLE_LID.cut },
   'air-fryer': { solid: [0], cut: [1, 2, 3] },
   'rice-cooker': { solid: [0, 'shut:1'], wire: [2], cut: [3, 'M2.5 11.25H21.5'] },
   multicooker: { solid: [0, 'shut:1', 'shut:2'], cut: [3, 'M2.5 10.25H21.5'] },
   'slow-cooker': { solid: [0, 'shut:3', 4], wire: [1, 2], cut: [5, 'M3.5 10.75H20.5'] },
   blender: { solid: [0, 'shut:1', 2], cut: [3, 4, 5, 'M5.5 14.25H18.5'] },
+  juicer: { solid: [0, 'shut:2', 4], wire: [3], cut: ['M1.25 13.75H15.75', 'M14.5 18.25H22.75'] },
   'food-processor': { solid: [0, 1, 'shut:2'], cut: [3, 'M3.5 15.25H20.5'] },
   'stand-mixer': { solid: [0, 4], wire: [1, 2, 3, 5] },
   'hand-mixer': { solid: [0, 4, 5], wire: [1, 2, 3] },
@@ -1020,6 +1082,7 @@ const FILL = {
   'ceiling-fan': { solid: [2, 3], wire: [0, 1] },
   'tower-fan': { solid: ['shut:0', 1], cut: [2] },
   'space-heater': { solid: [0], cut: [1, 2, 3], lines: [4, 5, 6] },
+  'patio-heater': { solid: [0, 1, 3], wire: [2], lines: [4, 5] },
   humidifier: { solid: [0], cut: [1], lines: [2, 3] },
   dehumidifier: { solid: [0], cut: [1, 2, 3, 4] },
   'air-purifier': { solid: [0], cut: [1, 2], lines: [3, 4, 5] },
@@ -1030,6 +1093,7 @@ const FILL = {
   thermostat: { solid: [0], cut: [1, 2] },
   'water-heater': { solid: [0], wire: [1, 2], cut: [3] },
   'house-temperature': { solid: ['shut:0', 'shut:1'], cut: [2] },
+  'house-humidity': { solid: ['shut:0', 'shut:1'], cut: [2] },
   'hand-dryer': { solid: [0, 'shut:1'], lines: [2, 3, 4] },
   'smart-plug': { solid: [0, 'shut:3'], wire: [1, 2] },
   'light-switch': { solid: [0], cut: [1, 2] },
@@ -1089,6 +1153,8 @@ for (const [name, spec] of Object.entries(FILL)) if (icons[name]) icons[name].fi
 for (const [name, base] of Object.entries(BASE)) icons[name].fill = fillOf(name, FILL[base]);
 // Open lines only (the floor, its heat and its pipe): the filled version is the outline itself
 for (const name of ['heated-floor']) icons[name].fill = false;
+// The house's arrows fill as bienes-raices' house badges do (the door under the badge left out)
+for (const name of ['house-arrow-left', 'house-arrow-right']) icons[name].fill = bienes.icons['house-check'].fill;
 
 // ── Parts: what moves or has a meaning of its own (DESIGN.md › Named parts) ─────────────────────
 const PARTS = {
@@ -1113,11 +1179,13 @@ const PARTS = {
   'range-hood': { hood: [0], duct: [1], light: [2] },
   toaster: { body: [0], toast: [1, 2], lever: [3] },
   'toaster-oven': { body: [0], feet: [1, 2], window: [3, 4], knobs: [5, 6] },
+  'waffle-maker': { lid: [0], plate: [1, 2, 3, 4] },
   'air-fryer': { body: [0], drawer: [1, 2], dial: [3] },
   'rice-cooker': { body: [0], lid: [1], handle: [2], switch: [3] },
   multicooker: { lid: [0], body: [1], valve: [2], panel: [3] },
   'slow-cooker': { body: [0], handles: [1, 2], lid: [3, 4], dial: [5] },
   blender: { jar: [0, 1], base: [2, 3], blades: [4, 5] },
+  juicer: { body: [0, 1], chute: [2], spout: [3], glass: [4, 5] },
   'food-processor': { bowl: [0], base: [1], chute: [2], blade: [3] },
   'stand-mixer': { head: [0], column: [1, 2], base: [3], bowl: [4], beater: [5] },
   'hand-mixer': { body: [0], handle: [1], beaters: [2, 3, 4, 5] },
@@ -1152,6 +1220,7 @@ const PARTS = {
   'ceiling-fan': { rod: [0, 1], blades: [2], light: [3] },
   'tower-fan': { body: [0], base: [1], vent: [2] },
   'space-heater': { body: [0], grille: [1, 2, 3], heat: [4, 5, 6] },
+  'patio-heater': { hood: [0], burner: [1], pole: [2], base: [3], heat: [4, 5] },
   'heated-floor': { floor: [0], heat: [1, 2, 3], pipe: [4] },
   humidifier: { body: [0], drop: [1], mist: [2, 3] },
   dehumidifier: { body: [0], grille: [1, 2, 3], drop: [4] },
@@ -1163,6 +1232,9 @@ const PARTS = {
   thermostat: { face: [0], dial: [1], setpoint: [2] },
   'water-heater': { tank: [0], pipes: [1, 2], flame: [3] },
   'house-temperature': { roof: [0], walls: [1], thermometer: [2] },
+  'house-humidity': { roof: [0], walls: [1], drop: [2] },
+  'house-arrow-left': bienes.icons['house-check'].parts,
+  'house-arrow-right': bienes.icons['house-check'].parts,
   'hand-dryer': { body: [0], nozzle: [1], air: [2, 3, 4] },
   'smart-plug': { body: [0], prongs: [1, 2], button: [3] },
   'light-switch': { plate: [0], rocker: [1, 2] },
@@ -1225,6 +1297,10 @@ const MOTION = {
   'pedestal-fan': { effect: 'spin', parts: ['rotor'], origin: [12, 8.25] },
   'ceiling-fan': { effect: 'beat', parts: ['light'], origin: [12, 14.5] },
   'space-heater': { effect: 'float', parts: ['heat'], vector: [0, -1] },
+  'patio-heater': { effect: 'float', parts: ['heat'], vector: [0, 1] },
+  'waffle-maker': { effect: 'wiggle', parts: ['lid', 'plate'], origin: [12, 15.75] },
+  'house-arrow-left': { effect: 'slide', parts: ['badge'], vector: [-1.5, 0] },
+  'house-arrow-right': { effect: 'slide', parts: ['badge'], vector: [1.5, 0] },
   'heated-floor': { effect: 'float', parts: ['heat'], vector: [0, -1] },
   humidifier: { effect: 'float', parts: ['mist'], vector: [0, -1] },
   'air-purifier': { effect: 'float', parts: ['air'], vector: [0, -1] },
@@ -1264,6 +1340,8 @@ icons['smart-lock'].value = { turn: { parts: ['bar'], origin: [12, 9], from: 90,
 
 // ── Mirroring (DESIGN.md › Mirroring): the bars that grow ──
 icons['fan-speed'].mirror = true;
+// The arrows toward and away from the house, as the set's other arrow badges (transito's tap-in)
+for (const name of ['house-arrow-left', 'house-arrow-right']) icons[name].mirror = true;
 
 // ── Automatic variants (DESIGN.md › Automatic variants) ─────────────────────────────────────────
 const variants = (names, v) => {

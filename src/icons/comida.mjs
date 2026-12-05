@@ -11,6 +11,7 @@ import { badge, circ, dot, f, halfChord, line, polar, roundpoly, sq, turnPath } 
 import { transform } from '../../engine/variants.mjs';
 import cocina from './cocina.mjs';
 import comercio from './comercio.mjs';
+import frutasVerduras from './frutas-verduras.mjs';
 import lugares from './lugares.mjs';
 import nucleo from './nucleo.mjs';
 
@@ -27,6 +28,8 @@ const left = (v) => [v[1], -v[0]];
 const BR = { square: ['br'] };
 /** The badges' center (DESIGN.md › Badges): pivots for the badge motions. */
 const BC = [17.25, 17.25];
+/** frutas-verduras' apple: the candy apple's fruit. */
+const APPLE = frutasVerduras.icons.apple.d[0];
 const ang = (c, p) => (Math.atan2(p[1] - c[1], p[0] - c[0]) * 180) / Math.PI;
 
 /** Open polyline with rounded interior vertices (one radius per vertex, or one for all), as lugares'. */
@@ -639,6 +642,15 @@ const LINER = {
   add('flan', ['flan', 'pudín', 'postre', 'flan', 'custard', 'creme caramel'], [cone, caramel, line([2.75, 19.5], [21.25, 19.5])]);
 }
 
+// Gelatin: a fluted mold turned out on the flan's plate, its top three rounded flutes and the ridges
+// between them running down to its base.
+{
+  const tops = [[6.5, 8.5], [10.17, 8.5], [13.83, 8.5], [17.5, 8.5]];
+  const crown = tops.slice(1).map((p, i) => arcS(tops[i], p, 1.6)).join('');
+  const mold = `M4.75 19.5L${pt(tops[0])}${crown}L19.25 19.5`;
+  add('gelatin', ['gelatina', 'jalea', 'postre', 'molde', 'gelatin', 'jelly', 'jello'], [mold, line(tops[1], [9.5, 19.5]), line(tops[2], [14.5, 19.5]), line([2.75, 19.5], [21.25, 19.5])]);
+}
+
 // Gingerbread: the figure in one outline (round head, arms out, legs apart), icing zigzags at the
 // wrists and two buttons.
 {
@@ -1090,6 +1102,23 @@ add('pizza', ['pizza', 'pizzería', 'comida italiana', 'pizza', 'pizzeria', 'ita
   });
 }
 
+// Corn dog: the battered sausage on the diagonal from the keyline's top right corner, long and a
+// little plumper at its top end, the hot dog's zigzag of mustard (its step and its height) along its
+// middle and the stick out of its lower end, half as long as the batter. (A short, round batter read
+// as an egg or a lollipop on a stick.)
+const CORN_DOG = (() => {
+  const L = frame([17.25, 6.75], -45);
+  const [r1, c2, r2] = [3.25, -9.5, 2.75];
+  const th = Math.acos((r1 - r2) / -c2);
+  const on = (c, r, s) => L(c + r * Math.cos(th), s * r * Math.sin(th));
+  const batter = `M${pt(on(c2, r2, -1))}L${pt(on(0, r1, -1))}A${f(r1)} ${f(r1)} 0 0 1 ${pt(on(0, r1, 1))}L${pt(on(c2, r2, 1))}A${f(r2)} ${f(r2)} 0 1 1 ${pt(on(c2, r2, -1))}Z`;
+  // The zigzag starts and ends on the axis, so its ends keep their clearance from the batter
+  const mid = (r1 + c2 - r2) / 2 + 0.5;
+  const zig = line(...[[-3, 0], [-2.25, 0.6], [-0.75, -0.6], [0.75, 0.6], [2.25, -0.6], [3, 0]].map(([u, v]) => L(mid + u, v)));
+  return { d: [batter, zig, line(L(c2 - r2, 0), [3.5, 20.5])] };
+})();
+add('corn-dog', ['banderilla', 'corn dog', 'salchicha empanizada', 'feria', 'corn dog', 'fair food', 'hot dog on a stick'], CORN_DOG.d);
+
 // Fries: a carton widening upward (the signature corner), its top dipping in a curve, and five
 // sticks fanning out of it.
 {
@@ -1365,6 +1394,24 @@ add('rice-bowl', ['tazón de arroz', 'arroz', 'donburi', 'arroz frito', 'rice bo
   ]);
 }
 
+// Fondue: a round pot seen from a little above, its mouth an oval, on the two legs of its stand over
+// the small flame of its burner (cocina's); two long forks dip into it from the upper right, behind
+// its front lip. (Forks rising from both sides, over splayed legs, made a creature with antennae.)
+const FONDUE = (() => {
+  const [m, mx, my] = [[12, 8], 6.75, 2];
+  const body = `M${pt([m[0] - mx, m[1]])}C${pt([m[0] - mx, 12])} 8.25 14 12 14S${pt([m[0] + mx, 12])} ${pt([m[0] + mx, m[1]])}`;
+  const B = trace(body);
+  const leg = (foot, top) => line(hit(B, foot, sub(top, foot)), foot);
+  const lip = (x) => [x, m[1] + my * Math.sqrt(1 - ((x - m[0]) / mx) ** 2)];
+  return {
+    m,
+    mx,
+    my,
+    d: [ell(m, mx, my), body, leg([5.5, 21.25], [6.5, 12]), leg([18.5, 21.25], [17.5, 12]), cocina.icons.cooking.d[6], line(lip(9.5), [15.25, 2.75]), line(lip(12.5), [20.25, 4.5])],
+  };
+})();
+add('fondue', ['fondue', 'queso fundido', 'chocolate', 'cena para compartir', 'fondue', 'cheese fondue', 'chocolate fondue'], FONDUE.d);
+
 // Bento: a lunch box from above, one large compartment of rice (three grains) and two small ones.
 add('bento', ['bento', 'caja de comida', 'lonchera japonesa', 'bento', 'lunch box', 'meal prep'], [
   sq(2.5, 5, 19, 14, 3.5, BR),
@@ -1415,6 +1462,24 @@ add('candy', ['dulce', 'caramelo', 'golosina', 'premio', 'candy', 'sweet', 'trea
   const radial = (a) => line(polar(cx, cy, r - w, a), polar(cx, cy, r + w, a));
   add('candy-cane', ['bastón de caramelo', 'dulce navideño', 'navidad', 'candy cane', 'christmas', 'sweets'], [cane, stripe(10.25), stripe(14), stripe(17.75), radial(-45), radial(-135)]);
 }
+
+// Candy apple: frutas-verduras' apple dipped in its candy and stuck on a straight stick in place of
+// its stem and leaf. The coating's edge rounds across its upper half (a curve that sags in the middle,
+// as a rim around a round fruit does) with one drop hanging left of the stick, as the flan's caramel
+// does. (A flat stick read as a bag's handle; a level edge, or drops on both sides, as a mouth.)
+const CANDY_APPLE = (() => {
+  const A = trace(APPLE);
+  const [y0, sag] = [11.25, 1.5];
+  const [a, b] = [hit(A, [12, y0], [-1, 0]), hit(A, [12, y0], [1, 0])];
+  const Y = (x) => y0 + sag * (1 - ((x - (a[0] + b[0]) / 2) / ((b[0] - a[0]) / 2)) ** 2);
+  const run = (x0, x1) => smooth(Array.from({ length: 7 }, (_, i) => [x0 + ((x1 - x0) * i) / 6, Y(x0 + ((x1 - x0) * i) / 6)])).replace(/^M[^C]*/, '');
+  // The drop: 3 wide, its bottom 3.75 under the edge, its shoulders rounded as the flan's
+  const [x0, w, dep, rc] = [8.25, 3, 3.75, 0.75];
+  const yb = Math.max(Y(x0), Y(x0 + w)) + dep - w / 2;
+  const coat = `M${pt([a[0], Y(a[0])])}${run(a[0], x0 - rc)}A${rc} ${rc} 0 0 1 ${f(x0)} ${f(Y(x0) + rc)}V${f(yb)}A${f(w / 2)} ${f(w / 2)} 0 0 0 ${f(x0 + w)} ${f(yb)}V${f(Y(x0 + w) + rc)}A${rc} ${rc} 0 0 1 ${f(x0 + w + rc)} ${f(Y(x0 + w + rc))}${run(x0 + w + rc, b[0])}`;
+  return [APPLE, coat, line([12, 9.4], [12, 2.25])];
+})();
+add('candy-apple', ['manzana cubierta', 'manzana con chamoy', 'manzana acaramelada', 'feria', 'candy apple', 'caramel apple', 'toffee apple'], CANDY_APPLE);
 
 // Gummy bear: one chunky outline from circles: the head and its ears, the body, arms and legs.
 add('gummy-bear', ['gomita', 'ositos de goma', 'dulces', 'niños', 'gummy bear', 'gummies', 'candy'], [
@@ -1675,6 +1740,7 @@ add('nutrition-label', ['información nutricional', 'tabla nutrimental', 'calor�
 add('groceries-plus', ['agregar a la lista', 'lista del súper', 'compras', 'add to groceries', 'grocery list', 'shopping list'], GROCERIES, { badge: badge('plus') });
 add('groceries-check', ['compras hechas', 'súper listo', 'mandado entregado', 'groceries bought', 'list complete', 'groceries delivered'], GROCERIES, { badge: badge('check') });
 add('groceries-minus', ['quitar de la lista', 'lista del súper', 'compras', 'remove from groceries', 'grocery list', 'shopping list'], GROCERIES, { badge: badge('minus') });
+add('groceries-clock', ['entrega programada', 'horario de entrega', 'recoger el súper', 'scheduled delivery', 'delivery window', 'pickup slot'], GROCERIES, { badge: badge('clock') });
 // With the heart the tin steps left, so its side stays clear of the badge's cutout
 add('canned-food-heart', ['donar comida', 'banco de alimentos', 'colecta', 'food donation', 'food bank', 'food drive'], canned([10, 7], 7.25, 8), { badge: badge('heart') });
 // With the magnifier the label keeps its title, a shorter rule and the first row's name, so every
@@ -1711,6 +1777,7 @@ const FILL = {
   burger: { solid: [0], cut: [1, 2, 3, 4, 5] },
   pizza: { solid: [0], cut: [1, 2, 3, 4] },
   'hot-dog': { solid: [0] },
+  'corn-dog': { solid: [0], cut: [1], wire: [2] },
   fries: { solid: [0], wire: [1, 2, 3, 4, 5] },
   taco: { solid: [0], cut: [1] },
   empanada: { solid: [0], cut: [1] },
@@ -1763,6 +1830,12 @@ for (const [name, spec] of Object.entries(FILL)) {
 icons.pie.fill = { solid: [icons.pie.d[0]], cut: icons.pie.d.slice(1, 5), wire: [icons.pie.d[5]] };
 // The flan closes along the plate, which stays a line under it
 icons.flan.fill = { solid: [shut(icons.flan.d[0])], cut: [icons.flan.d[1]], wire: [icons.flan.d[2]] };
+// The gelatin as the flan: its mold closes along the plate; the ridges between its flutes cut it from
+// the crown's notches to the plate
+{
+  const ge = icons.gelatin.d;
+  icons.gelatin.fill = { solid: [shut(ge[0])], cut: [ge[1], ge[2]], wire: [ge[3]] };
+}
 // Stacks and layers: the separators that come to curved sides stop short of them in the fill, so
 // the layers keep one structure at every weight
 {
@@ -1858,6 +1931,10 @@ icons.flan.fill = { solid: [shut(icons.flan.d[0])], cut: [icons.flan.d[1]], wire
   icons['rice-bowl'].fill = { solid: [...base, shut(rb[2])], cut: [line([3.5, RIM], [20.5, RIM]), rb[3], rb[4], rb[5]] };
   const no = icons.noodles.d;
   icons.noodles.fill = { solid: base, lines: no.slice(2) };
+  // Fondue: the pot and its mouth one solid, the mouth's front lip cut; the forks rise out of it and
+  // the legs stay attached, the flame is solid
+  const fo = icons.fondue.d;
+  icons.fondue.fill = { solid: [fo[0], shut(fo[1]), fo[4]], cut: [ellLow(FONDUE.m, FONDUE.mx, FONDUE.my)], wire: [fo[2], fo[3], fo[5], fo[6]] };
 }
 // Sweets: the scoops and swirls close along the cone's rim, which stays a cut
 {
@@ -1869,6 +1946,10 @@ icons.flan.fill = { solid: [shut(icons.flan.d[0])], cut: [icons.flan.d[1]], wire
   icons['ice-cream-cup'].fill = { solid: [cc[0], shut(cc[2])], cut: [cc[3], line([4.75, 13], [19.25, 13])], lines: [cc[1]] };
   const ip = icons['ice-pop'].d;
   icons['ice-pop'].fill = { solid: [ip[0], shut(ip[1])], cut: [line([10.5, 16.25], [13.5, 16.25])] };
+  // The candy apple as frutas-verduras' apple: the fruit solid, its stick attached as the stem is; the
+  // coating's edge cut across it
+  const ca = icons['candy-apple'].d;
+  icons['candy-apple'].fill = { solid: [ca[0]], cut: [ca[1]], wire: [ca[2]] };
 }
 // Pantry: each lid, cap and heap is solid on its container, the seam between them cut
 {
@@ -1892,7 +1973,7 @@ icons.flan.fill = { solid: [shut(icons.flan.d[0])], cut: [icons.flan.d[1]], wire
     const cf = icons[name].d;
     icons[name].fill = { solid: [cf[0], shut(cf[1])], cut: [ellLow([cx, cy], rx, 4), frontShort([cx, cy + h / 2 - 0.25], rx, 4, 2.4), cf[3]] };
   }
-  for (const name of ['groceries', 'groceries-plus', 'groceries-check', 'groceries-minus']) {
+  for (const name of ['groceries', 'groceries-plus', 'groceries-check', 'groceries-minus', 'groceries-clock']) {
     const gr = icons[name].d;
     icons[name].fill = { solid: [gr[0], shut(gr[2]), gr[3]], cut: [gr[1]] };
   }
@@ -1923,6 +2004,11 @@ const PARTS = {
   'groceries-plus': { bag: [0, 1], items: [2, 3] },
   'groceries-check': { bag: [0, 1], items: [2, 3] },
   'groceries-minus': { bag: [0, 1], items: [2, 3] },
+  'groceries-clock': { bag: [0, 1], items: [2, 3] },
+  'corn-dog': { batter: [0], mustard: [1], stick: [2] },
+  gelatin: { mold: [0, 1, 2], plate: [3] },
+  fondue: { pot: [0, 1], stand: [2, 3], flame: [4], forks: [5, 6] },
+  'candy-apple': { fruit: [0], coating: [1], stick: [2] },
   'canned-food': { can: [0, 1, 3], label: [2] },
   'canned-food-heart': { can: [0, 1, 3], label: [2] },
   'nutrition-label': { label: [0], lines: [1, 2, 3, 4, 5, 6] },
@@ -1946,6 +2032,10 @@ icons['cooking-oil'].motion = { effect: 'bounce', parts: ['drop'], vector: [0, 1
 icons.honey.motion = { effect: 'bounce', parts: ['drop'], vector: [0, 1.5] };
 icons.dip.motion = { effect: 'bounce', parts: ['chip'], vector: [0.5, -1.5] };
 icons['canned-food-heart'].motion = { effect: 'beat', parts: ['badge'], origin: BC };
+icons['groceries-clock'].motion = { effect: 'spin', parts: ['badge'], origin: BC };
+// The gelatin wobbles on its plate as the flan does; the fondue's flame flickers as cocina's
+icons.gelatin.motion = { effect: 'wiggle', parts: ['mold'], origin: [12, 19.5] };
+icons.fondue.motion = { effect: 'wiggle', parts: ['flame'], origin: [12, 21.25] };
 
 // Round already: they don't get enclosed in a circle again; the scan already has its frame
 for (const name of ['pizza', 'donut', 'cinnamon-roll', 'waffle']) icons[name].variants = { circle: false };
@@ -2157,7 +2247,7 @@ const SMALL_GROCERIES = (() => {
   return { d: [bag, line([3.75, 15.75], [20.25, 15.75]), ...behind(loaf, [bag]), ...behind(green, [bag])] };
 })();
 SMALL.groceries = { d: SMALL_GROCERIES.d, fill: { solid: [SMALL_GROCERIES.d[0], ...SMALL_GROCERIES.d.slice(2).map(shut)], cut: [SMALL_GROCERIES.d[1]] } };
-for (const kind of ['plus', 'check', 'minus']) SMALL[`groceries-${kind}`] = { ...SMALL.groceries, badge: badge(kind, { size: 16 }) };
+for (const kind of ['plus', 'check', 'minus', 'clock']) SMALL[`groceries-${kind}`] = { ...SMALL.groceries, badge: badge(kind, { size: 16 }) };
 // Food scan: the viewfinder's corners and a plainer burger, both on the pixel grid
 {
   const corner = (pts) => roundline(pts, [0, 1.5, 0]);
@@ -2236,6 +2326,24 @@ SMALL['canned-food-heart'] = { ...smallCan(9.75, 6), badge: badge('heart', { siz
   const rim = line([4.18, 14.25], [19.82, 14.25]);
   const lid = line([18.75, 8.25], [12.75, 2.25]);
   SMALL.yogurt = { d: [tub, rim, lid], fill: { solid: [tub], cut: [rim], lines: [lid] } };
+}
+// Corn dog: the batter on the pixel diagonal and the stick out of its lower end; no mustard, as the hot
+// dog's (a line down its middle made a feather)
+{
+  const R = halfChord([8.25, 12.75], [12.75, 17.25]);
+  const batter = `M8.25 12.75L14.25 6.75A${R} ${R} 0 0 1 18.75 11.25L12.75 17.25A${R} ${R} 0 0 1 8.25 12.75Z`;
+  const stick = line([8.25, 17.25], [3.75, 21.75]);
+  SMALL['corn-dog'] = { d: [batter, stick], fill: { solid: [batter], wire: [stick] } };
+}
+// Fondue: the pot from the side (its mouth a rim on the pixel row), its legs on pixel columns, the
+// forks on the pixel diagonal and cocina's 16 px flame between the legs
+{
+  const pot = 'M3.75 8.25H18.75A7.5 6 0 0 1 3.75 8.25Z';
+  const y = 8.25 + 6 * Math.sqrt(1 - (6 / 7.5) ** 2);
+  const legs = [line([5.25, y], [5.25, 21.75]), line([17.25, y], [17.25, 21.75])];
+  const flame = cocina.icons.cooking.small.d[5];
+  const forks = [line([8.25, 8.25], [14.25, 2.25]), line([12.75, 8.25], [18.75, 2.25])];
+  SMALL.fondue = { d: [pot, ...legs, flame, ...forks], fill: { solid: [pot, flame], wire: [...legs, ...forks] } };
 }
 // Egg carton: three eggs on the grid standing in the tray
 {

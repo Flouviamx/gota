@@ -1128,6 +1128,46 @@ icons['avocado-clock'] = {
   };
 }
 
+{
+  // Dragon fruit: an egg whose pointed scales stand out of it like flames, the top one and two pairs
+  // down its sides, each lying on the fruit from its base and curling out past its edge: the outline
+  // is the union of the fruit and the scales (traced as one curve), and each scale's edges show on
+  // the fruit up to where they leave it
+  const body = [[12, 13.6], 6.5, 7.65, 0];
+  // Each scale a teardrop: its round base on the fruit, its point out past the edge
+  const scales = [
+    [[13.4, 2.75], [12.1, 9.1], 1.55],
+    [[4.6, 6.4], [8.9, 11.6], 1.55],
+    [[19.6, 6.9], [15.2, 11.9], 1.55],
+    [[3, 14.4], [7.6, 17.1], 1.45],
+    [[21, 14.8], [16.5, 17.4], 1.45],
+  ];
+  const segD = (q, A, B) => {
+    const ab = sub(B, A);
+    const t = Math.max(0, Math.min(1, ((q[0] - A[0]) * ab[0] + (q[1] - A[1]) * ab[1]) / (ab[0] ** 2 + ab[1] ** 2)));
+    return len(sub(q, add(A, mul(ab, t))));
+  };
+  const tearSdf = ([tip, c, r]) => {
+    const th = angOf(c, tip);
+    const al = deg(Math.acos(r / len(sub(tip, c))));
+    const T = [tip, polar(...c, r, th + al), polar(...c, r, th - al)];
+    return (q) => {
+      const e = Math.min(segD(q, T[0], T[1]), segD(q, T[1], T[2]), segD(q, T[2], T[0]));
+      return Math.min(len(sub(q, c)) - r, inPoly(T, q) ? -e : e);
+    };
+  };
+  const ellSdf = ([[cx, cy], rx, ry]) => (p) => (Math.hypot((p[0] - cx) / rx, (p[1] - cy) / ry) - 1) * Math.min(rx, ry);
+  const parts = [ellSdf(body), ...scales.map(tearSdf)];
+  const outline = blob(contour((x, y) => Math.min(...parts.map((g) => g([x, y]))), 0.7));
+  const marks = many(...scales.map(([tip, c, r]) => inside(tear(tip, c, r), ell(...body))));
+  icons['dragon-fruit'] = {
+    tags: ['pitaya', 'pitahaya', 'fruta del dragón', 'fruta tropical', 'dragon fruit', 'pitaya', 'smoothie bowl'],
+    d: [outline, marks],
+    fill: { solid: [outline], cut: [marks] },
+    parts: { fruit: [0], scales: [1] },
+  };
+}
+
 // ── Melons ────────────────────────────────────────────────────────────────────────────────────
 {
   // Watermelon: a half-disc slice, the rind as a band along the curve and three seeds

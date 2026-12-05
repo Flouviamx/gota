@@ -92,6 +92,7 @@ const BADGE_MOTION = {
   search: { effect: 'wiggle', parts: ['badge'], origin: BC },
   lock: { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] },
   clock: { effect: 'spin', parts: ['badge'], origin: BC },
+  alert: { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] },
 };
 /** A base with one of the engine's badges: the same drawing, fill and parts, and the badge's gesture. */
 const badged = (name, tags, base, kind, d = icons[base].d) => {
@@ -106,7 +107,8 @@ const LUG = lugares.icons.luggage.d;
 const LUG_B = [LUG[0], LUG[1], LUG[2], LUG[4]];
 badged('luggage-lock', ['consigna', 'guardar maletas', 'equipaje guardado', 'luggage storage', 'left luggage', 'bag storage'], null, 'lock', LUG_B);
 badged('luggage-check', ['maleta lista', 'equipaje listo', 'viaje confirmado', 'packed', 'ready to go', 'trip confirmed'], null, 'check', LUG_B);
-for (const name of ['luggage-lock', 'luggage-check']) {
+badged('luggage-alert', ['equipaje demorado', 'maleta dañada', 'reporte de equipaje', 'delayed baggage', 'damaged bag', 'baggage report'], null, 'alert', LUG_B);
+for (const name of ['luggage-lock', 'luggage-check', 'luggage-alert']) {
   FILL[name] = { solid: [0], lines: [1], cut: [2], wire: [3] };
   PARTS[name] = { body: [0], handle: [1], stripes: [2], wheels: [3] };
 }
@@ -152,6 +154,22 @@ for (const name of ['luggage-lock', 'luggage-check']) {
   add('luggage-cart', ['carrito de hotel', 'botones', 'ayuda con equipaje', 'luggage cart', 'bellhop cart', 'porter service'], [rail, deck, ...wheels, bag, handle]);
   FILL['luggage-cart'] = { solid: [2, 3, shut(bag)], wire: [0, 1, 5] };
   PARTS['luggage-cart'] = { cart: [0, 1, 2, 3], bag: [4, 5] };
+}
+// Open: the case lying on its back, seen from its end: the base a deep tray and the lid swung up 40° about
+// the hinge at its back edge (both square there, so they meet in a point), the handle on the lid, the
+// clothes heaped in the base. (The lid swung all the way back read as an airline seat; seen from the
+// front, the lid up behind the base, as a handbag.)
+{
+  const hinge = [5, 15];
+  const open = (d) => turnPath(d, -40, hinge);
+  const base = sq(5, 15, 14.5, 6, 2, { square: ['tl', 'br'] });
+  const lid = open(sq(5, 10.5, 14.5, 4.5, 2, { square: ['bl'] }));
+  const handle = open(rl([[9.75, 10.5], [9.75, 8], [14.25, 8], [14.25, 10.5]], [0, 1, 1, 0]));
+  const clothes = 'M10.25 15A3.6 2.6 0 0 1 17.25 15';
+  add('luggage-open', ['maleta abierta', 'hacer la maleta', 'empacar', 'open suitcase', 'packing', 'pack your bag'], [base, lid, handle, clothes]);
+  FILL['luggage-open'] = { solid: [0, 1, shut(clothes)], lines: [2] };
+  PARTS['luggage-open'] = { body: [0], lid: [1, 2], clothes: [3] };
+  MOTION['luggage-open'] = { effect: 'wiggle', parts: ['lid'], origin: hinge };
 }
 // Bag tag: a tag with a round top end and the signature corner, its eyelet, the strap looped through
 // it and a name line.
@@ -236,7 +254,8 @@ PARTS['travel-visa'] = { page: [0], sticker: [1, 2, 3, 4, 5] };
 // corner stands 7.27 from the badge's center, clear of it
 badged('travel-visa-check', ['visa aprobada', 'visa concedida', 'entrada permitida', 'visa approved', 'visa granted', 'entry allowed'], null, 'check', VISA.slice(0, 4));
 badged('travel-visa-x', ['visa negada', 'visa rechazada', 'entrada denegada', 'visa denied', 'visa refused', 'entry denied'], null, 'x', VISA.slice(0, 4));
-for (const name of ['travel-visa-check', 'travel-visa-x']) {
+badged('travel-visa-clock', ['visa en trámite', 'solicitud pendiente', 'esperando respuesta', 'visa pending', 'application in process', 'awaiting decision'], null, 'clock', VISA.slice(0, 4));
+for (const name of ['travel-visa-check', 'travel-visa-x', 'travel-visa-clock']) {
   FILL[name] = { solid: [0], cut: [1, 2, 3] };
   PARTS[name] = { page: [0], sticker: [1, 2, 3] };
 }
@@ -276,7 +295,8 @@ add('hotel', ['hotel', 'hospedaje', 'alojamiento', 'hotel', 'lodging', 'stays'],
   badged('hotel-search', ['buscar hotel', 'buscar hospedaje', 'disponibilidad', 'find stays', 'search hotels', 'hotel search'], null, 'search', d);
   badged('hotel-check', ['reserva confirmada', 'hotel reservado', 'estancia confirmada', 'booking confirmed', 'stay booked', 'reservation'], null, 'check', d);
   badged('hotel-heart', ['hoteles guardados', 'lista de deseos', 'favoritos', 'saved stays', 'wishlist', 'favorite hotel'], null, 'heart', d);
-  for (const name of ['hotel-search', 'hotel-check', 'hotel-heart']) {
+  badged('hotel-x', ['reserva cancelada', 'sin disponibilidad', 'hotel lleno', 'booking cancelled', 'no availability', 'sold out'], null, 'x', d);
+  for (const name of ['hotel-search', 'hotel-check', 'hotel-heart', 'hotel-x']) {
     FILL[name] = { solid: [0], cut: [1, 2, 3, 4, 5, 6] };
     PARTS[name] = { building: [0], windows: [1, 2, 3, 4, 5, 6] };
   }
@@ -686,6 +706,17 @@ PARTS['mountain-view'] = { window: [0, 1], mountains: [2] };
   PARTS['calendar-bed'] = { calendar: [0, 1, 2, 3], bed: [4, 5, 6] };
 }
 
+// Lodging on the map: lugares' pin with a bed in its head, drawn as map-pin-tent draws its tent: the
+// headboard, the mattress running to its foot and the sleeper's head on the pillow (the lodging sign's bed).
+{
+  const pinD = lugares.icons['map-pin'].d[0];
+  const bed = [vl(9.25, 7.5, 12.75), rl([[9.25, 10.75], [14.75, 10.75], [14.75, 12.75]], [0, 1, 0]), dot(12.25, 7.75)];
+  add('map-pin-bed', ['hotel en el mapa', 'hospedaje cercano', 'dónde dormir', 'hotel on map', 'lodging nearby', 'places to stay'], [pinD, ...bed]);
+  FILL['map-pin-bed'] = { solid: [0], cut: [1, 2, 3] };
+  PARTS['map-pin-bed'] = { pin: [0], bed: [1, 2, 3] };
+  MOTION['map-pin-bed'] = { effect: 'bounce', vector: [0, -2] };
+}
+
 // ── Beach and pool ───────────────────────────────────────────────────────────────────────────
 // Beach umbrella: lugares' umbrella canopy, smaller, tilted to one side on its pole planted in the sand.
 {
@@ -879,6 +910,37 @@ add('step-pyramid', ['pirámide', 'zona arqueológica', 'ruinas', 'pyramid', 'ar
 ]);
 FILL['step-pyramid'] = { solid: [0], cut: [1, 2, 3] };
 PARTS['step-pyramid'] = { pyramid: [0], temple: [1], stair: [2, 3] };
+// Clock tower: a shaft 6 wide under its pyramid roof, a slit window low on it, and the clock in front of
+// it, wider than the shaft, right under the roof: the engine opens the walls and the roof's foot around its
+// face. (With the shaft running on above the clock, the two read as a wristwatch's strap; on a stepped
+// plinth, as a chess pawn; set inside a wider clock stage, as a birdhouse.)
+{
+  const roof = roundpoly([[12, 2.25], [15, 6.5], [9, 6.5]], [0.6, 0, 0]);
+  const shaft = rl([[9, 6.5], [9, 21], [15, 21], [15, 6.5]], [0, 1, 0, 0]);
+  const c = [12, 10];
+  const R = 3.25;
+  const face = circ(...c, R);
+  const hands = line(polar(...c, R, -90), c, polar(...c, R, 30));
+  // Filled, the hands stop short of the rim: cut through it, they split the face at light weights only
+  const short = line(polar(...c, R - 1.4, -90), c, polar(...c, R - 1.4, 30));
+  add('clock-tower', ['torre del reloj', 'campanario', 'monumento', 'clock tower', 'landmark', 'sightseeing'], [roof, shaft, vl(12, 15.5, 18)], {
+    badge: own([face, hands], face, { solid: [face], cut: [short] }),
+  });
+  FILL['clock-tower'] = { solid: [0, shut(shaft)], cut: [2] };
+  PARTS['clock-tower'] = { roof: [0], tower: [1], window: [2] };
+  MOTION['clock-tower'] = { effect: 'spin', parts: ['badge'], origin: c };
+}
+// Triumphal arch: a block on two piers, the round-headed passage through it, a column on each pier and the
+// attic standing back from the cornice's ledge. (Without the columns and the attic's step, the block and its
+// passage read as a pair of shorts; a cornice line drawn across under the attic took it over the set's density.)
+{
+  const block = `${rl([[9, 21], [3.25, 21], [3.25, 8.25], [4.75, 8.25], [4.75, 4.5], [19.25, 4.5], [19.25, 8.25], [20.75, 8.25], [20.75, 21], [15, 21], [15, 14.5]], [0, 1.25, 0.5, 0.5, 1, 1, 0.5, 0.5, 0, 0, 0])}A3 3 0 0 0 9 14.5Z`;
+  const columns = [6.1, 17.9].map((x) => vl(x, 11.25, 21));
+  add('triumphal-arch', ['arco del triunfo', 'monumento', 'puerta monumental', 'triumphal arch', 'monument', 'landmark'], [block, ...columns]);
+  // Filled, the columns are knocked out through the foot of the piers
+  FILL['triumphal-arch'] = { solid: [0], cut: [6.1, 17.9].map((x) => vl(x, 11.25, 22)) };
+  PARTS['triumphal-arch'] = { arch: [0], columns: [1, 2] };
+}
 // Snow globe: the glass sphere on its base, a little house inside on the globe's floor and three flakes,
 // scattered (two at one height over the house read as a face).
 {

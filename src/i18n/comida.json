@@ -733,5 +733,40 @@
       "es": ["ingredientes", "escáner de alimentos", "alérgenos", "calorías", "consultar etiqueta", "comparar productos", "tabla nutrimental"],
       "en": ["ingredients", "food scanner", "allergens", "calories", "check label", "compare products", "barcode"]
     }
+  },
+  "gelatin": {
+    "label": { "es": "Gelatina", "en": "Gelatin", "pt": "Gelatina", "fr": "Dessert en gelée", "de": "Wackelpudding", "it": "Gelatina", "ja": "ゼリー", "zh": "果冻", "ko": "젤리", "ar": "جيلي" },
+    "keywords": {
+      "es": ["postre", "gelatina de mosaico", "gelatina de leche", "molde", "fiesta infantil", "jello", "postre frío"],
+      "en": ["jelly", "jell-o", "dessert", "jelly mold", "wobbly", "party dessert", "kids’ party"]
+    }
+  },
+  "corn-dog": {
+    "label": { "es": "Banderilla", "en": "Corn dog", "pt": "Corn dog", "fr": "Corn dog", "de": "Corn Dog", "it": "Corn dog", "ja": "アメリカンドッグ", "zh": "玉米热狗", "ko": "콘도그", "ar": "كورن دوغ" },
+    "keywords": {
+      "es": ["salchicha empanizada", "feria", "comida callejera", "hot dog coreano", "palito", "antojo", "comida rápida"],
+      "en": ["battered sausage", "fair food", "state fair", "korean hot dog", "on a stick", "street food", "carnival"]
+    }
+  },
+  "fondue": {
+    "label": { "es": "Fondue", "en": "Fondue", "pt": "Fondue", "fr": "Fondue", "de": "Fondue", "it": "Fonduta", "ja": "フォンデュ", "zh": "瑞士火锅", "ko": "퐁듀", "ar": "فوندو" },
+    "keywords": {
+      "es": ["queso fundido", "chocolate derretido", "comida suiza", "cena para compartir", "mechero", "tenedores largos", "cena romántica"],
+      "en": ["melted cheese", "chocolate dip", "swiss food", "shared dinner", "burner", "long forks", "date night"]
+    }
+  },
+  "candy-apple": {
+    "label": { "es": "Manzana acaramelada", "en": "Candy apple", "pt": "Maçã do amor", "fr": "Pomme d’amour", "de": "Liebesapfel", "it": "Mela caramellata", "ja": "りんご飴", "zh": "焦糖苹果", "ko": "캔디 애플", "ar": "تفاحة بالكراميل" },
+    "keywords": {
+      "es": ["manzana con chamoy", "manzana cubierta", "manzana enchilada", "dulces de feria", "halloween", "kermés", "golosina"],
+      "en": ["caramel apple", "toffee apple", "fair food", "halloween", "dipped apple", "carnival treat", "sweets"]
+    }
+  },
+  "groceries-clock": {
+    "label": { "es": "Compras programadas", "en": "Groceries scheduled", "pt": "Compras agendadas", "fr": "Courses programmées", "de": "Einkauf geplant", "it": "Spesa programmata", "ja": "買い物の予約", "zh": "采购已预约", "ko": "장보기 예약", "ar": "المشتريات مجدولة" },
+    "keywords": {
+      "es": ["súper a domicilio", "horario de entrega", "recoger en tienda", "pedido del súper", "elegir horario", "mandado", "despensa"],
+      "en": ["grocery delivery", "delivery slot", "pickup slot", "curbside pickup", "grocery order", "time slot", "order ahead"]
+    }
   }
 }

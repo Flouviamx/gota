@@ -1078,6 +1078,16 @@ const globe16 = (c, r) => [circ(...g(c, r), 4.5), pl([c - 2, r], [c + 2, r]), pl
   const lights = [dot(9, 3, 1), dot(18, 4.5, 1), dot(21, 15, 1)];
   small('fiber-optic', [ferrule, ...strands, ...lights], { solid: [ferrule, ...lights], wire: strands });
 }
+// Star (round 12): the hub and its five nodes as 3 × 3 rings on pixel centers, the hub on (7, 8) and
+// the nodes about 6 pixels out (the top one on its column, the sides two rows above it, the bottom
+// two at row 13), a pixel or more between every ring. At 24 px's r 3 hub and r 2 nodes the rings
+// fell between pixels and the star turned into a gray blot.
+{
+  const hub = g(7, 8);
+  const nodes = [g(7, 2), g(13, 6), g(11, 13), g(3, 13), g(1, 6)];
+  const d = [circ(...hub, 1.5), ...nodes.map((p) => circ(...p, 1.5)), ...nodes.map((p) => edge(hub, p, 1.5))];
+  small('topology-star', d, { solid: d.slice(0, 6), wire: d.slice(6) });
+}
 // The network by state: the hub and its three nodes as 3 × 3 rings on the pixel diagonals, the nodes
 // at the top left, top right and bottom left so the badge's corner stays clear (turned as at 24 px,
 // their rings fell between pixels and the links blurred)

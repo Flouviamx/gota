@@ -1,0 +1,44 @@
+{
+  "group": "places-home-3",
+  "count": 8,
+  "redesigned": [
+    "corn-dog",
+    "candy-apple"
+  ],
+  "dropped": [
+    {
+      "name": "garage-alert",
+      "reason": "Dropped by the critic. The engine's alert badge cuts off the garage door's right side. What is left is the door's left side, its lintel, the slats and the floor line, which read as the letter E. The sheet and the true 16 px both show \"E!\". On the garage-open base (the one SF Symbols uses for this concept) the same thing happens with the raised panel: the cut is the same and it still reads \"E!\". The badge can't move and the base can't be trimmed by hand, so neither garage base can carry the alert. Removed from hogar.mjs: its add, its FILL entry, its PARTS and its MOTION."
+    },
+    {
+      "name": "tamale",
+      "reason": "The illustrator's drop, upheld. On the diagonal the husk's tip reads as Gota's edit pencil. Tied at the ends it reads as a bottle or a torch, and wrapped round the masa as lips or a leaf. Standing upright it takes the muffin's or the ice-cream cone's silhouette."
+    },
+    {
+      "name": "fortune-cookie",
+      "reason": "The illustrator's drop, upheld. The folded crescent reads as an @, a molar, a pie with a slice cut out, or an umbrella or mushroom. In side views the paper slip disappears or turns into a hook."
+    },
+    {
+      "name": "spring-roll",
+      "reason": "The illustrator's drop, upheld. A slim roll cut on the bias reads as a cigar or a lip balm, and it is a twin of the burrito on the diagonal. Two halves leaning together read as a log or a bell."
+    },
+    {
+      "name": "paella",
+      "reason": "The illustrator's drop, upheld. A round pan with two loop handles, a shrimp and a lemon reads as a face with ears from every angle. Inside the pan, the ingredients get too small and turn to mush."
+    },
+    {
+      "name": "chicken-wing",
+      "reason": "The illustrator's drop, upheld. The bent wing reads as a duck, the Λ shape as a boomerang or a Santa hat, and the flat piece alone as a bug or a rolling pin."
+    },
+    {
+      "name": "door-lock",
+      "reason": "The illustrator's drop, upheld. It would be exactly ciberseguridad/access-control: lugares' door with the engine's lock badge, already tagged 'closed door'. Lucide's door-closed-locked should map to access-control."
+    },
+    {
+      "name": "door-gear",
+      "reason": "The illustrator's drop, upheld and checked. Running masters() on lugares' door with badge('gear') fails in outline: the structure changes at 2.1 because the gear's teeth meet the door floor's cut end. The lock and alert badges pass on the same door. The only fix would be trimming by hand, which isn't allowed, and the approver had already called the concept thin."
+    }
+  ],
+  "qaWarnings": 0,
+  "notes": "8 of the 16 approved names pass; 8 are dropped. The illustrator's seven drops stand, and I dropped garage-alert. `node scripts/qa.mjs comida,hogar,limpieza` gives 0 warnings over 325 icons. `build.mjs --check` on all three categories shows only missing i18n entries for the 8 new icons, which the languages agent writes; nothing for garage-alert. The weights sheet for each category says every icon holds its structure from 0.9 to 2.1, and the weights sheet of the 8 new icons shows each one keeps the same number of pieces at every weight, outline and fill. I only touched the round's icons.\n\nRedrawn in C:/Users/PC/Desktop/flouvia-icons/src/icons/comida.mjs:\n- corn-dog: the old one was short and round, under the keyline, and read as an egg or lollipop on a stick. Its 16 px drawing, with a line down the middle, read as a feather. Now the batter is long and slightly tapered, running from the keyline's top-right corner (r 3.25 at the top, r 2.75 at the bottom, length 15.5). The mustard is the hot dog's zigzag (step 1.5, height 0.6), starting and ending on the axis so its ends keep their clearance. The stick is about half the batter's length. The 16 px drawing is the batter and the stick, without mustard, as the hot dog's is.\n- candy-apple: the old one was the apple with the ice pop's 3-wide stick and a level coating edge with one drip. At 18 px it read as a bag with a handle, and the drip made the shape of a T. Now it is frutas-verduras' apple with a straight line stick from the dip at (12, 9.4) up to y 2.25. The coating edge curves across the upper half (sagging 1.5 in the middle, like a rim around a round fruit) with one drip left of the stick, rounded like the flan's caramel. Drafts with two or three drips, or with the drip centered, read as a jack-o'-lantern mouth or a tongue. Fill: apple solid, coating cut, stick attached the way the apple's stem is.\n\nApproved as drawn: gelatin (sits apart from the flan and from energia/heating-radiator), fondue (busy but clear, and different from fiestas' cauldron and hogar's fire-pit), groceries-clock, windowpane-alert (the top-left pane stays whole, so the window still reads under the badge), broom-sparkle (the sparkle is datos' sparkle (src/icons/datos.mjs), which another agent is editing; broom-sparkle follows any change to it), and dry-clean.\n\ndry-clean is a plain circle of r 8.75, the same 17.5 width as the care family's square and triangle. bleach is likewise a plain triangle next to formas/triangle, so this is a family choice, not a way round QA. It is still almost the same drawing as sistema/radio-unselected (r 9).\n\nMy drafts and the peek script are in F:/gota-tmp/tmp.jTd8Nqu1oc. Nothing temporary is in the repo; the weights sheet I made is under the ignored previews/ folder."
+}

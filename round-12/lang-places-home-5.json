@@ -1,0 +1,553 @@
+{
+  "group": "places-home-5",
+  "i18n": {
+    "biplane": {
+      "label": {
+        "es": "Biplano",
+        "en": "Biplane",
+        "pt": "Biplano",
+        "fr": "Biplan",
+        "de": "Doppeldecker",
+        "it": "Biplano",
+        "ja": "複葉機",
+        "zh": "双翼飞机",
+        "ko": "복엽기",
+        "ar": "طائرة ثنائية السطح"
+      },
+      "keywords": {
+        "es": [
+          "avión antiguo",
+          "avión clásico",
+          "doble ala",
+          "aviación vintage",
+          "exhibición aérea",
+          "acrobacias aéreas",
+          "vuelo panorámico",
+          "avión fumigador"
+        ],
+        "en": [
+          "vintage plane",
+          "classic aircraft",
+          "double wing",
+          "air show",
+          "aerobatics",
+          "scenic flight",
+          "barnstormer",
+          "crop duster"
+        ]
+      }
+    },
+    "hang-glider": {
+      "label": {
+        "es": "Ala delta",
+        "en": "Hang glider",
+        "pt": "Asa-delta",
+        "fr": "Deltaplane",
+        "de": "Hängegleiter",
+        "it": "Deltaplano",
+        "ja": "ハンググライダー",
+        "zh": "悬挂式滑翔机",
+        "ko": "행글라이더",
+        "ar": "طائرة شراعية معلقة"
+      },
+      "keywords": {
+        "es": [
+          "vuelo libre",
+          "deltaplano",
+          "deporte aéreo",
+          "deporte extremo",
+          "vuelo en tándem",
+          "despegue desde un cerro",
+          "aventura en las alturas"
+        ],
+        "en": [
+          "hang gliding",
+          "delta wing",
+          "free flight",
+          "air sports",
+          "extreme sports",
+          "tandem flight",
+          "ridge soaring"
+        ]
+      }
+    },
+    "paraglider": {
+      "label": {
+        "es": "Parapente",
+        "en": "Paraglider",
+        "pt": "Parapente",
+        "fr": "Parapente",
+        "de": "Gleitschirm",
+        "it": "Parapendio",
+        "ja": "パラグライダー",
+        "zh": "滑翔伞",
+        "ko": "패러글라이더",
+        "ar": "مظلة شراعية"
+      },
+      "keywords": {
+        "es": [
+          "vuelo libre",
+          "vuelo en tándem",
+          "parapentista",
+          "deporte aéreo",
+          "deporte extremo",
+          "Valle de Bravo",
+          "tour de aventura"
+        ],
+        "en": [
+          "paragliding",
+          "free flight",
+          "tandem flight",
+          "air sports",
+          "extreme sports",
+          "paramotor",
+          "adventure tour"
+        ]
+      }
+    },
+    "plane-plus": {
+      "label": {
+        "es": "Agregar vuelo",
+        "en": "Add flight",
+        "pt": "Adicionar voo",
+        "fr": "Ajouter un vol",
+        "de": "Flug hinzufügen",
+        "it": "Aggiungi volo",
+        "ja": "フライトを追加",
+        "zh": "添加航班",
+        "ko": "항공편 추가",
+        "ar": "إضافة رحلة طيران"
+      },
+      "keywords": {
+        "es": [
+          "nuevo vuelo",
+          "agregar al viaje",
+          "registrar vuelo",
+          "reservación de vuelo",
+          "planear viaje",
+          "seguir un vuelo",
+          "vuelo de conexión"
+        ],
+        "en": [
+          "new flight",
+          "add to trip",
+          "log a flight",
+          "flight booking",
+          "trip planner",
+          "track a flight",
+          "connecting flight"
+        ]
+      }
+    },
+    "helipad": {
+      "label": {
+        "es": "Helipuerto",
+        "en": "Helipad",
+        "pt": "Heliponto",
+        "fr": "Héliport",
+        "de": "Hubschrauberlandeplatz",
+        "it": "Eliporto",
+        "ja": "ヘリポート",
+        "zh": "直升机停机坪",
+        "ko": "헬기장",
+        "ar": "مهبط طائرات مروحية"
+      },
+      "keywords": {
+        "es": [
+          "zona de aterrizaje",
+          "plataforma de helicóptero",
+          "aterrizaje de helicóptero",
+          "azotea",
+          "hospital",
+          "traslado en helicóptero",
+          "letra H"
+        ],
+        "en": [
+          "heliport",
+          "landing zone",
+          "helicopter landing",
+          "rooftop pad",
+          "hospital rooftop",
+          "heli transfer",
+          "H marking"
+        ]
+      }
+    },
+    "trolleybus": {
+      "label": {
+        "es": "Trolebús",
+        "en": "Trolleybus",
+        "pt": "Trólebus",
+        "fr": "Trolleybus",
+        "de": "Oberleitungsbus",
+        "it": "Filobus",
+        "ja": "トロリーバス",
+        "zh": "无轨电车",
+        "ko": "트롤리버스",
+        "ar": "حافلة ترولي"
+      },
+      "keywords": {
+        "es": [
+          "trole",
+          "autobús eléctrico",
+          "cables aéreos",
+          "catenaria",
+          "transporte eléctrico",
+          "cero emisiones",
+          "transporte público"
+        ],
+        "en": [
+          "trolley bus",
+          "trackless trolley",
+          "overhead wires",
+          "trolley poles",
+          "electric bus",
+          "zero emission",
+          "public transit"
+        ]
+      }
+    },
+    "bus-articulated": {
+      "label": {
+        "es": "Autobús articulado",
+        "en": "Articulated bus",
+        "pt": "Ônibus articulado",
+        "fr": "Bus articulé",
+        "de": "Gelenkbus",
+        "it": "Autobus snodato",
+        "ja": "連節バス",
+        "zh": "铰接公交车",
+        "ko": "굴절버스",
+        "ar": "حافلة مفصلية"
+      },
+      "keywords": {
+        "es": [
+          "Metrobús",
+          "BRT",
+          "carril confinado",
+          "transporte masivo",
+          "alta capacidad",
+          "fuelle",
+          "autobús largo"
+        ],
+        "en": [
+          "bendy bus",
+          "BRT",
+          "bus rapid transit",
+          "dedicated lane",
+          "high capacity",
+          "accordion joint",
+          "long bus"
+        ]
+      }
+    },
+    "bus-x": {
+      "label": {
+        "es": "Autobús cancelado",
+        "en": "Cancelled bus",
+        "pt": "Ônibus cancelado",
+        "fr": "Bus supprimé",
+        "de": "Bus fällt aus",
+        "it": "Autobus cancellato",
+        "ja": "バス運休",
+        "zh": "公交停运",
+        "ko": "버스 운행 취소",
+        "ar": "حافلة ملغاة"
+      },
+      "keywords": {
+        "es": [
+          "cancelación",
+          "corrida cancelada",
+          "sin servicio",
+          "servicio suspendido",
+          "no pasa",
+          "viaje cancelado",
+          "reembolso"
+        ],
+        "en": [
+          "cancellation",
+          "canceled trip",
+          "no service",
+          "suspended service",
+          "not running",
+          "cancelled departure",
+          "refund"
+        ]
+      }
+    },
+    "transit-card-sync": {
+      "label": {
+        "es": "Recarga automática",
+        "en": "Auto top-up",
+        "pt": "Recarga automática",
+        "fr": "Rechargement automatique",
+        "de": "Karte automatisch aufladen",
+        "it": "Ricarica automatica della tessera",
+        "ja": "オートチャージ",
+        "zh": "交通卡自动充值",
+        "ko": "교통카드 자동 충전",
+        "ar": "شحن تلقائي لبطاقة النقل"
+      },
+      "keywords": {
+        "es": [
+          "autorecarga",
+          "domiciliar pago",
+          "cargo automático",
+          "saldo bajo",
+          "vincular tarjeta",
+          "renovar pase",
+          "sincronizar saldo"
+        ],
+        "en": [
+          "autoload",
+          "auto reload",
+          "auto-recharge",
+          "low balance",
+          "linked card",
+          "pass renewal",
+          "sync balance"
+        ]
+      }
+    },
+    "luggage-open": {
+      "label": {
+        "es": "Empacar la maleta",
+        "en": "Packing a suitcase",
+        "pt": "Fazer a mala",
+        "fr": "Faire sa valise",
+        "de": "Koffer packen",
+        "it": "Fare la valigia",
+        "ja": "荷造り",
+        "zh": "收拾行李",
+        "ko": "짐 싸기",
+        "ar": "تجهيز الحقيبة"
+      },
+      "keywords": {
+        "es": [
+          "maleta abierta",
+          "lista de empaque",
+          "qué llevar",
+          "preparar el viaje",
+          "qué hay en mi maleta",
+          "ropa para el viaje",
+          "antes de viajar"
+        ],
+        "en": [
+          "open suitcase",
+          "packing list",
+          "what to bring",
+          "trip prep",
+          "what's in my bag",
+          "travel essentials",
+          "before the trip"
+        ]
+      }
+    },
+    "clock-tower": {
+      "label": {
+        "es": "Torre del reloj",
+        "en": "Clock tower",
+        "pt": "Torre do relógio",
+        "fr": "Tour de l’horloge",
+        "de": "Uhrturm",
+        "it": "Torre dell’orologio",
+        "ja": "時計塔",
+        "zh": "钟楼",
+        "ko": "시계탑",
+        "ar": "برج الساعة"
+      },
+      "keywords": {
+        "es": [
+          "reloj monumental",
+          "plaza principal",
+          "centro histórico",
+          "edificio emblemático",
+          "punto de interés",
+          "atractivo turístico",
+          "recorrido por la ciudad"
+        ],
+        "en": [
+          "landmark",
+          "town square",
+          "old town",
+          "city sights",
+          "point of interest",
+          "sightseeing",
+          "city tour"
+        ]
+      }
+    },
+    "triumphal-arch": {
+      "label": {
+        "es": "Arco del triunfo",
+        "en": "Triumphal arch",
+        "pt": "Arco do triunfo",
+        "fr": "Arc de triomphe",
+        "de": "Triumphbogen",
+        "it": "Arco di trionfo",
+        "ja": "凱旋門",
+        "zh": "凯旋门",
+        "ko": "개선문",
+        "ar": "قوس النصر"
+      },
+      "keywords": {
+        "es": [
+          "arco monumental",
+          "monumento conmemorativo",
+          "puerta de la ciudad",
+          "punto de interés",
+          "atractivo turístico",
+          "visita guiada",
+          "avenida principal"
+        ],
+        "en": [
+          "memorial arch",
+          "monumental arch",
+          "landmark",
+          "city gate",
+          "point of interest",
+          "sightseeing",
+          "guided tour"
+        ]
+      }
+    },
+    "hotel-x": {
+      "label": {
+        "es": "Hospedaje cancelado",
+        "en": "Stay canceled",
+        "pt": "Hospedagem cancelada",
+        "fr": "Séjour annulé",
+        "de": "Unterkunft storniert",
+        "it": "Soggiorno cancellato",
+        "ja": "宿泊予約キャンセル",
+        "zh": "住宿已取消",
+        "ko": "숙소 예약 취소",
+        "ar": "تم إلغاء الإقامة"
+      },
+      "keywords": {
+        "es": [
+          "reservación cancelada",
+          "cancelar hotel",
+          "sin disponibilidad",
+          "hotel lleno",
+          "sin habitaciones",
+          "reembolso",
+          "política de cancelación"
+        ],
+        "en": [
+          "booking cancelled",
+          "cancel hotel",
+          "no availability",
+          "no rooms",
+          "hotel full",
+          "refund",
+          "cancellation policy"
+        ]
+      }
+    },
+    "luggage-alert": {
+      "label": {
+        "es": "Problema con el equipaje",
+        "en": "Baggage issue",
+        "pt": "Problema com a bagagem",
+        "fr": "Problème de bagage",
+        "de": "Gepäckproblem",
+        "it": "Problema con il bagaglio",
+        "ja": "手荷物トラブル",
+        "zh": "行李问题",
+        "ko": "수하물 문제",
+        "ar": "مشكلة في الأمتعة"
+      },
+      "keywords": {
+        "es": [
+          "equipaje demorado",
+          "maleta dañada",
+          "maleta perdida",
+          "equipaje extraviado",
+          "reportar equipaje",
+          "reclamación a la aerolínea",
+          "seguro de viaje",
+          "indemnización"
+        ],
+        "en": [
+          "delayed baggage",
+          "damaged suitcase",
+          "lost luggage",
+          "missing bag",
+          "report a bag",
+          "file a claim",
+          "travel insurance",
+          "compensation"
+        ]
+      }
+    },
+    "map-pin-bed": {
+      "label": {
+        "es": "Hospedaje en el mapa",
+        "en": "Hotels on map",
+        "pt": "Hospedagem no mapa",
+        "fr": "Hébergements sur la carte",
+        "de": "Unterkünfte auf der Karte",
+        "it": "Alloggi sulla mappa",
+        "ja": "地図上の宿泊施設",
+        "zh": "地图上的住宿",
+        "ko": "지도 위 숙소",
+        "ar": "أماكن الإقامة على الخريطة"
+      },
+      "keywords": {
+        "es": [
+          "hoteles cercanos",
+          "dónde hospedarse",
+          "alojamiento",
+          "mapa de hoteles",
+          "ubicación del hotel",
+          "cerca de mí",
+          "filtro de hoteles"
+        ],
+        "en": [
+          "nearby hotels",
+          "where to stay",
+          "lodging",
+          "hotel map",
+          "hotel location",
+          "near me",
+          "hotels filter"
+        ]
+      }
+    },
+    "travel-visa-clock": {
+      "label": {
+        "es": "Visa en trámite",
+        "en": "Visa pending",
+        "pt": "Visto em análise",
+        "fr": "Visa en attente",
+        "de": "Visum in Bearbeitung",
+        "it": "Visto in lavorazione",
+        "ja": "ビザ審査中",
+        "zh": "签证审理中",
+        "ko": "비자 심사 중",
+        "ar": "التأشيرة قيد المعالجة"
+      },
+      "keywords": {
+        "es": [
+          "solicitud en proceso",
+          "estado de la solicitud",
+          "esperando resolución",
+          "visa electrónica",
+          "autorización de viaje",
+          "seguimiento del trámite",
+          "tiempo de respuesta"
+        ],
+        "en": [
+          "application in progress",
+          "application status",
+          "awaiting decision",
+          "e-visa",
+          "travel authorization",
+          "track application",
+          "processing time"
+        ]
+      }
+    }
+  }
+}

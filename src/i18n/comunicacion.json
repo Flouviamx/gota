@@ -1237,5 +1237,19 @@
       "es": ["voceo", "perifoneo", "anuncio", "bocina", "megafonía", "emergencia", "aeropuerto", "escuela"],
       "en": ["pa system", "announcement", "loudspeaker", "paging system", "emergency alert", "airport", "school"]
     }
+  },
+  "message-draft": {
+    "label": { "es": "Mensaje en borrador", "en": "Draft message", "pt": "Mensagem em rascunho", "fr": "Message en brouillon", "de": "Nachrichtenentwurf", "it": "Messaggio in bozza", "ja": "メッセージの下書き", "zh": "消息草稿", "ko": "메시지 초안", "ar": "مسودة رسالة" },
+    "keywords": {
+      "es": ["sin enviar", "a medio escribir", "guardado en el chat", "pendiente de enviar", "retomar", "conversación", "texto sin mandar"],
+      "en": ["unsent", "half-written", "saved in chat", "not sent yet", "pick up later", "conversation", "unsent text"]
+    }
+  },
+  "video-call-missed": {
+    "label": { "es": "Videollamada perdida", "en": "Missed video call", "pt": "Videochamada perdida", "fr": "Appel vidéo manqué", "de": "Verpasster Videoanruf", "it": "Videochiamata persa", "ja": "ビデオ通話の不在着信", "zh": "未接视频通话", "ko": "부재중 영상 통화", "ar": "مكالمة فيديو فائتة" },
+    "keywords": {
+      "es": ["sin contestar", "no atendida", "devolver la llamada", "registro de llamadas", "cámara", "aviso de llamada", "facetime"],
+      "en": ["unanswered", "not picked up", "call back", "call log", "camera", "call notification", "facetime"]
+    }
   }
 }

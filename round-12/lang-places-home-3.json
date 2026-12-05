@@ -1,0 +1,551 @@
+{
+  "group": "places-home-3",
+  "i18n": {
+    "tamale": {
+      "label": {
+        "es": "Tamal",
+        "en": "Tamale",
+        "pt": "Tamal",
+        "fr": "Tamal",
+        "de": "Tamal",
+        "it": "Tamal",
+        "ja": "タマル",
+        "zh": "墨西哥粽子",
+        "ko": "타말레",
+        "ar": "تامال"
+      },
+      "keywords": {
+        "es": [
+          "comida mexicana",
+          "hoja de maíz",
+          "masa de maíz",
+          "tamalería",
+          "guajolota",
+          "día de la Candelaria",
+          "tamalada",
+          "antojitos"
+        ],
+        "en": [
+          "mexican food",
+          "corn husk",
+          "masa",
+          "latin american food",
+          "steamed",
+          "street food",
+          "tamalada",
+          "christmas eve"
+        ]
+      }
+    },
+    "fortune-cookie": {
+      "label": {
+        "es": "Galleta de la fortuna",
+        "en": "Fortune cookie",
+        "pt": "Biscoito da sorte",
+        "fr": "Biscuit chinois",
+        "de": "Glückskeks",
+        "it": "Biscotto della fortuna",
+        "ja": "フォーチュンクッキー",
+        "zh": "幸运饼干",
+        "ko": "포춘 쿠키",
+        "ar": "كعكة الحظ"
+      },
+      "keywords": {
+        "es": [
+          "comida china",
+          "restaurante chino",
+          "postre",
+          "mensaje de la suerte",
+          "predicción",
+          "consejo del día",
+          "frase del día"
+        ],
+        "en": [
+          "chinese takeout",
+          "chinese restaurant",
+          "dessert",
+          "lucky message",
+          "prediction",
+          "daily tip",
+          "quote of the day"
+        ]
+      }
+    },
+    "fondue": {
+      "label": {
+        "es": "Fondue",
+        "en": "Fondue",
+        "pt": "Fondue",
+        "fr": "Fondue",
+        "de": "Fondue",
+        "it": "Fonduta",
+        "ja": "フォンデュ",
+        "zh": "瑞士火锅",
+        "ko": "퐁듀",
+        "ar": "فوندو"
+      },
+      "keywords": {
+        "es": [
+          "queso fundido",
+          "chocolate derretido",
+          "comida suiza",
+          "cena para compartir",
+          "mechero",
+          "tenedores largos",
+          "cena romántica"
+        ],
+        "en": [
+          "melted cheese",
+          "chocolate dip",
+          "swiss food",
+          "shared dinner",
+          "burner",
+          "long forks",
+          "date night"
+        ]
+      }
+    },
+    "spring-roll": {
+      "label": {
+        "es": "Rollo primavera",
+        "en": "Spring roll",
+        "pt": "Rolinho primavera",
+        "fr": "Rouleau impérial",
+        "de": "Frühlingsrolle",
+        "it": "Involtino primavera",
+        "ja": "春巻き",
+        "zh": "春卷",
+        "ko": "스프링롤",
+        "ar": "لفائف الربيع"
+      },
+      "keywords": {
+        "es": [
+          "comida china",
+          "comida vietnamita",
+          "comida tailandesa",
+          "comida asiática",
+          "entrada",
+          "lumpia",
+          "frito"
+        ],
+        "en": [
+          "egg roll",
+          "chinese food",
+          "vietnamese food",
+          "thai food",
+          "appetizer",
+          "lumpia",
+          "crispy"
+        ]
+      }
+    },
+    "corn-dog": {
+      "label": {
+        "es": "Banderilla",
+        "en": "Corn dog",
+        "pt": "Corn dog",
+        "fr": "Corn dog",
+        "de": "Corn Dog",
+        "it": "Corn dog",
+        "ja": "アメリカンドッグ",
+        "zh": "玉米热狗",
+        "ko": "콘도그",
+        "ar": "كورن دوغ"
+      },
+      "keywords": {
+        "es": [
+          "salchicha empanizada",
+          "feria",
+          "comida callejera",
+          "hot dog coreano",
+          "palito",
+          "antojo",
+          "comida rápida"
+        ],
+        "en": [
+          "battered sausage",
+          "fair food",
+          "state fair",
+          "korean hot dog",
+          "on a stick",
+          "street food",
+          "carnival"
+        ]
+      }
+    },
+    "paella": {
+      "label": {
+        "es": "Paella",
+        "en": "Paella",
+        "pt": "Paella",
+        "fr": "Paella",
+        "de": "Paella",
+        "it": "Paella",
+        "ja": "パエリア",
+        "zh": "西班牙海鲜饭",
+        "ko": "파에야",
+        "ar": "باييلا"
+      },
+      "keywords": {
+        "es": [
+          "comida española",
+          "paellera",
+          "arroz con mariscos",
+          "arroz a la valenciana",
+          "para compartir",
+          "comida de domingo",
+          "azafrán"
+        ],
+        "en": [
+          "spanish food",
+          "paella pan",
+          "seafood rice",
+          "rice dish",
+          "valencia",
+          "sharing dish",
+          "saffron"
+        ]
+      }
+    },
+    "candy-apple": {
+      "label": {
+        "es": "Manzana acaramelada",
+        "en": "Candy apple",
+        "pt": "Maçã do amor",
+        "fr": "Pomme d’amour",
+        "de": "Liebesapfel",
+        "it": "Mela caramellata",
+        "ja": "りんご飴",
+        "zh": "焦糖苹果",
+        "ko": "캔디 애플",
+        "ar": "تفاحة بالكراميل"
+      },
+      "keywords": {
+        "es": [
+          "manzana con chamoy",
+          "manzana cubierta",
+          "manzana enchilada",
+          "dulces de feria",
+          "halloween",
+          "kermés",
+          "golosina"
+        ],
+        "en": [
+          "caramel apple",
+          "toffee apple",
+          "fair food",
+          "halloween",
+          "dipped apple",
+          "carnival treat",
+          "sweets"
+        ]
+      }
+    },
+    "gelatin": {
+      "label": {
+        "es": "Gelatina",
+        "en": "Gelatin",
+        "pt": "Gelatina",
+        "fr": "Dessert en gelée",
+        "de": "Wackelpudding",
+        "it": "Gelatina",
+        "ja": "ゼリー",
+        "zh": "果冻",
+        "ko": "젤리",
+        "ar": "جيلي"
+      },
+      "keywords": {
+        "es": [
+          "postre",
+          "gelatina de mosaico",
+          "gelatina de leche",
+          "molde",
+          "fiesta infantil",
+          "jello",
+          "postre frío"
+        ],
+        "en": [
+          "jelly",
+          "jell-o",
+          "dessert",
+          "jelly mold",
+          "wobbly",
+          "party dessert",
+          "kids’ party"
+        ]
+      }
+    },
+    "chicken-wing": {
+      "label": {
+        "es": "Alita de pollo",
+        "en": "Chicken wing",
+        "pt": "Asa de frango",
+        "fr": "Aile de poulet",
+        "de": "Hähnchenflügel",
+        "it": "Ala di pollo",
+        "ja": "手羽先",
+        "zh": "鸡翅",
+        "ko": "닭날개",
+        "ar": "جناح دجاج"
+      },
+      "keywords": {
+        "es": [
+          "alitas búfalo",
+          "alitas BBQ",
+          "boneless",
+          "botana",
+          "partido",
+          "bar deportivo",
+          "salsa picante"
+        ],
+        "en": [
+          "buffalo wings",
+          "hot wings",
+          "game day",
+          "sports bar",
+          "bar food",
+          "appetizer",
+          "poultry"
+        ]
+      }
+    },
+    "groceries-clock": {
+      "label": {
+        "es": "Compras programadas",
+        "en": "Groceries scheduled",
+        "pt": "Compras agendadas",
+        "fr": "Courses programmées",
+        "de": "Einkauf geplant",
+        "it": "Spesa programmata",
+        "ja": "買い物の予約",
+        "zh": "采购已预约",
+        "ko": "장보기 예약",
+        "ar": "المشتريات مجدولة"
+      },
+      "keywords": {
+        "es": [
+          "súper a domicilio",
+          "horario de entrega",
+          "recoger en tienda",
+          "pedido del súper",
+          "elegir horario",
+          "mandado",
+          "despensa"
+        ],
+        "en": [
+          "grocery delivery",
+          "delivery slot",
+          "pickup slot",
+          "curbside pickup",
+          "grocery order",
+          "time slot",
+          "order ahead"
+        ]
+      }
+    },
+    "door-lock": {
+      "label": {
+        "es": "Puerta cerrada con llave",
+        "en": "Door locked",
+        "pt": "Porta trancada",
+        "fr": "Porte verrouillée",
+        "de": "Tür abgeschlossen",
+        "it": "Porta chiusa a chiave",
+        "ja": "施錠されたドア",
+        "zh": "门已上锁",
+        "ko": "문 잠김",
+        "ar": "الباب مقفل"
+      },
+      "keywords": {
+        "es": [
+          "acceso restringido",
+          "cuarto privado",
+          "solo personal autorizado",
+          "cerrojo",
+          "no pasar",
+          "seguridad en casa",
+          "estado de la puerta"
+        ],
+        "en": [
+          "restricted room",
+          "no entry",
+          "private room",
+          "authorized only",
+          "deadbolt",
+          "home security",
+          "door status"
+        ]
+      }
+    },
+    "door-gear": {
+      "label": {
+        "es": "Configuración de la puerta",
+        "en": "Door settings",
+        "pt": "Configurações da porta",
+        "fr": "Paramètres de la porte",
+        "de": "Türeinstellungen",
+        "it": "Impostazioni della porta",
+        "ja": "ドアの設定",
+        "zh": "门设置",
+        "ko": "문 설정",
+        "ar": "إعدادات الباب"
+      },
+      "keywords": {
+        "es": [
+          "automatizar puerta",
+          "control de acceso",
+          "casa inteligente",
+          "domótica",
+          "ajustes",
+          "horarios de acceso",
+          "configurar cerradura"
+        ],
+        "en": [
+          "door automation",
+          "access control",
+          "smart home",
+          "home automation",
+          "preferences",
+          "access schedule",
+          "configure"
+        ]
+      }
+    },
+    "garage-alert": {
+      "label": {
+        "es": "Alerta de la cochera",
+        "en": "Garage door alert",
+        "pt": "Alerta da garagem",
+        "fr": "Alerte du garage",
+        "de": "Garagentorwarnung",
+        "it": "Avviso del garage",
+        "ja": "ガレージの警告",
+        "zh": "车库门警报",
+        "ko": "차고 문 경고",
+        "ar": "تنبيه المرآب"
+      },
+      "keywords": {
+        "es": [
+          "se quedó abierta",
+          "obstrucción",
+          "portón atorado",
+          "falla del motor",
+          "sensor de seguridad",
+          "casa inteligente",
+          "revisar la cochera"
+        ],
+        "en": [
+          "left open",
+          "obstruction",
+          "door stuck",
+          "opener fault",
+          "safety sensor",
+          "smart home",
+          "garage warning"
+        ]
+      }
+    },
+    "windowpane-alert": {
+      "label": {
+        "es": "Aviso de ventana abierta",
+        "en": "Window left open",
+        "pt": "Alerta de janela aberta",
+        "fr": "Fenêtre restée ouverte",
+        "de": "Fenster noch offen",
+        "it": "Finestra rimasta aperta",
+        "ja": "窓が開いたまま",
+        "zh": "窗户未关",
+        "ko": "창문 열림 경고",
+        "ar": "النافذة لا تزال مفتوحة"
+      },
+      "keywords": {
+        "es": [
+          "sensor de ventana",
+          "ventana sin cerrar",
+          "alarma",
+          "seguridad en casa",
+          "calefacción",
+          "termostato",
+          "ahorro de energía"
+        ],
+        "en": [
+          "window sensor",
+          "open window detection",
+          "home alarm",
+          "home security",
+          "heating",
+          "thermostat",
+          "energy loss"
+        ]
+      }
+    },
+    "broom-sparkle": {
+      "label": {
+        "es": "Limpieza profunda",
+        "en": "Deep clean",
+        "pt": "Limpeza profunda",
+        "fr": "Grand ménage",
+        "de": "Grundreinigung",
+        "it": "Pulizia a fondo",
+        "ja": "徹底清掃",
+        "zh": "深度清洁",
+        "ko": "대청소",
+        "ar": "تنظيف عميق"
+      },
+      "keywords": {
+        "es": [
+          "impecable",
+          "reluciente",
+          "rechinando de limpio",
+          "limpieza con IA",
+          "limpieza inteligente",
+          "dejar como nuevo",
+          "limpieza a fondo"
+        ],
+        "en": [
+          "spotless",
+          "sparkling clean",
+          "squeaky clean",
+          "AI cleanup",
+          "smart clean",
+          "good as new",
+          "thorough clean"
+        ]
+      }
+    },
+    "dry-clean": {
+      "label": {
+        "es": "Lavar en seco",
+        "en": "Dry clean",
+        "pt": "Lavar a seco",
+        "fr": "Nettoyage à sec",
+        "de": "Chemisch reinigen",
+        "it": "Lavare a secco",
+        "ja": "ドライクリーニング可",
+        "zh": "可干洗",
+        "ko": "드라이클리닝 가능",
+        "ar": "يُسمح بالتنظيف الجاف"
+      },
+      "keywords": {
+        "es": [
+          "solo en tintorería",
+          "limpieza profesional",
+          "círculo",
+          "solventes",
+          "prendas delicadas",
+          "etiqueta de cuidado",
+          "símbolo de cuidado"
+        ],
+        "en": [
+          "dry clean only",
+          "professional cleaning",
+          "circle",
+          "solvent",
+          "delicate garments",
+          "care label",
+          "care symbol"
+        ]
+      }
+    }
+  }
+}

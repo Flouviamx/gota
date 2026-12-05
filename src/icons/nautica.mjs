@@ -783,6 +783,82 @@ MOTION['anchor-alert'] = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 2
   FILL.knot = false;
 }
 
+// ── Round 12: craft by what moves them, and the harbor on the map ─────────────────────────────
+// Each stands on what only it has: the hovercraft on its skirt with its fan's duct, the paddle
+// steamer on its wheel, the airboat on its caged fan, the hydrofoil on its struts. Side views face
+// right, as every boat above. (The inflatable was dropped: in profile its tube over the V hull read
+// as a slipper or a bathtub and its outboard as a lollipop; from above, its tube's U as an arch.)
+/**
+ * The fan in its round cage (electrodomesticos' desk fan: a hub and three curved vanes, 3 clear of
+ * the cage). Its vanes run out to 3.25: shorter, each one's end comes within 2.5 of the next one's
+ * root. Returns the cage, the post from its foot down to `foot`, the hub and the vanes.
+ */
+const FAN_R = 6.25;
+function cagedFan(C, foot) {
+  const vane = (a) => `M${pt(polar(...C, 0.75, a))}A2.44 2.44 0 0 1 ${pt(polar(...C, FAN_R - 3, a + 55))}`;
+  return [circ(...C, FAN_R), line([C[0], C[1] + FAN_R], [C[0], foot]), circ(...C, 0.75), vane(-90), vane(30), vane(150)];
+}
+{
+  // Hovercraft: the skirt (a long cushion, round at both ends), the cabin on it with its windshield
+  // raked to the bow, and the fan at the stern in its round duct on a short post (the airboat's fan:
+  // its vanes 3 clear of the duct). A smaller duct left the vanes 1.5 from it, merging at bold (or,
+  // 3 clear, too small: a blot); run out to it, they read as a volleyball. The skirt alone says the
+  // air cushion: there is no room for the sea.
+  const skirt = capsule(2.75, 17.25, 18.5, 4);
+  const cabin = roundline([[16, 17.25], [16, 13.25], [18, 13.25], [20.75, 17.25]], [0, 1, 1, 0]);
+  put('hovercraft', ['aerodeslizador', 'hovercraft', 'colchón de aire', 'cruce', 'hovercraft', 'air cushion', 'crossing'], [skirt, cabin, ...cagedFan([8.5, 8.5], 17.25)]);
+  FILL.hovercraft = { solid: [0, shut(cabin), 2], wire: [3], cut: [4, 5, 6, 7] };
+  PARTS.hovercraft = { skirt: [0], cabin: [1], fan: [2, 3, 4, 5, 6, 7] };
+}
+{
+  // Paddle steamer: a riverboat's hull, its two decks stepping up, the tall funnel on the upper one
+  // (side by side, a riverboat's two stacks show as one in profile) and the paddle wheel at the
+  // stern, six spokes in its rim; it goes in front of the hull (a custom piece: the engine clears
+  // what it hides). With two spokes it read as a cancel sign; two thin stacks, as a plug's prongs.
+  const H = hull({ x0: 2.75, x1: 21.25, top: 14.25, bot: 18.5, rake: 3.25, stern: 0.75, r: [0.75, 0.75, 1.75, 1.25] });
+  const decks = roundline([[10.25, 14.25], [10.25, 10.75], [11.75, 10.75], [11.75, 7.75], [16.75, 7.75], [16.75, 10.75], [18.5, 10.75], [19.25, 14.25]], [0, 0.6, 0.5, 0.75, 0.75, 0.5, 0.75, 0]);
+  const funnel = roundline([[12.75, 7.75], [13, 2.75], [16, 2.75], [15.75, 7.75]], [0, 0.6, 0.6, 0]);
+  const W = [5.75, 14.5];
+  const R = 3.75;
+  const wheel = circ(...W, R);
+  const spokes = [30, 90, 150].map((a) => line(polar(...W, R, a), polar(...W, R, a + 180)));
+  put('paddle-steamer', ['barco de vapor', 'barco de rueda', 'crucero fluvial', 'río', 'paddle steamer', 'sternwheeler', 'riverboat'], [H.d, decks, funnel], {
+    badge: { d: [wheel, ...spokes], knock: wheel, fill: { solid: [wheel], cut: spokes } },
+  });
+  FILL['paddle-steamer'] = { solid: [0, shut(decks), shut(funnel)] };
+  PARTS['paddle-steamer'] = { hull: [0], decks: [1], funnel: [2] };
+}
+{
+  // Airboat: a flat, low hull and the big fan at its stern in its round cage, on a post, and the
+  // driver's high seat in front of it
+  const H = hull({ x0: 2.75, x1: 21.25, top: 17.5, bot: 20, rake: 2.75, stern: 0.5, lift: 0.75, r: [0.75, 0.75, 1.25, 1] });
+  const seat = line([17.75, 10], [17.75, H.deck(17.75)]);
+  put('airboat', ['hidrodeslizador', 'aerobote', 'pantano', 'paseo en lancha', 'airboat', 'swamp tour', 'fan boat'], [H.d, ...cagedFan([8.5, 8.5], H.deck(8.5)), seat, line([17.75, 13.25], [20.75, 13.25])]);
+  FILL.airboat = { solid: [0, 1], wire: [2, 7, 8], cut: [3, 4, 5, 6] };
+  PARTS.airboat = { hull: [0], fan: [1, 2, 3, 4, 5, 6], seat: [7, 8] };
+}
+{
+  // Hydrofoil: a fast ferry's hull and cabin lifted clear of the sea on two struts, the foils across
+  // their feet over the waves
+  const H = hull({ x0: 2.75, x1: 21.25, top: 8.75, bot: 12.75, rake: 3.75, stern: 0.75, lift: 0.75, r: [0.75, 0.75, 1.75, 1.25] });
+  const cabin = house(H, 5, 16.75, 5.25, 3, 1);
+  const strut = (x) => `M${N(x)} 12.75V17M${N(x - 2.25)} 17H${N(x + 2.25)}`;
+  put('hydrofoil', ['hidroala', 'hidroplano', 'ferry rápido', 'travesía', 'hydrofoil', 'fast ferry', 'jetfoil'], [H.d, cabin, strut(7), strut(15.5), sea()]);
+  FILL.hydrofoil = { solid: [0, shut(cabin)], wire: [2, 3], lines: [4] };
+  PARTS.hydrofoil = { hull: [0], cabin: [1], foils: [2, 3], water: [4] };
+}
+{
+  // Harbor on the map: lugares' pin with a small anchor in its head (the anchor's shank, stock and
+  // arms; its ring has no room), as map-pin-tent carries its tent
+  const c = [12, 10.25];
+  const arms = arc(...c, 3.75, 20, 160);
+  const anchor = [line([12, 6.5], [12, 14]), line([10, 8.5], [14, 8.5]), arms.d];
+  put('map-pin-anchor', ['puerto en el mapa', 'fondeadero', 'amarre', 'marina cercana', 'harbor location', 'anchorage', 'mooring'], [L['map-pin'].d[0], ...anchor]);
+  FILL['map-pin-anchor'] = { solid: [0], cut: [1, 2, 3] };
+  PARTS['map-pin-anchor'] = { pin: [0], anchor: [1, 2, 3] };
+  MOTION['map-pin-anchor'] = { effect: 'bounce', vector: [0, -2] };
+}
+
 
 // ── Fill, parts, motion, mirror, variants ─────────────────────────────────────────────────────
 for (const [name, spec] of Object.entries(FILL)) {
@@ -855,9 +931,43 @@ function small16(name, { dy = 0, wy = (y) => PX(y, -1), drop = [], edit = EDIT16
   small16('tall-ship', { drop: [3, 4] });
   delete icons['tall-ship'].small.fill.cut;
 }
+{
+  // Round 12. The fans' vanes clog into a blot: the cage keeps its hub, a pixel; the hydrofoil rides
+  // the 16 px wave a pixel and a half higher, as the boats above. The paddle wheel's six spokes smear: four, on the grid. The
+  // anchor in the pin is redrawn on the pixel pin (lugares' map-pin-minus), as conduccion's pump.
+  // A ring on the pixel grid is a small squircle (a circle that small blurs gray), as restaurante's
+  const ring16 = (c, r) => sq(c[0] - r, c[1] - r, 2 * r, 2 * r, r * 0.6);
+  const fan = (c, r) => [r > 3 ? circ(...c, r) : ring16(c, r), line([c[0], c[1] + r], [c[0], c[1] + r + 3]), circ(...c, 0.1)];
+  {
+    const skirt = capsule(2.25, 15.75, 19.5, 4.5);
+    const cabin = roundline([[15.75, 15.75], [15.75, 11.25], [17.25, 11.25], [20.25, 15.75]], [0, 0.75, 0.75, 0]);
+    const duct = fan([8.25, 8.25], 4.5);
+    icons.hovercraft.small = { d: [skirt, cabin, ...duct], fill: { solid: [skirt, shut(cabin), duct[0]], wire: [duct[1]], cut: [duct[2]] } };
+  }
+  small16('hydrofoil', { dy: -1.5 });
+  {
+    const hullD = roundpoly([[2.25, 15.75], [21.75, 15.75], [20.25, 18.75], [3, 18.75]], [0.5, 0.5, 1.25, 0.75]);
+    const cage = fan([8.25, 8.25], 4.5);
+    const seat = [line([15.75, 9.75], [15.75, 15.75]), line([15.75, 12.75], [18.75, 12.75])];
+    icons.airboat.small = { d: [hullD, ...cage, ...seat], fill: { solid: [hullD, cage[0]], wire: [cage[1], ...seat], cut: [cage[2]] } };
+  }
+  {
+    // The wheel stands clear of a shorter hull, touching its transom: cleared at this size, it left
+    // a smudge on the stern
+    const wheel = ring16([5.25, 14.25], 3);
+    const spokes = [line([5.25, 11.25], [5.25, 17.25]), line([2.25, 14.25], [8.25, 14.25])];
+    const hullD = roundpoly([[9.75, 14.25], [21.75, 14.25], [18.75, 18.75], [9.75, 18.75]], [0.5, 0.5, 1.5, 0.75]);
+    const decks = roundline([[11.25, 14.25], [11.25, 9.75], [18.75, 9.75], [20.25, 14.25]], [0, 0.75, 0.75, 0]);
+    const funnel = roundline([[12.75, 9.75], [12.75, 3.75], [15.75, 3.75], [15.75, 9.75]], [0, 0.75, 0.75, 0]);
+    icons['paddle-steamer'].small = { d: [hullD, decks, funnel, wheel, ...spokes], fill: { solid: [hullD, shut(decks), shut(funnel), wheel], cut: spokes } };
+  }
+  const pin = L['map-pin-minus'].small.d[0];
+  const anchor = [line([12.75, 6.75], [12.75, 12.75]), line([11.25, 8.25], [14.25, 8.25]), line([9.75, 11.25], [11.25, 12.75], [14.25, 12.75], [15.75, 11.25])];
+  icons['map-pin-anchor'].small = { d: [pin, ...anchor], fill: { solid: [pin], cut: anchor } };
+}
 
 // Every boat seen from the side faces right and sails that way
-const SIDE = ['boat', 'yacht', 'jet-ski', 'houseboat', 'fishing-boat', 'cruise-ship', 'ferry', 'cargo-ship', 'tugboat', 'water-taxi', 'lifeboat', 'tall-ship', 'submarine'];
+const SIDE = ['boat', 'yacht', 'jet-ski', 'houseboat', 'fishing-boat', 'cruise-ship', 'ferry', 'cargo-ship', 'tugboat', 'water-taxi', 'lifeboat', 'tall-ship', 'submarine', 'hovercraft', 'paddle-steamer', 'airboat', 'hydrofoil'];
 for (const name of SIDE) icons[name].mirror = true;
 // So do the ship's moves, the current's arrow and the ship seen from above
 for (const name of ['ship-departure', 'ship-arrival', 'ship-top', 'sea-current', 'shipwreck']) icons[name].mirror = true;

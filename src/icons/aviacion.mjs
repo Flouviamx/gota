@@ -12,7 +12,7 @@
 // engine's (`badge`); a piece that sits in front of another (a wifi fan, a pass, a bag, a sign) is a
 // custom piece and the engine clears what is behind it. Under a badge, every stroke that ends near
 // it ends well inside its clearance or well outside it, so the cut is the same at every weight.
-import { arc, badge, circ, dot, flipPath, head, line, polar, rot, roundpoly, sq } from '../../engine/geometry.mjs';
+import { arc, badge, circ, dot, flipPath, head, line, polar, rot, roundpoly, sq, turnPath } from '../../engine/geometry.mjs';
 import { transform } from '../../engine/variants.mjs';
 import lugares from './lugares.mjs';
 import nucleo from './nucleo.mjs';
@@ -374,7 +374,48 @@ PARTS['plane-side'] = { fuselage: [0], wing: [1] };
   FILL.airship = { solid: [env, shut(upFin), shut(lowFin), shut(gondola)] };
   PARTS.airship = { envelope: [0], fins: [1, 2], gondola: [3] };
 }
-
+{
+  // The light plane's fuselage and nose, its wing doubled: the upper one carried 3.5 over the top line
+  // on two struts, a little ahead (the stagger), and the lower one mirrored under the belly, which
+  // runs level from under the wing's back so the two share the line
+  const dy = 1.25;
+  const { spinner, prop } = lightPlane(dy);
+  const body = airframe({ top: 10.5 + dy, bot: 14.5 + dy, nose: 18.5, noseLen: 3.5, droop: 0, fin: [2.75, 4.75, 5.5 + dy], finBase: 6.75, tail: [3, 11 + dy], belly: 8.25, r: { belly: 1.5 } });
+  const airfoil = 'M8.25 10.5H15.5A1.5 1.5 0 0 0 17 9C17 8.2 16.3 7.75 15.25 7.75C12.75 7.75 10.25 8.75 8.25 10.5Z';
+  const upper = transform(airfoil, 1, 1, dy - 3.5);
+  const lower = flipPath(transform(airfoil, 1, 0, dy), 'y', 12.5 + dy);
+  const struts = [11.5, 15.25].map((x) => line([x, 7 + dy], [x, 10.5 + dy]));
+  const d = [body, upper, lower, ...struts, spinner, prop];
+  put('biplane', ['biplano', 'avión antiguo', 'vuelo panorámico', 'biplane', 'vintage aircraft', 'air show'], d);
+  FILL.biplane = { solid: [body, upper, lower], wire: [...struts, spinner, prop] };
+  PARTS.biplane = { fuselage: [0], wings: [1, 2, 3, 4], propeller: [5, 6] };
+}
+{
+  // Paraglider, from the front and banking 12°: the wing a wide, flat arch (a band 3 deep with round
+  // tips, two ribs marking its cells), the lines running down from near its tips to the pilot's
+  // shoulders, the pilot nucleo's person, small. (Level, the arch, its lines and the bust read as a
+  // lamp; the pilot as a figure holding the lines up read as an eye under the arch.)
+  const c = [12, 14.5];
+  const [R, r] = [11, 8];
+  const [a0, a1] = [208, 332];
+  const P = (rad, a) => pt(polar(...c, rad, a));
+  const k = (R - r) / 2;
+  const wing = `M${P(R, a0)}A${R} ${R} 0 0 1 ${P(R, a1)}A${N(k)} ${N(k)} 0 0 1 ${P(r, a1)}A${r} ${r} 0 0 0 ${P(r, a0)}A${N(k)} ${N(k)} 0 0 1 ${P(R, a0)}Z`;
+  const ribAt = [250, 290];
+  const ribs = ribAt.map((a) => line(polar(...c, r, a), polar(...c, R, a)));
+  const s = 0.42;
+  const body = transform(nucleo.icons.person.d[1], s, 12 - 12 * s, 21.25 - 20.6 * s);
+  const top = 21.25 - (20.6 - 13.6) * s;
+  const head = circ(12, top - 2.35 - 3.7 * s, 3.7 * s);
+  const shoulder = (sx) => [12 + sx * 2.3, top + 0.6];
+  const lines = [line(polar(...c, r, a0 + 7), shoulder(-1)), line(polar(...c, r, a1 - 7), shoulder(1))];
+  const bank = (q) => turnPath(q, -12, [12, 12]);
+  const d = [wing, ...ribs, ...lines, head, body].map(bank);
+  put('paraglider', ['parapente', 'vuelo en parapente', 'deporte aéreo', 'paraglider', 'paragliding', 'paraglide'], d);
+  // Filled, the ribs are knocked out through the band, past both its edges
+  FILL.paraglider = { solid: [d[0], d[5], d[6]], cut: ribAt.map((a) => bank(line(polar(...c, r - 1, a), polar(...c, R + 1, a)))), wire: [d[3], d[4]] };
+  PARTS.paraglider = { wing: [0, 1, 2], lines: [3, 4], pilot: [5, 6] };
+}
 // ── Flight status: lugares's plane with the engine's badges ──
 for (const [name, kind, tags] of [
   ['plane-check', 'check', ['vuelo a tiempo', 'vuelo confirmado', 'reserva', 'on time', 'flight confirmed', 'booked']],
@@ -382,6 +423,7 @@ for (const [name, kind, tags] of [
   ['plane-clock', 'clock', ['vuelo retrasado', 'demora', 'retraso', 'flight delayed', 'delay', 'late']],
   ['plane-alert', 'alert', ['interrupción', 'aviso de vuelo', 'incidencia', 'flight disruption', 'travel advisory', 'irregular operations']],
   ['plane-search', 'search', ['buscar vuelos', 'búsqueda de vuelos', 'vuelos', 'search flights', 'flight search', 'find flights']],
+  ['plane-plus', 'plus', ['agregar vuelo', 'añadir vuelo', 'reservar vuelo', 'add flight', 'new flight', 'book a flight']],
 ])
   put(name, tags, [PLANE], { badge: badge(kind) });
 {
@@ -600,6 +642,15 @@ const TOWER = {
   put('hangar', ['hangar', 'mantenimiento', 'nave de aviones', 'hangar', 'aircraft maintenance', 'aircraft storage'], [arch, doors, split]);
   FILL.hangar = { solid: [arch], cut: [doors, split] };
   PARTS.hangar = { hall: [0], doors: [1, 2] };
+}
+{
+  // The pad's ring (the circle's keyline) and its H, the letter that is the marking itself (as
+  // lugares's parking carries its P)
+  const ring = circ(12, 12, 9);
+  const H = [line([8.75, 7.5], [8.75, 16.5]), line([15.25, 7.5], [15.25, 16.5]), line([8.75, 12], [15.25, 12])];
+  put('helipad', ['helipuerto', 'pista de helicóptero', 'zona de aterrizaje', 'helipad', 'heliport', 'helicopter landing'], [ring, ...H]);
+  FILL.helipad = { solid: [ring], cut: H };
+  PARTS.helipad = { pad: [0], letter: [1, 2, 3] };
 }
 {
   // The flight of steps rising to the platform, its handrail 3 above the treads, on the truck's bed
@@ -1468,23 +1519,23 @@ for (const name of ['airline-seat', 'airline-seat-check', 'airline-seat-arrow-up
 // ── Fill (DESIGN.md › Fill) ───────────────────────────────────────────────────────────────────
 for (const [name, fill] of Object.entries(FILL)) icons[name].fill = fill;
 // The plane-* badges: lugares's plane, solid, with the engine's badge
-for (const name of ['plane-check', 'plane-x', 'plane-clock', 'plane-alert', 'plane-search', 'plane-wifi']) icons[name].fill = { solid: [PLANE] };
+for (const name of ['plane-check', 'plane-x', 'plane-clock', 'plane-alert', 'plane-search', 'plane-plus', 'plane-wifi']) icons[name].fill = { solid: [PLANE] };
 // The arcs and their dots: lines and discs, the same in the fill
 for (const name of ['flight-nonstop', 'flight-layover', 'flight-round-trip', 'flight-multi-city', 'flight-diverted', 'flight-path']) icons[name].fill = false;
 
 // ── Named parts (emitted as data-part) ────────────────────────────────────────────────────────
-for (const name of ['plane-check', 'plane-x', 'plane-clock', 'plane-alert', 'plane-search', 'plane-wifi']) PARTS[name] = { plane: [0] };
+for (const name of ['plane-check', 'plane-x', 'plane-clock', 'plane-alert', 'plane-search', 'plane-plus', 'plane-wifi']) PARTS[name] = { plane: [0] };
 for (const [name, parts] of Object.entries(PARTS)) icons[name].parts = parts;
 
 // ── Variants ──────────────────────────────────────────────────────────────────────────────────
 // With a badge or a piece on top: at 58 % the sign stops reading, and the slash would cross it
 for (const icon of Object.values(icons)) if (icon.badge) icon.variants = { ...icon.variants, circle: false, square: false, slash: false };
 // Already enclosed (a dial, a nacelle, a call button, the scan corners): not enclosed again
-for (const name of ['artificial-horizon', 'jet-engine', 'attendant-call']) icons[name].variants = { ...icons[name].variants, circle: false };
+for (const name of ['artificial-horizon', 'jet-engine', 'attendant-call', 'helipad']) icons[name].variants = { ...icons[name].variants, circle: false };
 icons['boarding-pass-scan'].variants = { circle: false, square: false };
 
 // ── Mirroring: what is seen from the side faces right and flies that way ──────────────────────
-for (const name of ['plane-side', 'private-jet', 'propeller-plane', 'seaplane', 'helicopter', 'airship', 'flight-path', 'flight-multi-city', 'flight-diverted', 'turbulence', 'deicing']) icons[name].mirror = true;
+for (const name of ['plane-side', 'private-jet', 'propeller-plane', 'biplane', 'seaplane', 'helicopter', 'airship', 'flight-path', 'flight-multi-city', 'flight-diverted', 'turbulence', 'deicing']) icons[name].mirror = true;
 // The boards read from their arrow onward, and the exit row's arrow leaves to one side
 for (const name of ['departures-board', 'arrivals-board', 'exit-row']) icons[name].mirror = true;
 
@@ -1499,11 +1550,14 @@ const MOTION = {
   helicopter: { effect: 'float', vector: [0, -1.5] },
   'hot-air-balloon': { effect: 'float', vector: [0, -2] },
   airship: { effect: 'float', vector: [1.5, 0] },
+  biplane: { effect: 'slide', vector: [2, 0] },
+  paraglider: { effect: 'float', vector: [0, -1.5] },
   'plane-check': { effect: 'beat', parts: ['badge'], origin: BC },
   'plane-x': { effect: 'wiggle', parts: ['badge'], origin: BC },
   'plane-clock': { effect: 'spin', parts: ['badge'], origin: BC },
   'plane-alert': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] },
   'plane-search': { effect: 'wiggle', parts: ['badge'], origin: BC },
+  'plane-plus': { effect: 'beat', parts: ['badge'], origin: BC },
   'plane-wifi': { effect: 'beat', parts: ['badge'], origin: [17.25, 20.5] },
   'flight-path': { effect: 'slide', parts: ['plane'], vector: [1.5, -0.5] },
   'flight-round-trip': { effect: 'slide', parts: ['out'], vector: [1.5, 0] },

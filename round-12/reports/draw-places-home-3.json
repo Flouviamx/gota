@@ -1,0 +1,47 @@
+{
+  "group": "places-home-3",
+  "count": 9,
+  "names": [
+    "corn-dog",
+    "gelatin",
+    "fondue",
+    "candy-apple",
+    "groceries-clock",
+    "garage-alert",
+    "windowpane-alert",
+    "broom-sparkle",
+    "dry-clean"
+  ],
+  "dropped": [
+    {
+      "name": "tamale",
+      "reason": "None of the drawings read as a tamale at 18 px. On the diagonal, the husk's tapered tip with the masa's oval end at the other end reads as a pencil, the same way Gota's edit pencil is drawn. With a tied tuft and flared husk it reads as a bottle or a torch. The husk wrapped like a boat round the masa reads as lips or a leaf. Upright, it would sit on the muffin's and the ice cream cone's silhouette."
+    },
+    {
+      "name": "fortune-cookie",
+      "reason": "The folded crescent with its crease reads as an @, a molar or buttocks (dome over two pinched wings), as a pie with a slice cut out, or as an umbrella or mushroom (a crescent with the slip hanging from it). In the side views the slip either disappears behind the cookie or turns into a hook."
+    },
+    {
+      "name": "spring-roll",
+      "reason": "A single slim roll with its bias-cut face and filling reads as a cigar or a lip balm. It sits right next to the burrito, which is also a roll on the diagonal with a face and a filling dot. Two halves leaning together turned into a log and a bell."
+    },
+    {
+      "name": "paella",
+      "reason": "From above or in three-quarter view, the round pan with a loop on each side plus the shrimp and the lemon makes a face with ears every time (even with the loops on the diagonal it reads as a winking face). In profile, the shrimp cut behind the lemon and the pan turns into a steam swirl, and the lemon's segments clog at bold. Inside the pan, the items get under ~4 wide and turn to mush."
+    },
+    {
+      "name": "chicken-wing",
+      "reason": "The approver's boomerang risk came true. The bent wing with the drumstick's knuckles reads as a duck (knuckles as the head), and turned into a Λ it reads as a Santa hat or a boomerang. The flat alone with its bone heads reads as a bug or a rolling pin."
+    },
+    {
+      "name": "door-lock",
+      "reason": "It would be an exact copy of ciberseguridad/access-control, which is already lugares' door with the engine's lock badge and is tagged 'puerta cerrada'. QA would flag it as a double with similarity 1.0. Lucide's door-closed-locked should map to access-control instead."
+    },
+    {
+      "name": "door-gear",
+      "reason": "lugares' door with the engine's gear badge fails QA's weights check in outline, because the masters can't pair the gear's teeth with the door floor's cut end. The door with any other badge (lock, alert, check, search, heart, edit, clock, sync) passes, and every other gear-badged icon passes. The only fix would be to trim the floor by hand under the badge, which DESIGN.md forbids. The approver had already called this a thin concept."
+    }
+  ],
+  "qaWarnings": 0,
+  "notes": "I drew 9 of the 16 approved names and dropped 7. `node scripts/qa.mjs comida,hogar,limpieza` reports 0 warnings (326 icons), and the weights sheets show every icon in all three categories holding its structure. `build.mjs --check` reports only the missing i18n entries for the 9 new icons, which the languages agent writes. I didn't touch any existing icon.\n\nWhat I drew (all have fill, tags, and parts; motion where noted):\n\ncomida (C:/Users/PC/Desktop/flouvia-icons/src/icons/comida.mjs)\n- corn-dog: a battered body on the diagonal, the hot dog's mustard zigzag along it, and a stick. It has its own 16 px drawing.\n- gelatin: a fluted mold on the flan's plate. Wobbles like the flan.\n- fondue: a pot with an oval mouth on stand legs, cocina's flame under it, and two forks dipping in from the upper right. It has its own 16 px drawing. The flame flickers.\n- candy-apple: frutas-verduras' apple outline (comida now imports frutas-verduras), a coating edge with one caramel drip like the flan's, and the ice pop's flat stick.\n- groceries-clock: GROCERIES with the engine's clock badge. It joins the groceries fill, parts and 16 px loops, and its badge spins.\n\nhogar (C:/Users/PC/Desktop/flouvia-icons/src/icons/hogar.mjs)\n- garage-alert and windowpane-alert: the family base with the engine's alert badge, filled like their base. The alert wiggles.\n- Risk for the critic: on garage-alert, the badge cuts the door's two slats, so the door's left side and slats can read as an \"E\".\n\nlimpieza (C:/Users/PC/Desktop/flouvia-icons/src/icons/limpieza.mjs)\n- broom-sparkle: datos' sparkle as a glyph badge, the same way calendario and social use it. It knocks out the badge ring, so the broom is cut exactly as under its other badges. It has its own 16 px pixel sparkle and a beat motion. limpieza now imports datos.\n- dry-clean: the care label's circle, r 8.75 (as wide as the label's square). It falls under the existing CARE variant rule: no circle or square enclosure, and the engine's slash gives \"do not dry clean\". QA doesn't flag it as a double of sistema/radio-unselected.\n\nI also updated limpieza's header comment to mention the sparkle and the circle. There are no temp files in the repo; drafts and peek scripts are in F:/gota-tmp/tmp.QC6AaGvC7k."
+}

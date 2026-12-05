@@ -1,0 +1,32 @@
+{
+  "group": "places-home-4",
+  "count": 14,
+  "names": [
+    "map-minus",
+    "map-pin-heart",
+    "route-x",
+    "hovercraft",
+    "paddle-steamer",
+    "airboat",
+    "hydrofoil",
+    "map-pin-anchor",
+    "reservation-x",
+    "takeout-bag-clock",
+    "bread-basket",
+    "drive-through",
+    "map-pin-utensils",
+    "map-pin-coffee"
+  ],
+  "dropped": [
+    {
+      "name": "inflatable-boat",
+      "reason": "Six variants tried, none reads. In profile the tube over the rigid V hull reads as a slipper or a bathtub, and the outboard, wherever it stands, as a lollipop or a signpost. From above, the tube's U with the motor reads as an arch, a magnet or a hooded figure. The same trap as round 8's low hulls."
+    },
+    {
+      "name": "pizza-box",
+      "reason": "Open and seen from above, the box (signature corner, lid as a strip on top) with the pizza in it reads as a front-loading washer: the lid is its control strip, the pizza (with a slice taken, or cut in six) its door. The pie can't be large enough to fix that and still clear the box by 3. In perspective the pizza flattens to an ellipse with no room for a slice, and the raised lid makes it an open laptop."
+    }
+  ],
+  "qaWarnings": 0,
+  "notes": "I drew 14 of the 16 names and dropped two (reasons above). Final `node scripts/qa.mjs lugares,nautica,restaurante`: 271 icons, 0 warnings, so there are no pre-existing warnings to report. `weights-sheet.mjs` passes for all three categories. `build.mjs --check` reports only the 14 missing i18n entries, which the languages agent writes. The only lines removed from existing code are four lists that gained the new names.\n\nWhat I edited:\n- **lugares.mjs**: map-minus, map-pin-heart and route-x join their families' existing badge loops (map, map-pin, route), on the same bases. map-pin-heart takes the family's pixel pin at 16 px. `BADGE_MOTION` gained minus (beat), heart (beat) and x (wiggle); no existing icon uses those kinds, so none changed.\n- **nautica.mjs**: hovercraft, paddle-steamer, airboat and hydrofoil are built on the file's hull/house/sea pieces and added to `SIDE` (mirror plus float). map-pin-anchor is lugares' pin with a small anchor (shank, stock, arms). A shared `cagedFan()` uses electrodomesticos' fan with a 6.25 cage: smaller cages left the vanes 1.5 from the ring or 2.3 from the next vane (QA near). Run out to the ring, the vanes read as a volleyball. The paddle wheel is a custom piece in front of the hull, with six spokes; two spokes read as a cancel sign, and twin thin funnels as plug prongs. The hovercraft drops the sea: a fan cage large enough leaves no room for it, and the skirt already says air cushion. All five have their own 16 px drawings (crisp squircle rings, the pixel pin).\n- **restaurante.mjs**:\n  - reservation-x and takeout-bag-clock join their families through `BASE`; takeout-bag-clock gets the family's 16 px drawing.\n  - map-pin-utensils and map-pin-coffee are lugares' pin with the place-setting fork plus a pointed knife, and a mug. A round blade made the letters \"UP\"; merged tines made a spatula.\n  - bread-basket is fiestas' egg basket without its handle: the weave wave plus two ribs (the wave alone read as soup), a roll, and a baguette with scores (thin and plain, it read as a spoon).\n  - drive-through is a stand built like lugares' corner shop (striped awning, posts, counter) with vehiculos' car-side at 0.5 in front of it as a custom piece. The tires are dots so the car holds one shape at every weight, and the counter sits 3.6 clear of the car so the window never opens.\n  - The file now imports `vehiculos.mjs` (conduccion does the same; no import cycle). All new icons have 16 px drawings.\n\nNo commits, pushes or installs."
+}

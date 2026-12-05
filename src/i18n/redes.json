@@ -453,5 +453,19 @@
       "es": ["wifi de la casa", "router", "dispositivos conectados", "internet en casa", "app del router", "casa inteligente", "red local"],
       "en": ["home wifi", "router app", "connected devices", "internet at home", "smart home", "lan", "household"]
     }
+  },
+  "globe-x": {
+    "label": { "es": "Sitio web caído", "en": "Website down", "pt": "Site fora do ar", "fr": "Site web inaccessible", "de": "Website nicht erreichbar", "it": "Sito web non raggiungibile", "ja": "ウェブサイトダウン", "zh": "网站无法访问", "ko": "웹사이트 다운", "ar": "الموقع متوقف" },
+    "keywords": {
+      "es": ["sin internet", "sitio inaccesible", "no carga", "fuera de línea", "error de conexión", "página no disponible", "caída"],
+      "en": ["no internet", "site unreachable", "won't load", "offline", "connection error", "page unavailable", "outage"]
+    }
+  },
+  "topology-star": {
+    "label": { "es": "Topología en estrella", "en": "Star topology", "pt": "Topologia em estrela", "fr": "Topologie en étoile", "de": "Sterntopologie", "it": "Topologia a stella", "ja": "スター型トポロジー", "zh": "星形拓扑", "ko": "스타형 토폴로지", "ar": "طوبولوجيا النجمة" },
+    "keywords": {
+      "es": ["hub and spoke", "nodo central", "concentrador", "switch central", "diagrama de red", "redes de computadoras", "red lan"],
+      "en": ["hub and spoke", "central node", "hub", "central switch", "network diagram", "computer networking", "lan"]
+    }
   }
 }

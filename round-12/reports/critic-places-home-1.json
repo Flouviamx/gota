@@ -1,0 +1,21 @@
+{
+  "group": "places-home-1",
+  "count": 18,
+  "redesigned": [
+    "ev-connector-ccs",
+    "map-pin-fuel",
+    "glow-plug"
+  ],
+  "dropped": [
+    {
+      "name": "backup-camera",
+      "reason": "A top-view car with a view sector behind it reads as a person in a skirt or a chess pawn at 18 and 24 px. The car's mirrors look like arms, its roof like a head and the sector like a skirt. Eight redraws all failed to read as the rear-view camera at a glance: wider and shorter fans, the car turned sideways, turned 40°, in profile with a fan or open rays, and with a camcorder glyph badge. They read as a figure, a candy, a satellite or a dustpan, or the car was cut down to a jar."
+    },
+    {
+      "name": "collision-warning",
+      "reason": "A car with a burst ahead of it reads as a car with a star, flower or gear at 18 px. In this category it reads as car-detailing (a car with a sparkle at its upper right), and in vehiculos as car-crash. Five bursts were tried: 6 to 8 spikes, regular and irregular, shallow and deep, above the hood, level with the nose, and as a custom piece cut into the nose. None read as a collision at 18 px, so it falls under DESIGN.md's 'a metaphor that needs its name'."
+    }
+  ],
+  "qaWarnings": 0,
+  "notes": "Of the 20 approved conduccion names, 18 are kept, 3 of them redrawn, and 2 are dropped. The only file I edited is C:/Users/PC/Desktop/flouvia-icons/src/icons/conduccion.mjs. I checked the file against HEAD: its 117 existing icons are identical.\n\nChecks:\n- `node scripts/qa.mjs conduccion` gives 0 warnings on 140 icons (the 5 adopted from lugares are included). The first run crashed in Chrome; the rerun was clean.\n- `node scripts/weights-sheet.mjs conduccion` says every icon holds its structure from 0.9 to 2.1. I also looked at the per-icon weights sheet for the round's icons.\n- `node scripts/build.mjs --check conduccion` reports only the 18 `i18n/conduccion/<name>: missing` entries, which belong to the languages agent.\n- I looked at every page of the sheet and the variants sheet, before and after the changes.\n\nRedesigns:\n- **ev-connector-ccs**: the DC rings sat loose under the Type 2 face and read as a face on wheels or a robot. It is now the plug's two parts: Type 2's flat-top face (r 5.4, two pins) stands on, touching, a DC stadium (y 12.55–21.25) that holds the two rings (r 1.5, 2.85 from the outline).\n- **map-pin-fuel**: the hose left the pump at its foot, so the pump read as «8» next to «u». The hose now leaves the body at mid-height and rises to the body's top, 3 from it. The body is 3.25 wide so every corner stays at least 2.85 from the pin's wall.\n- **glow-plug** (16 px only): the two loops stood on the lead and read as «ΠΠ». The lead now runs through them a pixel above their feet, like the coil. The 24 px coil is unchanged; it is the ISO tell-tale.\n\nRemoved with the dropped icons: their FILL, PARTS and MOTION entries. The header and \"Driver aids in profile\" comments no longer mention what lies ahead of the car. The vehiculos import and `sideCar` stay, because hill-descent-control uses them.\n\nKept, with reservations:\n- **hill-descent-control** reads at 24 and 18 px. Its 16 px is a smudge about as bad as traction-control and blind-spot already are, and I drew no `small` for it.\n- **ev-connector-chademo**'s layout is a stylization: big rings left and right, signal dots above and below. Next to its siblings it reads as a plug, though it has a little of a four-hole button about it.\n- **ev-connector-nacs** reads as an egg with a face, like the existing ev-connector-type-1.\n\nKept as drawn: the badge siblings, headlight-daytime, side-mirror-heated, power-window and air-distribution all reach the bar.\n\nFor other agents:\n- The languages agent should not add i18n entries for backup-camera or collision-warning. Neither has one in src/i18n/conduccion.json right now.\n- The illustrator's note about moving the \"heated mirror\" tag from side-mirror to side-mirror-heated is the languages agent's to handle.\n- conduccion now imports vehiculos, so a vehiculos.mjs that is broken mid-edit also stops conduccion from loading.\n- ia.mjs, social.mjs and vehiculos.mjs have uncommitted changes from other agents; I didn't touch them.\n\nMy temporary folder on F: has been removed."
+}

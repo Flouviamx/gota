@@ -2124,22 +2124,6 @@ const icons = {
     // floor with nothing under them, three rising bars read as the phone's signal
     d: [bar(BX[0], 13.25, 17.75), bar(BX[1], 8.25, 17.75), bar(BX[2], 3.25, 17.75), line([K0, K1], [K1, K1])],
   },
-  'chart-bar-stacked-percent': {
-    tags: ['barras apiladas al 100 %', 'proporciones', 'porcentaje', 'participación', '100% stacked bar chart', 'proportions', 'percent'],
-    // chart-bar-stacked's columns, all the same height (each one is the whole), split into their
-    // shares at different heights. 13 tall, not the canvas's 17.5: three full columns went past QA's
-    // 28 % ink, and what says 100 % is that they are equal. The middle one holds three shares: with
-    // one split each, three equal columns read as the figures «888»
-    d: [
-      bar(BX[0], 7.75),
-      bar(BX[1], 7.75),
-      bar(BX[2], 7.75),
-      line([BX[0], 14.5], [BX[0] + BW, 14.5]),
-      line([BX[1], 11], [BX[1] + BW, 11]),
-      line([BX[1], 16], [BX[1] + BW, 16]),
-      line([BX[2], 12.5], [BX[2] + BW, 12.5]),
-    ],
-  },
   'database-minus': {
     tags: ['quitar base de datos', 'desconectar fuente', 'eliminar datos', 'remove database', 'disconnect data source', 'delete database'],
     d: DB_D,
@@ -2303,7 +2287,6 @@ const FILL = {
   'dashboard-edit': { solid: [0, 1] },
   'dashboard-gear': { solid: [0, 1] },
   'chart-bar-sorted': { solid: [0, 1, 2], lines: [3] },
-  'chart-bar-stacked-percent': { solid: [0, 1, 2], cut: [3, 4, 5, 6] },
   // The front store filled as the core one; the ones behind stay lines
   'database-cluster': { solid: [1], closed: [0], lines: [2, 3] },
   'database-shard': { solid: [0, 3], cut: [1, 2, 4, 5] },
@@ -2615,7 +2598,6 @@ const PARTS = {
   'dashboard-edit': { panels: [0, 1] },
   'dashboard-gear': { panels: [0, 1] },
   'chart-bar-sorted': { bars: [0, 1, 2], axis: [3] },
-  'chart-bar-stacked-percent': { bars: [0, 1, 2], split: [3, 4, 5, 6] },
   'gauge-zones': { dial: [0, 1, 2], needle: [3, 4] },
   'database-transfer': { source: [0, 1, 2], target: [3, 4, 5], arrow: [6, 7] },
   'data-source': { store: [0, 1, 2], plug: [3, 4, 5] },

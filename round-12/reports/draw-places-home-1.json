@@ -1,0 +1,29 @@
+{
+  "group": "places-home-1",
+  "count": 20,
+  "names": [
+    "steering-wheel-lock",
+    "gearbox-alert",
+    "glow-plug",
+    "headlight-daytime",
+    "backup-camera",
+    "side-mirror-heated",
+    "power-window",
+    "air-distribution",
+    "hill-descent-control",
+    "collision-warning",
+    "car-key-plus",
+    "ev-connector-ccs",
+    "ev-connector-chademo",
+    "ev-connector-nacs",
+    "ev-charger-check",
+    "gas-station-alert",
+    "map-pin-fuel",
+    "parking-check",
+    "map-pin-parking",
+    "driver-license-clock"
+  ],
+  "dropped": [],
+  "qaWarnings": 0,
+  "notes": "All 20 approved conduccion names are drawn in C:/Users/PC/Desktop/flouvia-icons/src/icons/conduccion.mjs, the only file I edited. None was dropped.\n\nChecks:\n- `node scripts/qa.mjs conduccion` gives 0 warnings for all 142 icons.\n- `weights-sheet.mjs conduccion` says every icon holds its structure from 0.9 to 2.1.\n- `build.mjs --check conduccion` reports only the 20 expected `i18n/conduccion/<name>: missing` entries, which belong to the languages agent.\n- I compared the file at HEAD with the working tree: the 117 existing icons are byte-identical. The only removed lines are lists I extended (fill, parts, motion and variants loops) and one comment line.\n- I looked at every page of the sheet and the variants sheet.\n\nHow each icon is built:\n- **Badges, all from the engine:**\n  - steering-wheel-lock: wheel at (10, 9.5) instead of (10, 10), because the padlock clears a taller corner.\n  - gearbox-alert: case at 82 % and gear at 70 %, moved up and left so the badge clearance misses the teeth.\n  - car-key-plus: the whole key moved up 3.75, so the blade clears the badge and only the fob corner is cut.\n  - ev-charger-check, gas-station-alert, parking-check, driver-license-clock: built on their siblings' exact bases.\n- **headlight-daytime:** the same D lamp with five short rays fanned out 30° apart.\n- **backup-camera:** parking-sensor's top-view car with a view sector behind the bumper.\n- **side-mirror-heated:** side-mirror at 75 % with three heat waves above it. With the waves inside the glass it read as a speech bubble saying \"SS\".\n- **power-window:** a door window with separate up and down arrows.\n- **air-distribution:** airbag's seated figure with arrows at the face and the feet.\n- **hill-descent-control and collision-warning:** these import vehiculos' car-side (body and tires) through a new `vehiculos` import. The file's own wheel-less side profile read as a hat when tilted on a slope. The car floats 3 above the slope; with the tires on it, the sill came 1.8 from the slope and merged at bold. The collision burst is an irregular 7-point star placed ahead of the nose; regular stars read as a flower.\n- **glow-plug:** two trochoid loops on a straight lead. Turning the leads down made it read as two people.\n- **ev-connector-ccs:** Type 2's flat-top face, smaller, with two pins, and two DC rings below it.\n- **ev-connector-chademo:** a round face, two DC rings either side of the middle, two signal dots between them. Circle variant turned off, like Type 1 and Type 2.\n- **ev-connector-nacs:** an egg-shaped face with two power rings low and a ground dot at the top.\n- **map-pin-fuel and map-pin-parking:** lugares' pin with a small pump (or the parking P at 62 %) inside, like transito's map-pin-bus.\n\n16 px drawings (`small`) were added for headlight-daytime, glow-plug and map-pin-fuel. glow-plug also has `slash: false`.\n\nWeakest icons, for the critics:\n- **glow-plug** is the faithful ISO coil, but it can read as cursive \"ℓℓ\" or \"ee\", and its 16 px version reads as \"ΠΠ\" on a line.\n- **ev-connector-ccs, -chademo and -nacs** read somewhat as faces, like the existing ev-connector-type-1. CHAdeMO's pin layout is a stylization (verify against the real connector face); at 16 px CHAdeMO looks like a four-hole button.\n- **hill-descent-control and collision-warning** are smudgy at 16 px, about as much as traction-control and blind-spot already are.\n\nOther notes:\n- The approved entry for side-mirror-heated says side-mirror's \"heated mirror\" tag would move to it. side-mirror's `tags` in the .mjs don't contain it; if it is in src/i18n/conduccion.json, the languages agent would have to move it.\n- Other agents had uncommitted changes to src/icons/ia.mjs and src/icons/vehiculos.mjs, which I didn't touch. Because conduccion now imports vehiculos, a broken vehiculos.mjs in the middle of an edit would also stop conduccion from loading.\n- My temporary folder on F: has been removed."
+}

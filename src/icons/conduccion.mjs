@@ -5,15 +5,17 @@
 // pieces carry whole families: the steering wheel (a ring, a hub and three spokes), the tire seen
 // head-on, the wheel seen from the side, the D-shaped lamp, the windshield trapezoid, the seat in
 // profile, the seated figure, one top view and one side view of a car for the driver aids (lugares'
-// car from the front for everything else), and one frame per kind of road sign: the warning diamond
+// car from the front for everything else; vehiculos' side car, with its tires, where the car meets a
+// slope), and one frame per kind of road sign: the warning diamond
 // is lugares' directions sign, shared by every road-sign-*. The adopted icons (gas-station,
 // ev-charger, parking, traffic-light, road) live in lugares and are built on, never redrawn, and
 // every badge is the engine's.
 import { arc, badge, circ, dot, f, flipPath, gear, halfChord, head, line, polar, rot, roundpoly, sq, turnPath } from '../../engine/geometry.mjs';
-import { transform } from '../../engine/variants.mjs';
+import { snapper, transform } from '../../engine/variants.mjs';
 import comunicacion from './comunicacion.mjs';
 import datos from './datos.mjs';
 import lugares from './lugares.mjs';
+import vehiculos from './vehiculos.mjs';
 
 const L = lugares.icons;
 
@@ -121,6 +123,16 @@ function dashes(a, b, n, gap = 3) {
   return Array.from({ length: n }, (_, i) => line(add2(a, mul(u, i * (dl + gap))), add2(a, mul(u, i * (dl + gap) + dl))));
 }
 
+/** A smooth curve through `pts` (Catmull-Rom, written as cubics); `open` continues the path given. */
+function smooth(pts, open = `M${pt(pts[0])}`) {
+  let s = open;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [p0, p1, p2, p3] = [pts[Math.max(0, i - 1)], pts[i], pts[i + 1], pts[Math.min(pts.length - 1, i + 2)]];
+    s += `C${pt(add2(p1, mul(sub(p2, p0), 1 / 6)))} ${pt(sub(p2, mul(sub(p3, p1), 1 / 6)))} ${pt(p2)}`;
+  }
+  return s;
+}
+
 // ── Icons ─────────────────────────────────────────────────────────────────────────────────────
 const icons = {};
 const add = (name, tags, d, extra = {}) => {
@@ -145,7 +157,10 @@ add('steering-wheel', ['volante', 'conducir', 'manejar', 'conductor', 'steering 
   PARTS['steering-wheel-heated'] = { rim: [0], hub: [1], spokes: [2, 3, 4], heat: [5, 6, 7] };
 }
 add('steering-wheel-alert', ['falla de dirección', 'dirección asistida', 'servicio de dirección', 'power steering fault', 'steering warning', 'eps fault'], steering([10, 10], 7), { badge: badge('alert') });
-for (const name of ['steering-wheel', 'steering-wheel-alert']) {
+// The engine's padlock clears a taller corner than the round badges: the wheel rises 0.5 more, so its
+// level spoke stays 3 clear of it.
+add('steering-wheel-lock', ['bloqueo de volante', 'volante bloqueado', 'antirrobo', 'steering lock', 'steering wheel lock', 'anti-theft'], steering([10, 9.5], 7), { badge: badge('lock') });
+for (const name of ['steering-wheel', 'steering-wheel-alert', 'steering-wheel-lock']) {
   FILL[name] = { solid: [1], wire: [0, 2, 3, 4] };
   PARTS[name] = { rim: [0], hub: [1], spokes: [2, 3, 4] };
 }
@@ -182,6 +197,22 @@ add('gearbox', ['caja de cambios', 'transmisión', 'reparación de transmisión'
 ]);
 FILL.gearbox = { solid: [0], cut: [1], wire: [2, 3] };
 PARTS.gearbox = { housing: [0], gear: [1], shafts: [2, 3] };
+// With the alert the case shrinks to 82 % and its gear to 70 % (at the case's 82 % it came 2.4 from
+// the walls), and both move up and left, so the badge's clearance passes the gear's teeth by; the
+// shafts keep their 2.25, the input one inside the live area.
+{
+  const c = [10.4, 9.05];
+  const S = (d, k) => scale(d, k, [12, 12], c[0] - 12, c[1] - 12);
+  const h = 7.75 * 0.82;
+  add('gearbox-alert', ['falla de transmisión', 'testigo de transmisión', 'revisar caja de cambios', 'transmission fault', 'transmission warning', 'gearbox fault'], [
+    S(icons.gearbox.d[0], 0.82),
+    S(icons.gearbox.d[1], 0.7),
+    hl(c[1], c[0] - h - 2.25, c[0] - h),
+    hl(c[1], c[0] + h, c[0] + h + 2.25),
+  ], { badge: badge('alert') });
+  FILL['gearbox-alert'] = FILL.gearbox;
+  PARTS['gearbox-alert'] = PARTS.gearbox;
+}
 
 // Four-wheel drive: the chassis from above, a driveshaft joining both axles, a tire at each end.
 {
@@ -521,6 +552,22 @@ add('spark-plug', ['bujía', 'afinación', 'encendido', 'refacciones', 'spark pl
 FILL['spark-plug'] = { solid: [1, 2, shut(roundline([[9.75, 14], [9.75, 17.75], [14.25, 17.75], [14.25, 14]], [0, 0.6, 0.6, 0]))], wire: [0, 4] };
 PARTS['spark-plug'] = { terminal: [0], insulator: [1], nut: [2], thread: [3], electrode: [4] };
 
+// Glow plug, as the diesel's preheat tell-tale shows it: its heating coil, two loops of a trochoid
+// on a straight lead at each end. Two loops, 3.2 apart and each open 4.7 wide: a third would leave the
+// canvas or close up at bold. With its leads turned down, the coil read as two people.
+{
+  const [a, bx, by, y0, lead] = [1.25, 4.1, 4.75, 12, 1.9];
+  const x0 = 12 - Math.PI * a;
+  const P = (t) => [x0 + a * t - bx * Math.sin(t), y0 - by * Math.cos(t)];
+  const N = 32;
+  const coil = Array.from({ length: N + 1 }, (_, i) => P(-Math.PI + (4 * Math.PI * i) / N));
+  const [s, e] = [coil[0], coil[N]];
+  const d = `${smooth(coil, `M${pt([s[0] - lead, s[1]])}H${f(s[0])}`)}H${f(e[0] + lead)}`;
+  add('glow-plug', ['bujía de precalentamiento', 'precalentamiento', 'diésel', 'esperar para arrancar', 'glow plug', 'diesel preheat', 'wait to start'], [d]);
+  FILL['glow-plug'] = false;
+  PARTS['glow-plug'] = { coil: [0] };
+}
+
 // Piston: the crown with two ring grooves, on its rod down to the big-end ring.
 add('piston', ['pistón', 'motor por dentro', 'rectificación', 'potencia', 'piston', 'engine rebuild', 'horsepower'], [
   sq(5.25, 3.25, 13.5, 9.5, 2),
@@ -539,7 +586,10 @@ const LAMP = 'M12 5.25C5.5 5.25 3.25 8.75 3.25 12S5.5 18.75 12 18.75Z';
 const BEAM_Y = [5.25, 8.63, 12, 15.38, 18.75];
 add('headlight-high', ['luces altas', 'faros', 'luz alta encendida', 'high beam', 'headlights', 'main beam'], [LAMP, ...BEAM_Y.map((y) => hl(y, 15, 21))]);
 add('headlight-low', ['luces bajas', 'luces encendidas', 'faros bajos', 'low beam', 'dipped headlights', 'lights on'], [LAMP, ...BEAM_Y.map((y) => line([15, y], [20.75, y + 2.25]))]);
-for (const name of ['headlight-high', 'headlight-low']) {
+// Daytime running lights: the same lamp, its five beams cut short and fanned out from the middle of its
+// flat side, 30° apart (their inner ends 3 apart, and 2.9 clear of the lamp).
+add('headlight-daytime', ['luces diurnas', 'luces de circulación diurna', 'drl', 'daytime running lights', 'daytime lights', 'drl indicator'], [LAMP, ...[-60, -30, 0, 30, 60].map((deg) => line(polar(12, 12, 5.75, deg), polar(12, 12, 9, deg)))]);
+for (const name of ['headlight-high', 'headlight-low', 'headlight-daytime']) {
   FILL[name] = { solid: [0], lines: [1, 2, 3, 4, 5] };
   PARTS[name] = { lamp: [0], beams: [1, 2, 3, 4, 5] };
 }
@@ -729,6 +779,29 @@ add('side-mirror', ['espejo lateral', 'retrovisor exterior', 'plegar espejos', '
 ]);
 FILL['side-mirror'] = { solid: [0], wire: [1], cut: [2] };
 PARTS['side-mirror'] = { mirror: [0, 2], arm: [1] };
+// Heated mirror: the whole mirror at 75 %, low, and three waves of heat rising over it, as over the
+// heated wheel and seat. Waves inside its glass, in place of the glint, read as a bubble saying «SS».
+{
+  const S = [0.75, [2.75, 19.5], 1.5, 1.5];
+  const [mirror, arm] = icons['side-mirror'].d.map((d) => scale(d, ...S));
+  // The glint keeps its middle 64 %: whole, its ends came 2.2 from the smaller mirror's edges
+  const [g0, g1] = [[15.75, 8.5], [13.5, 12.5]].map((p) => scalePt(p, S[0], S[1], S[2] - 0.3, S[3]));
+  const shine = line(lerp(g0, g1, 0.17), lerp(g0, g1, 0.83));
+  const heat = [9, 13, 17].map((x) => waveV(x, 2.75, 7.25, 0.9));
+  add('side-mirror-heated', ['espejo calefactado', 'desempañador de espejos', 'espejos térmicos', 'heated mirrors', 'mirror defrost', 'mirror heater'], [mirror, arm, shine, ...heat]);
+  FILL['side-mirror-heated'] = { solid: [0], wire: [1], cut: [2], lines: [3, 4, 5] };
+  PARTS['side-mirror-heated'] = { mirror: [0, 2], arm: [1], heat: [3, 4, 5] };
+}
+// Power window: a door's side window (the rear corner round, the front edge leaning back along the
+// pillar) and, beside it, the switch's two arrows, up and down.
+{
+  const glass = roundpoly([[3.25, 5.25], [8.75, 5.25], [14, 18.75], [3.25, 18.75]], [3.5, 1.25, 1.25, 1.75]);
+  const up = [vl(18.5, 10.5, 3.25), head([18.5, 3.25], [0, -1], 2.5)];
+  const down = [vl(18.5, 13.5, 20.75), head([18.5, 20.75], [0, 1], 2.5)];
+  add('power-window', ['elevador de ventana', 'ventanilla eléctrica', 'subir ventana', 'bloqueo de ventanas', 'power window', 'window switch', 'window lock'], [glass, ...up, ...down]);
+  FILL['power-window'] = { solid: [0], lines: [1, 2, 3, 4] };
+  PARTS['power-window'] = { window: [0], up: [1, 2], down: [3, 4] };
+}
 // Sunroof: the car from above with no rear window, its roof's glass panel slid back toward the tail.
 {
   const car = topCar([12, 12], 18.5 / 16, { rear: false });
@@ -782,6 +855,38 @@ add('fresh-air', ['aire exterior', 'toma de aire', 'aire fresco', 'fresh air', '
 FILL['air-recirculation'] = { solid: [0], cut: [1, 2] };
 FILL['fresh-air'] = { solid: [0], wire: [line([21, 3], [12.5, 3])], cut: [roundline([[12.5, 3], [10.5, 3], [10.5, 12]], [0, 2, 0]), 2] };
 for (const name of ['air-recirculation', 'fresh-air']) PARTS[name] = { car: [0], arrow: [1, 2] };
+// Air distribution: where the air goes, not where it comes from. The seated figure (airbag's) and two
+// arrows from the dashboard in front of it, one at the face and one at the feet.
+{
+  const P = seated(-0.75);
+  const arrows = [
+    [hl(4.75, 11.75, 20.75), head([11.75, 4.75], [-1, 0], 2.5)],
+    [hl(18.75, 15, 20.75), head([15, 18.75], [-1, 0], 2.5)],
+  ].flat();
+  add('air-distribution', ['distribución del aire', 'aire a la cara', 'aire a los pies', 'modo de ventilación', 'air distribution', 'airflow mode', 'face and feet vents'], [...P, ...arrows]);
+  FILL['air-distribution'] = { solid: [0], wire: [1], lines: [2, 3, 4, 5] };
+  PARTS['air-distribution'] = { person: [0, 1], face: [2, 3], feet: [4, 5] };
+}
+
+// ── Driver aids in profile ────────────────────────────────────────────────────────────────────
+// What happens under the car is drawn on vehiculos' car from the side, its body and its tires (the
+// climate pair's profile has no tires: tilted on a slope it read as a hat).
+const CAR_SIDE = vehiculos.icons['car-side'].d.slice(0, 3);
+/** The side car scaled by `k` around the ground under its tires' middle, turned `deg` and moved there to `at`. */
+const sideCar = (k, deg, at) => CAR_SIDE.map((d) => move(turnPath(scale(d, k, [12, 19.75]), deg, [12, 19.75]), at[0] - 12, at[1] - 19.75));
+const sideFill = (car) => [car[0], shut(car[1]), shut(car[2])];
+{
+  // Hill descent control: the car nose down on a slope, its tires 3 above it (on it, its sill came 1.8
+  // from the slope and they merged at bold), and a down arrow over the slope ahead of it
+  const [A, B] = [[2.75, 13.5], [21.25, 20.75]];
+  const deg = (Math.atan2(B[1] - A[1], B[0] - A[0]) * 180) / Math.PI;
+  const u = unit(sub(B, A));
+  const car = sideCar(0.6, deg, add2(add2(A, mul(u, 5.75)), mul([u[1], -u[0]], 3)));
+  const arrow = [vl(20, 3.25, 9.5), head([20, 9.5], [0, 1], 2.5)];
+  add('hill-descent-control', ['control de descenso', 'bajada pronunciada', 'pendiente', 'todoterreno', 'hill descent control', 'downhill assist', 'hdc'], [...car, line(A, B), ...arrow]);
+  FILL['hill-descent-control'] = { solid: sideFill(car), wire: [3], lines: [4, 5] };
+  PARTS['hill-descent-control'] = { car: [0, 1, 2], slope: [3], arrow: [4, 5] };
+}
 
 // ── Keys ──────────────────────────────────────────────────────────────────────────────────────
 // Car key: the fob with its two buttons, the key blade out of one end.
@@ -789,6 +894,16 @@ const BLADE = roundline([[12.75, 10.5], [20, 10.5], [21.25, 12], [20, 13.5], [12
 add('car-key', ['llave del auto', 'llave con control', 'entrega de llaves', 'renta de autos', 'car key', 'key fob', 'key handover'], [sq(2.75, 6.5, 10, 11, 2.25), dot(7.75, 9.75), dot(7.75, 14.25), BLADE]);
 FILL['car-key'] = { solid: [0, shut(BLADE)], cut: [1, 2] };
 PARTS['car-key'] = { fob: [0, 1, 2], blade: [3] };
+// With the plus the whole key rises 3.75 to the top: its blade runs above the badge's clearance (left
+// level, the clearance cut it to its top edge) and only the fob's corner meets it. Shrunk to fit
+// instead, its buttons came within 0.1 of the fob's edge at bold.
+{
+  const [fob, , , blade] = icons['car-key'].d.map((d) => move(d, 0, -3.75));
+  const dots = [dot(7.75, 6), dot(7.75, 10.5)];
+  add('car-key-plus', ['agregar llave', 'llave digital', 'compartir llave', 'llave en el teléfono', 'add car key', 'digital key', 'share key'], [fob, ...dots, blade], { badge: badge('plus') });
+  FILL['car-key-plus'] = { solid: [0, shut(blade)], cut: [1, 2] };
+  PARTS['car-key-plus'] = PARTS['car-key'];
+}
 // Keyless entry: the smart fob with its three buttons and its signal leaving the top.
 add('keyless-entry', ['llave inteligente', 'acceso sin llave', 'llave digital', 'abrir a distancia', 'keyless entry', 'smart key', 'remote lock'], [
   sq(7, 8.75, 10, 12.5, 3.5),
@@ -848,13 +963,70 @@ PARTS.jerrycan = { can: [0, 4, 5], handle: [1, 2], spout: [3] };
   ]);
   FILL['ev-connector-type-2'] = { solid: [0], cut: [1, 2, 3, 4, 5, 6, 7] };
   PARTS['ev-connector-type-2'] = { face: [0], pins: [1, 2, 3, 4, 5, 6, 7] };
+  // CCS (Combo 2): the plug's two parts, one on the other. Type 2's flat-top face, smaller, with the
+  // two pins it keeps, stands on the DC part, a stadium holding the two large sockets (rings, larger
+  // than the pins). With the rings loose under the face it read as a face on wheels.
+  {
+    const [c, r, yf] = [[12, 7.15], 5.4, 3];
+    const w = Math.sqrt(r * r - (c[1] - yf) ** 2);
+    const [y0, y1, xa, xb] = [c[1] + r, 21.25, 8.25, 15.75];
+    const rs = (y1 - y0) / 2;
+    add('ev-connector-ccs', ['ccs', 'combo 2', 'carga rápida', 'carga dc', 'dc fast charging', 'combo plug', 'ccs2'], [
+      `M${f(c[0] - w)} ${f(yf)}H${f(c[0] + w)}A${f(r)} ${f(r)} 0 1 1 ${f(c[0] - w)} ${f(yf)}Z`,
+      dot(10, 7.15),
+      dot(14, 7.15),
+      `M${f(xa)} ${f(y0)}H${f(xb)}A${f(rs)} ${f(rs)} 0 0 1 ${f(xb)} ${f(y1)}H${f(xa)}A${f(rs)} ${f(rs)} 0 0 1 ${f(xa)} ${f(y0)}Z`,
+      circ(xa, y0 + rs, 1.5),
+      circ(xb, y0 + rs, 1.5),
+    ]);
+    FILL['ev-connector-ccs'] = { solid: [0, 3], cut: [1, 2, 4, 5] };
+    PARTS['ev-connector-ccs'] = { face: [0], pins: [1, 2], dc: [3, 4, 5] };
+  }
+  // CHAdeMO: the round face with its two large DC pins (rings) on the level, either side of the
+  // middle, and two signal pins between them, above and below; no notch (Type 1's).
+  add('ev-connector-chademo', ['chademo', 'carga rápida', 'carga dc', 'conector japonés', 'dc fast charging', 'charging plug', 'japanese connector'], [
+    circ(12, 12, 9),
+    circ(8, 12, 2),
+    circ(16, 12, 2),
+    dot(12, 7.25),
+    dot(12, 16.75),
+  ]);
+  FILL['ev-connector-chademo'] = { solid: [0], cut: [1, 2, 3, 4] };
+  PARTS['ev-connector-chademo'] = { face: [0], pins: [1, 2, 3, 4] };
+  // NACS (SAE J3400): the slim face, an egg narrower at the top (two circles and their tangents), its
+  // two large power pins low and side by side and the ground pin in its narrow top.
+  {
+    const [C1, R1, C2, R2] = [[12, 13.5], 7.75, [12, 7], 4.25];
+    const phi = Math.asin((R1 - R2) / (C1[1] - C2[1]));
+    const T = (C, R, s) => [C[0] + s * R * Math.cos(phi), C[1] - R * Math.sin(phi)];
+    const face = `M${pt(T(C2, R2, -1))}A${f(R2)} ${f(R2)} 0 0 1 ${pt(T(C2, R2, 1))}L${pt(T(C1, R1, 1))}A${f(R1)} ${f(R1)} 0 1 1 ${pt(T(C1, R1, -1))}Z`;
+    add('ev-connector-nacs', ['nacs', 'j3400', 'conector norteamericano', 'carga rápida', 'north american charging', 'charging plug', 'fast charging'], [face, dot(12, 7.25), circ(8.9, 14.25, 1.6), circ(15.1, 14.25, 1.6)]);
+    FILL['ev-connector-nacs'] = { solid: [0], cut: [1, 2, 3] };
+    PARTS['ev-connector-nacs'] = { face: [0], pins: [1, 2, 3] };
+  }
 }
 // lugares' charger with the engine's badges.
 add('ev-charger-clock', ['carga programada', 'horario de carga', 'tiempo restante de carga', 'scheduled charging', 'charge timer', 'off-peak charging'], [...L['ev-charger'].d], { badge: badge('clock') });
 add('ev-charger-alert', ['cargador fuera de servicio', 'falla de carga', 'error del cargador', 'charger out of service', 'charging fault', 'charger error'], [...L['ev-charger'].d], { badge: badge('alert') });
-for (const name of ['ev-charger-clock', 'ev-charger-alert']) {
+add('ev-charger-check', ['carga completa', 'cargador disponible', 'carga terminada', 'charging complete', 'charger available', 'fully charged'], [...L['ev-charger'].d], { badge: badge('check') });
+for (const name of ['ev-charger-clock', 'ev-charger-alert', 'ev-charger-check']) {
   FILL[name] = { solid: [0], wire: [2], cut: [1] };
   PARTS[name] = { pump: [0], bolt: [1], hose: [2] };
+}
+// lugares' fuel pump with the alert: the low-fuel warning light.
+add('gas-station-alert', ['poco combustible', 'reserva de gasolina', 'tanque bajo', 'testigo de gasolina', 'low fuel', 'fuel warning', 'fuel reserve'], [...L['gas-station'].d], { badge: badge('alert') });
+FILL['gas-station-alert'] = { solid: [0], wire: [2], cut: [1] };
+PARTS['gas-station-alert'] = { pump: [0], window: [1], hose: [2] };
+// Gas on the map: lugares' pin with a small pump in its head, as transito's map-pin-bus carries its
+// bus and its windshield's line: the body (the signature corner), the line under its window, and the
+// hose, which runs out of its side at mid-height and up to its top, 3 from it. Out of the body's foot,
+// the hose and the body read as «u» beside an «8».
+{
+  const pump = sq(8.75, 7, 3.25, 6.5, 1.25, BR);
+  const hose = roundline([[12, 11], [15, 11], [15, 7.75]], [0, 1, 0]);
+  add('map-pin-fuel', ['gasolinera en el mapa', 'gasolineras cercanas', 'cargar en el camino', 'gas station on map', 'fuel nearby', 'gas along route'], [L['map-pin'].d[0], pump, hl(9.85, 8.75, 12), hose]);
+  FILL['map-pin-fuel'] = { solid: [0], cut: [1, 2, 3] };
+  PARTS['map-pin-fuel'] = { pin: [0], pump: [1, 2, 3] };
 }
 
 // ── The workshop ──────────────────────────────────────────────────────────────────────────────
@@ -944,8 +1116,18 @@ PARTS['parking-meter'] = { head: [0, 1], post: [2] };
   PARTS['parking-garage'] = { structure: [0, 1, 2, 3], car: [4, 5, 6, 7] };
 }
 add('parking-clock', ['tiempo de estacionamiento', 'tiempo restante', 'estancia máxima', 'parking time limit', 'time left', 'session expiring'], [...L.parking.d], { badge: badge('clock') });
-FILL['parking-clock'] = { solid: [0], cut: [1] };
-PARTS['parking-clock'] = { sign: [0], letter: [1] };
+add('parking-check', ['estacionamiento pagado', 'lugar reservado', 'sesión activa', 'parking paid', 'spot reserved', 'parking confirmed'], [...L.parking.d], { badge: badge('check') });
+for (const name of ['parking-clock', 'parking-check']) {
+  FILL[name] = { solid: [0], cut: [1] };
+  PARTS[name] = { sign: [0], letter: [1] };
+}
+// Parking on the map: lugares' pin with the parking sign's P in its head, at 62 %.
+{
+  const P = scale(L.parking.d[1], 0.62, [13, 12.25], -1, -2);
+  add('map-pin-parking', ['estacionamiento en el mapa', 'estacionamientos cercanos', 'dónde estacionar', 'parking on map', 'parking nearby', 'find parking'], [L['map-pin'].d[0], P]);
+  FILL['map-pin-parking'] = { solid: [0], cut: [1] };
+  PARTS['map-pin-parking'] = { pin: [0], letter: [1] };
+}
 // Parking ticket: the windshield, the wiper arm at rest low across it, rising from its pivot on the
 // bottom edge, and the ticket standing up from under it, its torn edge on top: its sides end on the
 // arm, so its bottom is hidden behind it. With the arm across the slip's middle it read as a
@@ -996,6 +1178,9 @@ PARTS['speed-camera'] = { camera: [0], lens: [1], pole: [2], flash: [3, 4] };
   add('driver-license-check', ['conductor verificado', 'licencia aprobada', 'licencia validada', 'verified driver', 'license approved', 'driver verified'], [card[0], ...wheel, card[3]], { badge: badge('check') });
   FILL['driver-license-check'] = { solid: [0], cut: [1, 2, 3, 4] };
   PARTS['driver-license-check'] = { card: [0], wheel: [1, 2, 3], lines: [4] };
+  add('driver-license-clock', ['licencia por vencer', 'renovar licencia', 'vencimiento de licencia', 'license expiring', 'renew license', 'license expiry'], [card[0], ...wheel, card[3]], { badge: badge('clock') });
+  FILL['driver-license-clock'] = FILL['driver-license-check'];
+  PARTS['driver-license-clock'] = PARTS['driver-license-check'];
 }
 
 // ── The road ──────────────────────────────────────────────────────────────────────────────────
@@ -1179,8 +1364,11 @@ for (const [name, parts] of Object.entries(PARTS)) icons[name].parts = parts;
 
 // ── Motion ────────────────────────────────────────────────────────────────────────────────────
 // A badge moves on its own: the clock turns its hands, an alert rocks
-for (const name of ['ev-charger-clock', 'parking-clock', 'road-clock']) icons[name].motion = { effect: 'spin', parts: ['badge'], origin: BC };
-for (const name of ['steering-wheel-alert', 'engine-alert', 'ev-charger-alert', 'road-alert']) icons[name].motion = { effect: 'wiggle', parts: ['badge'], origin: BC };
+for (const name of ['ev-charger-clock', 'parking-clock', 'road-clock', 'driver-license-clock']) icons[name].motion = { effect: 'spin', parts: ['badge'], origin: BC };
+for (const name of ['steering-wheel-alert', 'engine-alert', 'ev-charger-alert', 'road-alert', 'gearbox-alert', 'gas-station-alert']) icons[name].motion = { effect: 'wiggle', parts: ['badge'], origin: BC };
+// A check or a plus lands with a beat; the padlock rocks from its base, as lugares' map-pin-lock
+for (const name of ['ev-charger-check', 'parking-check', 'car-key-plus']) icons[name].motion = { effect: 'beat', parts: ['badge'], origin: BC };
+icons['steering-wheel-lock'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
 const MOTION = {
   'steering-wheel': { effect: 'wiggle', origin: [12, 12] },
   'steering-wheel-heated': { effect: 'float', parts: ['heat'], vector: [0, -1.25] },
@@ -1217,6 +1405,13 @@ const MOTION = {
   'one-way': { effect: 'slide', parts: ['arrow'], vector: [1.5, 0] },
   'lane-change': { effect: 'slide', parts: ['arrow'], vector: [1, -1] },
   'lane-guidance': { effect: 'slide', vector: [0, -1.5] },
+  'glow-plug': { effect: 'beat', origin: [12, 12] },
+  'side-mirror-heated': { effect: 'float', parts: ['heat'], vector: [0, -1] },
+  'power-window': { effect: 'slide', parts: ['up'], vector: [0, -1.5] },
+  'air-distribution': { effect: 'slide', parts: ['face', 'feet'], vector: [-1.5, 0] },
+  'hill-descent-control': { effect: 'slide', parts: ['arrow'], vector: [0, 1.5] },
+  'map-pin-fuel': { effect: 'bounce', vector: [0, -2] },
+  'map-pin-parking': { effect: 'bounce', vector: [0, -2] },
 };
 for (const [name, motion] of Object.entries(MOTION)) icons[name].motion = motion;
 
@@ -1252,6 +1447,20 @@ icons['cruise-control'].value = { turn: { parts: ['needle'], origin: [12, 12.5],
   // The coolant as two level lines under the thermometer
   icons['coolant-temperature'].small = { d: [hl(14.25, 2.75, 21.25), hl(18.75, 2.75, 21.25)], badge: icons['coolant-temperature'].badge };
 }
+// Drawn on the pixel grid (PX: the pixel centers): the daytime lamp's fan as four rays that fall on
+// rows and diagonals, the glow plug's coil as two tall loops threaded on its lead (it runs through them
+// a pixel above their feet: standing on it, they read as «ΠΠ»), and the pump in the pin as transito's
+// map-pin-bus carries its bus (3 pixels wide, its window line and the hose).
+{
+  const PX = (k) => 0.75 + 1.5 * k;
+  const lamp = snapper([LAMP])(LAMP);
+  const rays = [line([PX(10), PX(4)], [PX(12), PX(2)]), hl(PX(6), PX(10), PX(13)), hl(PX(9), PX(10), PX(13)), line([PX(10), PX(11)], [PX(12), PX(13)])];
+  icons['headlight-daytime'].small = { d: [lamp, ...rays], fill: { solid: [lamp], lines: rays } };
+  icons['glow-plug'].small = { d: [hl(PX(10), PX(1), PX(14)), sq(PX(3), PX(4), 4.5, 10.5, 1.5), sq(PX(9), PX(4), 4.5, 10.5, 1.5)] };
+  const pin = L['map-pin-minus'].small.d[0];
+  const pump = [sq(PX(6), PX(3), 3, 7.5, 0.75, BR), hl(PX(5), PX(6), PX(8)), roundline([[PX(8), PX(7)], [PX(10), PX(7)], [PX(10), PX(4)]], [0, 0.75, 0])];
+  icons['map-pin-fuel'].small = { d: [pin, ...pump], fill: { solid: [pin], cut: pump } };
+}
 
 // ── Mirror and variants ───────────────────────────────────────────────────────────────────────
 // Directions you read: the one-way arrow, the lane change, the turn on the head-up display
@@ -1263,8 +1472,10 @@ const offV = (names, v) => {
   for (const name of names) icons[name].variants = { ...icons[name].variants, ...v };
 };
 // Already round: they don't go in another circle
-offV(['steering-wheel', 'wheel', 'no-entry', 'self-driving', 'ev-connector-type-1', 'ev-connector-type-2', 'roundabout'], { circle: false });
+offV(['steering-wheel', 'wheel', 'no-entry', 'self-driving', 'ev-connector-type-1', 'ev-connector-type-2', 'roundabout', 'ev-connector-chademo'], { circle: false });
 // Lone arrows and the prohibition sign: a slash says nothing
 offV(['lane-guidance', 'lane-change', 'no-entry'], { slash: false });
+// The glow plug's coil is one line: a slash through it says nothing either
+offV(['glow-plug'], { slash: false });
 
 export default { category: 'conduccion', label: 'Conducción y tránsito vial', icons };

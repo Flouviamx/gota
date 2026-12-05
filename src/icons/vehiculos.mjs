@@ -373,6 +373,37 @@ addSide('car-wagon', ['familiar', 'station wagon', 'guayín', 'estate car', 'wag
     extra: [{ d: spare, as: 'solid', name: 'spare' }],
   });
 }
+// The dune buggy: a low open body with its nose sloping down to the front, big tires hanging from
+// its sill and the roll cage over the seats, its brace parallel to the front post (a cage alone over
+// the body read as a car's cabin)
+{
+  const S = 14.25;
+  const body = roundpoly(
+    [
+      [2.5, S],
+      [2.5, 11],
+      [16.5, 11],
+      [21.5, 12.25],
+      [21.5, S],
+    ],
+    [0.75, 0.75, 0, 1, 0.75],
+  );
+  const tires = [6.25, 17.75].map((x) => wheel(x, { r: 3.5, y: 16.75, bot: S }));
+  const cage = roundline(
+    [
+      [5.75, 11],
+      [7.75, 4.75],
+      [13, 4.75],
+      [16.25, 11],
+    ],
+    [0, 1, 1, 0],
+  );
+  const brace = line([9.75, 4.75], [13, 11]);
+  add('dune-buggy', ['buggy', 'arenero', 'paseo en dunas', 'dune buggy', 'beach buggy', 'off-road ride'], [body, ...tires, cage, brace], {
+    fill: { solid: [body, ...tires.map(shut)], wire: [cage, brace] },
+    parts: { body: [0], wheels: [1, 2], cage: [3, 4] },
+  });
+}
 // The classic car: a round fender over each wheel, the running board between them along the sill,
 // the upright cabin rounded at the back of its roof and the long hood between it and the front
 // fender. (With a narrow cabin rising straight off the rear fender, it read as a tractor.)
@@ -454,6 +485,31 @@ addSide('pickup-truck', ['camioneta pickup', 'caja abierta', 'carga', 'pickup tr
   r: [1, 0.75, 0, 1.25, 1.5, 0, 2, 1],
   belt: [10, 17.75],
 });
+// The monster truck: the pickup's cab and bed, shorter, on giant tires (r 4.25) hanging from its
+// sill with their hubs, reaching out past both ends of the body
+{
+  const S = 13;
+  const body = roundpoly(
+    [
+      [3.25, S],
+      [3.25, 9],
+      [10.5, 9],
+      [10.5, 4.5],
+      [14.25, 4.5],
+      [17, 9],
+      [20.75, 9.75],
+      [20.75, S],
+    ],
+    [1, 0.75, 0, 1.25, 1.5, 0, 1.75, 1],
+  );
+  const tires = [6.25, 17.75].map((x) => wheel(x, { r: 4.25, y: 17, bot: S }));
+  const glass = line([10.5, 9], [17, 9]);
+  const hubs = [dot(6.25, 17), dot(17.75, 17)];
+  add('monster-truck', ['monster truck', 'camioneta gigante', 'exhibición', 'monster truck show', 'big wheels', 'off-road fun'], [body, ...tires, glass, ...hubs], {
+    fill: { solid: [body, ...tires.map(shut)], cut: [line([10.5, 9], [15.25, 9]), ...hubs] },
+    parts: { body: [0], wheels: [1, 2, 4, 5], windows: [3] },
+  });
+}
 // The patrol car: the side car with its light bar standing on the flat of the roof and a stripe
 // along its doors, from the tail to the nose. (Two domes on the roof read as a bumpy roof.)
 {
@@ -639,6 +695,10 @@ addCar('car-lock', ['auto cerrado', 'bloquear auto', 'vehículo seguro', 'car lo
   fill: { ...CAR_FILL, cut: [line([6.75, 10.25], [11, 10.25]), ...CAR_FILL.cut.slice(1)] },
 });
 addCar('car-search', ['buscar auto', 'inventario', 'buscador de autos', 'find a car', 'car search', 'inventory'], { badge: badge('search') });
+addCar('car-minus', ['quitar vehículo', 'dar de baja', 'eliminar auto', 'remove vehicle', 'remove car', 'fleet'], { badge: badge('minus') });
+addCar('car-x', ['auto no disponible', 'reserva cancelada', 'sin vehículo', 'car unavailable', 'booking cancelled', 'no car'], { badge: badge('x') });
+addCar('car-heart', ['auto favorito', 'guardar auto', 'me gusta', 'favorite car', 'saved vehicle', 'wishlist'], { badge: badge('heart') });
+addCar('car-gear', ['ajustes del auto', 'preferencias del vehículo', 'configuración', 'car settings', 'vehicle preferences', 'car app'], { badge: badge('gear') });
 
 // ── The side car in situations ──
 /** The side car's strokes, scaled by k and moved by (tx, ty) (and its fill and parts). */
@@ -1163,6 +1223,47 @@ add('truck-electric', ['camión eléctrico', 'reparto sin emisiones', 'flotilla 
     parts: { body: [0], ladder: [1, 2, 3, 4], cab: [5], wheels: [6, 7] },
   });
 }
+// The concrete pump: its turret at the back of the chassis and the boom rising from it, folded
+// forward over the cab and back on itself, 2.85 above its first section (a boom raised from the deck
+// is the crane's)
+{
+  const turret = roundpoly(
+    [
+      [2.5, 14],
+      [2.5, 10.5],
+      [7.5, 10.5],
+      [7.5, 14],
+    ],
+    [0.75, 0.75, 0.75, 0],
+  );
+  const chassis = line([7.5, 14], [14.5, 14]);
+  const boom = `${roundline(
+    [
+      [5, 10.5],
+      [8.75, 4.6],
+      [19.75, 4.6],
+    ],
+    [0, 1, 0],
+  )}A1.425 1.425 0 0 0 19.75 1.75H10.5`;
+  addTruck('concrete-pump-truck', ['bomba de concreto', 'colado', 'pluma de bombeo', 'concrete pump truck', 'concrete pump', 'pour'], [turret, chassis, boom], {
+    fill: { solid: [turret], wire: [chassis, boom] },
+    parts: { turret: [0], chassis: [1], boom: [2] },
+  });
+}
+// The logging truck: two logs on the chassis, 3 short of the cab, each with its end face at the back;
+// the upper one shorter and set forward so the two faces stand 3 apart (closer, their cuts merged in
+// the fill). (Stakes crossing the logs made a grid of #; logs with no end face read as pipes.)
+{
+  const log = (x0, x1, y) => `M${N(x0)} ${N(y - 1.5)}H${N(x1)}A1.5 1.5 0 0 1 ${N(x1)} ${N(y + 1.5)}H${N(x0)}A1.5 1.5 0 0 1 ${N(x0)} ${N(y - 1.5)}Z`;
+  const face = (x0, y) => `M${N(x0)} ${N(y - 1.5)}A1.5 1.5 0 0 1 ${N(x0)} ${N(y + 1.5)}`;
+  const chassis = line([2.5, 14], [14.5, 14]);
+  const logs = [log(3.25, 10, 12.5), log(7.5, 10, 9.5)];
+  const faces = [face(3.25, 12.5), face(7.5, 9.5)];
+  addTruck('logging-truck', ['camión maderero', 'troncos', 'transporte de madera', 'logging truck', 'log truck', 'timber haulage'], [chassis, ...logs, ...faces], {
+    fill: { solid: logs, cut: faces, wire: [chassis] },
+    parts: { chassis: [0], logs: [1, 2, 3, 4] },
+  });
+}
 
 // ── Construction machines ──
 // One track (a rounded slab) and one cab (5 wide, its front window raked at the top) for every
@@ -1344,6 +1445,111 @@ const hang = (x, y, r, bot) => wheel(x, { r, y, bot });
     parts: { base: [0], wheels: [1, 2], boom: [3], basket: [4] },
   });
 }
+// The backhoe loader: the cab over the big rear wheel and the hood ahead of it over the small front
+// one; behind, the digging arm as the excavator's turned back (the boom up from a ledge at the rear,
+// the stick down to its bucket on the ground) and, ahead, the loader's bucket held over the hood on
+// its arm. (Lowered to the ground ahead, the loader's bucket took the front wheel's place.)
+{
+  const S = 17;
+  const body = roundpoly([[7.5, S], [7.5, 11.75], ...cabPts(8.5, 11.75, 5).slice(0, 4), [13.5, 11.75], [19.75, 11.75], [19.75, S]], [0.75, 0.75, 0, ...CAB_R.slice(1, 4), 0, 1, 0.75]);
+  const tires = [hang(10.5, 18.25, 2.5, S), hang(17.85, 18.75, 2, S)];
+  const arm = roundline(
+    [
+      [7.5, 13.25],
+      [3.75, 4.25],
+      [2.75, 17],
+    ],
+    [0, 1, 0],
+  );
+  const scoop = roundpoly(
+    [
+      [1.75, 17],
+      [4.25, 17],
+      [3.75, 20.75],
+      [1.75, 20.75],
+    ],
+    0.5,
+  );
+  const lift = line([13.5, 9], [18.25, 6.75]);
+  const bucket = roundpoly(
+    [
+      [18.25, 4],
+      [21, 5],
+      [22, 8.75],
+      [18.25, 8.75],
+    ],
+    [0.5, 1, 0.5, 0.75],
+  );
+  add('backhoe-loader', ['retroexcavadora', 'mano de chango', 'renta de maquinaria', 'backhoe loader', 'backhoe', 'site work'], [body, ...tires, arm, scoop, lift, bucket], {
+    fill: { solid: [body, ...tires.map(shut), scoop, bucket], wire: [arm, lift] },
+    parts: { body: [0], wheels: [1, 2], arm: [3, 4], loader: [5, 6] },
+  });
+}
+// The telehandler: a low cab between two big tires and, from a pivot on a post at the back, the
+// telescopic boom rising over the cab, 2.85 clear of it, to the fork carriage and its tines
+{
+  const S = 15.75;
+  const body = roundpoly(
+    [
+      [2.5, S],
+      [2.5, 7.5],
+      [5.75, 7.5],
+      [5.75, 11.75],
+      [11, 11.75],
+      [11, 8.5],
+      [14, 8.5],
+      [15.5, 10],
+      [15.5, 11.75],
+      [19.25, 11.75],
+      [19.25, S],
+    ],
+    [0.75, 0.75, 0.75, 0, 0, 0.75, 0.5, 0.5, 0, 0.75, 0.75],
+  );
+  const tires = [hang(5.5, 18.25, 2.75, S), hang(16, 18.25, 2.75, S)];
+  const boom = line([4.25, 7.5], [18.5, 1.75]);
+  const forks = roundline(
+    [
+      [18.5, 1.75],
+      [18.5, 7.5],
+      [22.25, 7.5],
+    ],
+    [0, 0.75, 0],
+  );
+  add('telehandler', ['manipulador telescópico', 'cargador telescópico', 'carga en obra', 'telehandler', 'telescopic handler', 'material lifting'], [body, ...tires, boom, forks], {
+    fill: { solid: [body, ...tires.map(shut)], wire: [boom, forks] },
+    parts: { body: [0], wheels: [1, 2], boom: [3], forks: [4] },
+  });
+}
+// The site dumper: a low chassis on two big tires, the roll bar over the driver at the back and the
+// skip ahead, tipped forward on its pivot at its front foot, 3 clear of the chassis
+{
+  const S = 15.5;
+  const chassis = sq(2.75, 12.5, 17.5, S - 12.5, 0.75);
+  const pivot = [18.25, 9.25];
+  const skip = roundpoly(
+    [
+      [11.5, 3.75],
+      [20.25, 3.75],
+      pivot,
+      [12.25, 9.25],
+    ].map((q) => rot(q, pivot, 15)),
+    [1, 1, 1.25, 0.75],
+  );
+  const tires = [hang(6.5, 18, 2.75, S), hang(16.5, 18, 2.75, S)];
+  const bar = roundline(
+    [
+      [4, 12.5],
+      [4, 5],
+      [8.5, 5],
+      [8.5, 12.5],
+    ],
+    [0, 1, 1, 0],
+  );
+  add('site-dumper', ['dumper', 'motovolquete', 'acarreo en obra', 'site dumper', 'dumper truck', 'skip loader'], [chassis, skip, ...tires, bar], {
+    fill: { solid: [chassis, skip, ...tires.map(shut)], wire: [bar] },
+    parts: { body: [0], bed: [1], wheels: [2, 3], frame: [4] },
+  });
+}
 
 // ── Motorcycles ──
 // The motorcycle from the side, facing right: wheels of r 3.25 (bottom 20) and one body (the tail,
@@ -1481,6 +1687,31 @@ const MW = MOTO.d.slice(0, 2);
   });
   add('motorcycle-dirt', ['moto de cross', 'motocross', 'todoterreno', 'dirt bike', 'motocross bike', 'off-road'], C.d, { fill: C.fill, parts: { ...C.parts, fender: [6] } });
 }
+// With a sidecar: the motorcycle and, in front of it, the sidecar's tub, its back raised behind the
+// passenger and its top falling to a rounded nose; the motorcycle clears around it, so its wheels show
+// at both ends, its tank and handlebar over the nose and its tail behind the back. The back's clearance
+// crosses the tail and the hubs stay 1.25 inside it, so nothing peeks out at any weight. (The sidecar's
+// own wheel under the tub made a row of three bumps; a low tub left the tail's slit a hole that closed,
+// and a low pod level from axle to axle either opened the tail's slit at light only or left the
+// swingarm's end as a crumb at the rear hub.)
+{
+  const tub = roundpoly(
+    [
+      [6.25, 17.5],
+      [6.25, 10.75],
+      [10, 10.75],
+      [15.25, 13],
+      [19, 15.25],
+      [17, 17.5],
+    ],
+    [1.5, 0.75, 1.5, 1, 1.25, 1.25],
+  );
+  add('motorcycle-sidecar', ['moto con sidecar', 'sidecar', 'paseo en sidecar', 'motorcycle sidecar', 'sidecar rig', 'sidecar tour'], MOTO.d, {
+    fill: MOTO.fill,
+    parts: MOTO.parts,
+    badge: own([tub], tub, { solid: [tub] }),
+  });
+}
 
 // ── Small vehicles ──
 // The moped: lugares's scooter wheels (r 2.5), the cowl with the seat over the rear wheel, the
@@ -1518,6 +1749,15 @@ const MW = MOTO.d.slice(0, 2);
   add('moped', ['motoneta', 'scooter', 'renta urbana', 'moped', 'motor scooter', 'step-through'], [...W, cowl, step, fork, bar], {
     fill: { solid: [...W, cowl], wire: [step, fork, bar] },
     parts: { wheels: [0, 1], body: [2, 3], frame: [4], handlebar: [5] },
+  });
+  // Electric: the moped with the bolt standing over its cowl, cut out of it, as motorcycle-electric
+  add('moped-electric', ['motoneta eléctrica', 'scooter eléctrico compartido', 'cero emisiones', 'electric moped', 'e-moped', 'e-scooter sharing'], [...W, cowl, step, fork, bar], {
+    fill: { solid: [...W, cowl], wire: [step, fork, bar] },
+    parts: { wheels: [0, 1], body: [2, 3], frame: [4], handlebar: [5] },
+    badge: (() => {
+      const b = zigBolt(7, 2, 3.25, 8.5);
+      return own([b], trace(b));
+    })(),
   });
 }
 // The quad: a straddle body on two big tires hanging from its sill, the seat raised in the middle,
@@ -1634,6 +1874,23 @@ add('bicycle-electric', ['bicicleta eléctrica', 'pedaleo asistido', 'renta de e
   fill: false,
   parts: { ...bikeParts, bolt: [7] },
 });
+// Locked: the bicycle raised 3.25 with the engine's padlock over its front wheel, as car-lock; the
+// wheel's top arc and the fork stay over the padlock. Its seat tube's top sits 0.25 further back, so
+// the sector the stays close inside the rear wheel stays open at bold under the padlock's mask (as
+// bicycle-kids's 77° stay). (At 0.85 to make room, the bicycle lost its family's size and the padlock
+// still took the wheel.)
+{
+  const S = [8.75, 9];
+  const d = [...BIKE];
+  d[2] = roundpoly([BA, [11.5, 15], BH, S], [0.4, 0.6, 0, 0]);
+  d[4] = line(S, [8.15, 6]);
+  d[5] = line([6.75, 6], [9.75, 6]);
+  add('bicycle-lock', ['bicicleta asegurada', 'candado de bici', 'fin del viaje', 'bike locked', 'secured bike', 'bike share'], d.map((p) => transform(p, 1, 0, -3.25)), {
+    fill: false,
+    parts: bikeParts,
+    badge: badge('lock'),
+  });
+}
 // The road bike: the drop handlebar, forward from the stem and curling down at its end
 add('bicycle-road', ['bicicleta de ruta', 'ciclismo de carretera', 'manubrio de carreras', 'road bike', 'racing bike', 'drop bar'], [...BIKE.slice(0, 6), roundline([BH, [14.25, 4.75], [16.5, 4.75], [17.75, 7.5]], [0, 0.6, 1.25, 0])], { fill: false, parts: bikeParts });
 // The mountain bike: thick tires (each a second rim 0.75 inside, one ring at every weight), the
@@ -1759,6 +2016,40 @@ add('bicycle-road', ['bicicleta de ruta', 'ciclismo de carretera', 'manubrio de 
     parts: { wheels: [0, 1], frame: [2, 3], seat: [4, 5], handlebar: [6], pedals: [7] },
   });
 }
+// The pedicab: the passengers' seat over the rear wheel under its folding hood, and the cyclist's
+// half of a bicycle ahead of it: the tube from the seat to the head, the fork to the front wheel, the
+// saddle on its post and the handlebar
+{
+  const seat = roundpoly(
+    [
+      [2.5, 15.25],
+      [2.5, 11.25],
+      [9.75, 11.25],
+      [9.75, 15.25],
+    ],
+    [0.75, 0, 0.75, 0.75],
+  );
+  const hood = roundline(
+    [
+      [2.5, 11.25],
+      [2.5, 4.5],
+      [9, 4.5],
+    ],
+    [0, 4.5, 0],
+  );
+  const rear = hang(6.25, 17.75, 2.75, 15.25);
+  const front = circ(18.75, 17.75, 2.75);
+  const head = [17, 10.25];
+  const frame = line([9.75, 13.5], head);
+  const fork = line(head, [18.75, 17.75]);
+  const post = line([13, 12.04], [12.6, 8.25]);
+  const saddle = line([11.35, 8.25], [13.85, 8.25]);
+  const bar = roundline([head, [16.75, 6.75], [19.25, 6.75]], [0, 0.6, 0]);
+  add('pedicab', ['bicitaxi', 'ciclotaxi', 'paseo turístico', 'pedicab', 'cycle rickshaw', 'bike taxi'], [seat, hood, rear, front, frame, fork, post, saddle, bar], {
+    fill: { solid: [seat, shut(rear), front], wire: [hood, frame, fork, post, saddle, bar] },
+    parts: { body: [0], hood: [1], wheels: [2, 3], frame: [4, 5], seat: [6, 7], handlebar: [8] },
+  });
+}
 // The handcycle: a low frame between the wheels, the reclined seat's back and the hand crank on its
 // post over the front wheel, at the rider's chest
 {
@@ -1782,6 +2073,26 @@ add('bicycle-road', ['bicicleta de ruta', 'ciclismo de carretera', 'manubrio de 
   add('balance-bike', ['bicicleta de equilibrio', 'sin pedales', 'primera bici', 'balance bike', 'push bike', 'first bike'], [...W, frame, post, saddle, bar], {
     fill: false,
     parts: { wheels: [0, 1], frame: [2], seat: [3, 4], handlebar: [5] },
+  });
+}
+// The penny-farthing: the huge front wheel with bicycle-wheel's hub and spokes, the small one trailing
+// low behind it and the backbone curving from the head over to its hub, 3 clear of the big rim; the
+// fork straight down from the head to the hub as the sixth spoke, and the handlebar ahead of the head.
+// (A bare rim with the fork alone down to its center read as a stopwatch.)
+{
+  const C = [15.25, 14.25];
+  const R = 6.5;
+  const big = circ(...C, R);
+  const small = circ(4.75, 19.25, 1.5);
+  const head = [15.25, 4.75];
+  const spine = `M${pt(head)}C9.75 4.75 4.75 8.5 4.75 19.25`;
+  const hub = circ(...C, 1.5);
+  const fork = line(head, polar(...C, 1.5, -90));
+  const spokes = [-30, 30, 90, 150, 210].map((a) => line(polar(...C, 1.5, a), polar(...C, R, a)));
+  const bar = line(head, [17.75, 4.75]);
+  add('penny-farthing', ['biciclo', 'bicicleta antigua', 'velocípedo', 'penny-farthing', 'high wheeler', 'vintage bicycle'], [big, small, spine, fork, hub, ...spokes, bar], {
+    fill: false,
+    parts: { wheels: [0, 1], frame: [2, 3], hub: [4], spokes: [5, 6, 7, 8, 9], handlebar: [10] },
   });
 }
 // The wheel: the rim around the hub and six spokes between them
@@ -1949,6 +2260,20 @@ add('bicycle-road', ['bicicleta de ruta', 'ciclismo de carretera', 'manubrio de 
     parts: { body: [0], door: [1], wheels: [2], drawbar: [3] },
   });
 }
+// The teardrop camper: the roof falling from its round nose to the tail in one long curve, the
+// signature at its lower front corner over the drawbar, caravan's window (a rounded slot, 3 clear of
+// the roof), one wheel and the drawbar. (A door from the floor read as the letter n; a tall door, as a
+// zero; a round window, as an eye.)
+{
+  const body = 'M17.5 16H4A1 1 0 0 1 3 15C3 9.5 7 4.75 12.25 4.75A5.25 5.25 0 0 1 17.5 10Z';
+  const window = sq(9, 9, 4.5, 3, 1);
+  const tire = hang(7.25, 18.25, 2.5, 16);
+  const bar = line([17.5, 14.25], [21.5, 14.25]);
+  add('trailer-teardrop', ['remolque teardrop', 'mini camper', 'campamento', 'teardrop trailer', 'teardrop camper', 'tiny camper'], [body, window, tire, bar], {
+    fill: { solid: [body, shut(tire)], cut: [window], wire: [bar] },
+    parts: { body: [0], window: [1], wheels: [2], drawbar: [3] },
+  });
+}
 
 // ── Plates ──
 // The license plate: a landscape plate (the signature at its corner), two bolts at the top and a
@@ -1997,6 +2322,9 @@ const MOTION = {
   'car-clock': { effect: 'spin', parts: ['badge'], origin: [17.25, 17.25] },
   'car-lock': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.75] },
   'car-search': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 17.25] },
+  'car-x': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 17.25] },
+  'car-heart': { effect: 'beat', parts: ['badge'], origin: [17.25, 17.25] },
+  'car-gear': { effect: 'spin', parts: ['badge'], origin: [17.25, 17.25] },
   'car-breakdown': { effect: 'float', parts: ['smoke'], vector: [0, -1.5] },
   'car-crash': { effect: 'beat', parts: ['impact'], origin: [20.5, 13.75] },
   'car-damage': { effect: 'wiggle', origin: [12, 19.75] },
@@ -2009,6 +2337,12 @@ const MOTION = {
   'truck-electric': { effect: 'beat', parts: ['badge'], origin: [8.5, 6] },
   'motorcycle-electric': { effect: 'beat', parts: ['badge'], origin: [8.75, 5.5] },
   'bicycle-electric': { effect: 'beat', parts: ['bolt'], origin: [20.85, 5.6] },
+  'moped-electric': { effect: 'beat', parts: ['badge'], origin: [7, 6.25] },
+  'bicycle-lock': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.75] },
+  'backhoe-loader': { effect: 'wiggle', parts: ['arm'], origin: [7.5, 13.25] },
+  telehandler: { effect: 'wiggle', parts: ['boom', 'forks'], origin: [4.25, 7.5] },
+  'site-dumper': { effect: 'wiggle', parts: ['bed'], origin: [18.25, 9.25] },
+  'concrete-pump-truck': { effect: 'wiggle', parts: ['boom'], origin: [5, 10.5] },
   excavator: { effect: 'wiggle', parts: ['arm', 'bucket'], origin: [14, 14] },
   'dump-truck': { effect: 'wiggle', parts: ['bed'], origin: [3, 14] },
   'tow-truck': { effect: 'wiggle', parts: ['boom'], origin: [10.25, 10.5] },
@@ -2032,7 +2366,7 @@ const off = (names, v) => {
 // Already round: no circle around it
 off(['bicycle-wheel'], { circle: false });
 // A slash says nothing over a status badge
-off(['car-plus', 'car-check', 'car-alert', 'car-clock', 'car-lock', 'car-search', 'license-plate-search'], { slash: false });
+off(['car-plus', 'car-check', 'car-alert', 'car-clock', 'car-lock', 'car-search', 'license-plate-search', 'car-minus', 'car-x', 'car-heart', 'car-gear', 'bicycle-lock'], { slash: false });
 
 // ── 16 px (DESIGN.md › 16 px) ─────────────────────────────────────────────────────────────────
 // At 16 px one pixel is 1.5 of the canvas and pixel centers fall on 0.75 + 1.5k: these drawings put
@@ -2051,6 +2385,41 @@ const pl = (...cr) => line(...cr.map(([c, r]) => [px(c), px(r)]));
     fill: Object.fromEntries(Object.entries(icon.fill).map(([k, v]) => [k, v.map(sn)])),
     badge: { d: water, knock: `M0.75 ${px(10)}H23.25V23.25H0.75Z` },
   };
+}
+// The backhoe loader: the cab and the hood on two round tires a pixel apart, the arm a 45° boom and a
+// straight stick down to its bucket, and the loader's bucket on a level arm, a pixel over the hood
+{
+  const body = roundpoly(
+    [
+      [px(5), px(11)],
+      [px(5), px(3)],
+      [px(8), px(3)],
+      [px(8), px(7)],
+      [px(12), px(7)],
+      [px(12), px(11)],
+    ],
+    [0.5, 0.6, 0.6, 0, 0.6, 0.5],
+  );
+  const tires = [circ(px(6), px(12), 1.5), circ(px(10), px(12), 1.5)];
+  const arm = pl([5, 8], [2, 5], [2, 11]);
+  const scoop = sq(px(1), px(11), 3, 3, 0.6);
+  const lift = pl([8, 4], [12, 4]);
+  const bucket = sq(px(12), px(2), 3, 3, 0.6);
+  icons['backhoe-loader'].small = { d: [body, ...tires, arm, scoop, lift, bucket], fill: { solid: [body, ...tires, scoop, bucket], wire: [arm, lift] } };
+}
+// The penny-farthing: the big rim 4 pixels round with its spokes as a cross of pixel rows (six spokes
+// clogged its hub; diagonals blurred), the fork running down from the head through it, the small wheel
+// and the backbone
+{
+  const C = [px(9), px(8)];
+  const head = [px(9), px(2)];
+  const big = circ(...C, 6);
+  const small = circ(px(2), px(11), 1.5);
+  const spine = `M${pt(head)}C8.75 ${N(head[1])} ${N(px(2))} 7.5 ${N(px(2))} ${N(px(11))}`;
+  const fork = pl([9, 2], [9, 12]);
+  const spoke = pl([5, 8], [13, 8]);
+  const bar = pl([9, 2], [11, 2]);
+  icons['penny-farthing'].small = { d: [big, small, spine, fork, spoke, bar] };
 }
 
 export default { category: 'vehiculos', label: 'Vehículos', icons };

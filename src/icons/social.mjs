@@ -464,6 +464,18 @@ const MUTE_B = (() => {
   const x = [line([19.35, 16.05], [21.75, 18.45]), line([21.75, 16.05], [19.35, 18.45])];
   return glyph([body, ...x], `${body}${knockOf(...x)}`, { solid: [body], wire: x });
 })();
+/** The badge's circle drawn clockwise, the way the set's closed shapes (roundpoly, sq) run. */
+const RING_CW = `M${P([BC[0] - 4.25, BC[1]])}A4.25 4.25 0 1 1 ${P([BC[0] + 4.25, BC[1]])}A4.25 4.25 0 1 1 ${P([BC[0] - 4.25, BC[1]])}Z`;
+/**
+ * calendario's flag (calendar-due's pole and notched cloth, 7.5 × 8.5) clearing the badge's circle
+ * as the other corner glyphs do: reported (person-alert). The circle runs the cloth's way round in
+ * the knock; the other way, where they overlap was left uncleared and a speck of the shoulders
+ * showed through the cloth.
+ */
+const FLAG_B = (() => {
+  const { d, knock, fill } = calendario.icons['calendar-due'].badge;
+  return { d, knock: `${RING_CW}${knock}`, fill };
+})();
 /** The people group flat: the two behind stop 3 short of the one in front (no badge of its own), so a corner badge can go on it. */
 const peopleFlat = (k = 1, dx = 0, dy = 0) => {
   const front = personAt(0.84 * k, dx, dy);
@@ -1084,11 +1096,13 @@ const icons = {
   },
   'post-carousel': {
     tags: ['carrusel', 'varias fotos', 'deslizar', 'publicación de fotos', 'carousel post', 'multiple photos', 'swipe'],
-    // The post whose media swipes: the media block, as wide as the post's, moves up to 3 under the
-    // name and the carousel's three page dots sit under it (calendario's day dots, 3.5 apart), 2.85
-    // from the bottom edge. The media between the slivers of the next slides (navegacion's
-    // view-carousel) read as "101", and two stacked squares in the corner as a copy
-    d: [CARD, AVATAR, NAME, sq(6.25, 10.75, 11.5, 4.25, 1.5), dot(8.5, 17.9, 0.3), dot(12, 17.9, 0.3), dot(15.5, 17.9, 0.3)],
+    // The post whose media swipes: the media block moves up to 3 under the name and the carousel's
+    // three page dots sit under it (calendario's day dots, 3.5 apart), 3 from the media and 3 from
+    // the bottom edge. The media is as wide as the header's ink (the avatar to the end of the name):
+    // as wide as the post's, with the dots under it, it went over QA's density. The media between the
+    // slivers of the next slides (navegacion's view-carousel) read as "101", and two stacked squares
+    // in the corner as a copy
+    d: [CARD, AVATAR, NAME, sq(7, 10.75, 10, 4, 1.5), dot(8.5, 17.75, 0.3), dot(12, 17.75, 0.3), dot(15.5, 17.75, 0.3)],
   },
   'story-highlight': {
     tags: ['historias destacadas', 'destacados', 'guardar historia', 'perfil', 'story highlights', 'highlights', 'saved stories'],
@@ -1104,8 +1118,10 @@ const icons = {
   },
   'member-requests': {
     tags: ['solicitudes de unión', 'aprobar miembros', 'pendientes', 'moderar grupo', 'join requests', 'member requests', 'approve members'],
-    // member-list's rows: each request with its avatar and name, approved or declined at its end
-    d: [circ(5.5, 7, 2.25), hl(10.75, 13.25, 7), check(18.75, 7, 5), circ(5.5, 17, 2.25), hl(10.75, 13.25, 17), line([16.75, 15], [20.75, 19]), line([20.75, 15], [16.75, 19])],
+    // The person asking, and the admin's two answers beside them: the check level with the head (its
+    // top on the head's) and the x with the shoulders, each 3 or more clear of the person. As rows of
+    // rings, name lines, a check and an x it read as a checklist (the rings as radio buttons)
+    d: [...personAt(0.8, -3.75), check(19, 8.5, 5), line([17, 15.75], [21, 19.75]), line([21, 15.75], [17, 19.75])],
   },
   'people-globe': {
     tags: ['grupo público', 'comunidad abierta', 'cualquiera puede unirse', 'público', 'public group', 'open community', 'anyone can join'],
@@ -1116,9 +1132,10 @@ const icons = {
   'person-alert': {
     tags: ['cuenta reportada', 'usuario en revisión', 'denunciar usuario', 'cuenta marcada', 'reported account', 'flagged user', 'user under review'],
     // The account itself flagged, beside person-mute and comunicacion's person-block: the person with
-    // the engine's alert
+    // the report's flag (sistema's flag-report, for content) in the corner, calendario's flag at badge
+    // size. With the engine's alert it was ciberseguridad's compromised-account exactly
     d: PERSON_L,
-    badge: badge('alert'),
+    badge: FLAG_B,
   },
   'review-reply': {
     tags: ['responder reseña', 'respuesta del negocio', 'contestar opinión', 'reply to review', 'owner response', 'respond'],
@@ -1212,7 +1229,7 @@ const FILL = {
   'post-carousel': { solid: [0], cut: [1, 2, 3, 4, 5, 6] },
   'story-highlight': { solid: [4], lines: [0, 1, 2, 3] },
   'friend-suggestions': { solid: [0], lines: [1, 2], cut: [3, 4] },
-  'member-requests': { solid: [0, 3], lines: [1, 2, 4, 5, 6] },
+  'member-requests': { solid: [0, 1], lines: [2, 3, 4] },
   'people-globe': { solid: [4, 5], lines: [0, 1, 2, 3] },
   'review-reply': { solid: [0], cut: [1, 2, 3, 4] },
 };
@@ -1339,15 +1356,29 @@ small('mutual-friends', [circ(9.75, 12, 6.75), circ(14.25, 12, 6.75), dot(12, 12
   small('people-globe', d.map(sn), Object.fromEntries(Object.entries(fill).map(([k, v]) => [k, v.map(sn)])), { d: [ring, ...marks], knock: `${RING}${ring}${marks.join('')}`, fill: { solid: [ring], cut: marks } });
 }
 {
-  // The requests on pixel rows: each avatar a ring of three pixels, the name two, a pixel apart, and
-  // the check and the x on the pixel diagonals, as wide as each other (snapped, both marks were gray)
+  // Round 12. The join requests: the shoulders as the engine snaps them and the head a ring of five
+  // pixels on a pixel center, a row higher (snapped where it was, it ran into the shoulders); the
+  // check and the x on the pixel diagonals, the x three pixels across (at four its arms ran into a
+  // box) and the check four, its short arm one pixel, the check level with the head and the x with
+  // the shoulders, a pixel clear of them (snapped, both marks were gray)
+  const { d } = icons['member-requests'];
   const g = (c, r) => [0.75 + 1.5 * c, 0.75 + 1.5 * r];
-  const pl = (...cells) => line(...cells.map(([c, r]) => g(c, r)));
-  const avatars = [circ(...g(3, 4), 1.5), circ(...g(3, 11), 1.5)];
-  const names = [pl([6, 4], [7, 4]), pl([6, 11], [7, 11])];
-  const yes = pl([9, 3], [11, 5], [14, 2]);
-  const no = [pl([9, 9], [13, 13]), pl([13, 9], [9, 13])];
-  small('member-requests', [avatars[0], names[0], yes, avatars[1], names[1], ...no], { solid: avatars, lines: [...names, yes, ...no] });
+  const person = [circ(...g(5, 5), 3), snapper([d[1]])(d[1])];
+  const yes = line(g(11, 5), g(12, 6), g(14, 4));
+  const no = [line(g(11, 10), g(13, 12)), line(g(13, 10), g(11, 12))];
+  small('member-requests', [...person, yes, ...no], { solid: person, lines: [yes, ...no] });
+}
+{
+  // Round 12. The flagged account: the person as the engine snaps it and the flag on the pixel grid,
+  // its pole a column of seven pixels and its cloth six across and five down, the notch two pixels
+  // deep on the pixel diagonals (snapped, the notch closed and the flag read as a P)
+  const { d } = icons['person-alert'];
+  const sn = snapper(d);
+  const g = (c, r) => [0.75 + 1.5 * c, 0.75 + 1.5 * r];
+  const pole = line(g(9, 8), g(9, 14));
+  const cloth = roundpoly([g(9, 8), g(14, 8), g(12, 10), g(14, 12), g(9, 12)], [0, 0.3, 0.3, 0.3, 0]);
+  const person = d.map(sn);
+  small('person-alert', person, { solid: person }, { d: [pole, cloth], knock: `${RING_CW}${cloth}M${P(g(9, 8))}L${P(g(9, 14))}Z`, fill: { solid: [cloth], wire: [pole] } });
 }
 
 // ── Named parts (DESIGN.md › Named parts): what animates, changes level or sits under a badge ──
@@ -1412,7 +1443,7 @@ const PARTS = {
   'post-carousel': { card: [0], author: [1, 2], media: [3], pages: [4, 5, 6] },
   'story-highlight': { ring: [0, 1, 2, 3], star: [4] },
   'friend-suggestions': { card: [0], next: [1, 2], person: [3, 4] },
-  'member-requests': { avatars: [0, 3], names: [1, 4], accept: [2], decline: [5, 6] },
+  'member-requests': { person: [0, 1], accept: [2], decline: [3, 4] },
   'people-globe': { back: [0, 1, 2, 3], front: [4, 5] },
   'review-reply': { card: [0], star: [1], text: [2, 3, 4] },
 };
@@ -1439,7 +1470,7 @@ variants(['trending'], { slash: false });
 
 // ── Mirroring (DESIGN.md › Mirroring): lists and threads that read from the start of the line,
 // arrows and trails that run in the reading direction, charts that grow ──
-for (const name of ['post-thread', 'comment-thread', 'member-list', 'member-list-block', 'forum', 'poll', 'poll-results', 'repost', 'crosspost', 'trending', 'followers', 'member-requests', 'review-reply'])
+for (const name of ['post-thread', 'comment-thread', 'member-list', 'member-list-block', 'forum', 'poll', 'poll-results', 'repost', 'crosspost', 'trending', 'followers', 'review-reply'])
   icons[name].mirror = true;
 
 // ── Motion (DESIGN.md › Motion): each icon's own gesture ──
@@ -1462,7 +1493,8 @@ icons.memories.motion = { effect: 'spin', parts: ['badge'], origin: BC };
 icons.challenge.motion = { effect: 'wiggle', origin: [12, 21.25] };
 icons.fundraiser.motion = { effect: 'beat', parts: ['heart'], origin: [12, 7.5] };
 icons['eye-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
-icons['person-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] };
+// The flag waves from the foot of its pole
+icons['person-alert'].motion = { effect: 'wiggle', parts: ['badge'], origin: [13.75, 21.75] };
 icons['story-highlight'].motion = { effect: 'spin', parts: ['ring'], origin: [12, 12] };
 icons['review-reply'].motion = { effect: 'slide', parts: ['badge'], vector: [-1.5, 0] };
 // The carousel's media swipes to the next photo

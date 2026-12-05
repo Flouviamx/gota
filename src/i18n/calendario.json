@@ -481,5 +481,61 @@
       "es": ["terminar", "guardar registro", "finalizar tarea", "registro de tiempo", "tiempo total", "parar", "horas registradas"],
       "en": ["end", "save entry", "finish task", "time entry", "total time", "log time", "halt"]
     }
+  },
+  "stopwatch-reset": {
+    "label": { "es": "Reiniciar cronómetro", "en": "Reset timer", "pt": "Zerar cronômetro", "fr": "Réinitialiser le chronomètre", "de": "Zeitmessung zurücksetzen", "it": "Azzera cronometro", "ja": "タイマーをリセット", "zh": "重置计时", "ko": "타이머 초기화", "ar": "إعادة ضبط المؤقت" },
+    "keywords": {
+      "es": ["poner en cero", "volver a cero", "empezar de nuevo", "borrar tiempo", "nueva vuelta", "registro de tiempo", "restablecer"],
+      "en": ["back to zero", "zero out", "start over", "clear time", "new lap", "time tracking", "restart timing"]
+    }
+  },
+  "alarm-minus": {
+    "label": { "es": "Eliminar alarma", "en": "Delete alarm", "pt": "Excluir alarme", "fr": "Supprimer l’alarme", "de": "Wecker löschen", "it": "Elimina sveglia", "ja": "アラームを削除", "zh": "删除闹钟", "ko": "알람 삭제", "ar": "حذف المنبّه" },
+    "keywords": {
+      "es": ["quitar alarma", "borrar despertador", "descartar", "lista de alarmas", "quitar recordatorio", "limpiar alarmas", "cancelar alarma"],
+      "en": ["remove alarm", "delete wake-up", "discard", "alarm list", "remove reminder", "clear alarms", "cancel alarm"]
+    }
+  },
+  "alarm-ringing": {
+    "label": { "es": "Alarma sonando", "en": "Alarm ringing", "pt": "Alarme tocando", "fr": "Alarme qui sonne", "de": "Wecker klingelt", "it": "Sveglia che suona", "ja": "アラーム鳴動中", "zh": "闹钟响铃", "ko": "알람 울림", "ar": "المنبّه يرن" },
+    "keywords": {
+      "es": ["despertador", "hora de levantarse", "posponer", "detener alarma", "timbrando", "suena ahora", "despertar"],
+      "en": ["wake up", "alarm going off", "snooze", "dismiss", "ringing now", "buzzing", "morning"]
+    }
+  },
+  "calendar-sort": {
+    "label": { "es": "Ordenar por fecha", "en": "Sort by date", "pt": "Ordenar por data", "fr": "Trier par date", "de": "Nach Datum sortieren", "it": "Ordina per data", "ja": "日付順に並べ替え", "zh": "按日期排序", "ko": "날짜순 정렬", "ar": "الترتيب حسب التاريخ" },
+    "keywords": {
+      "es": ["más reciente primero", "más antiguo primero", "orden cronológico", "fecha de creación", "fecha de modificación", "por día", "lista"],
+      "en": ["newest first", "oldest first", "chronological order", "date created", "date modified", "by day", "list"]
+    }
+  },
+  "clock-sort": {
+    "label": { "es": "Ordenar por hora", "en": "Sort by time", "pt": "Ordenar por horário", "fr": "Trier par heure", "de": "Nach Uhrzeit sortieren", "it": "Ordina per orario", "ja": "時刻順に並べ替え", "zh": "按时间排序", "ko": "시간순 정렬", "ar": "الترتيب حسب الوقت" },
+    "keywords": {
+      "es": ["lo más reciente", "últimos primero", "actividad reciente", "hora de llegada", "cronológico", "recientes", "bandeja"],
+      "en": ["most recent first", "latest first", "recent activity", "arrival time", "chronological", "recent", "inbox"]
+    }
+  },
+  "calendar-poll": {
+    "label": { "es": "Encuesta de horarios", "en": "Scheduling poll", "pt": "Enquete de horários", "fr": "Sondage de disponibilités", "de": "Terminumfrage", "it": "Sondaggio sugli orari", "ja": "日程調整アンケート", "zh": "时间投票", "ko": "일정 투표", "ar": "استطلاع المواعيد" },
+    "keywords": {
+      "es": ["votar fechas", "encontrar horario", "disponibilidad", "doodle", "agendar reunión", "proponer horarios", "coordinar agendas"],
+      "en": ["vote on times", "find a time", "availability", "doodle", "meeting poll", "propose times", "group scheduling"]
+    }
+  },
+  "calendar-weekend": {
+    "label": { "es": "Fin de semana", "en": "Weekend", "pt": "Fim de semana", "fr": "Week-end", "de": "Wochenende", "it": "Fine settimana", "ja": "週末", "zh": "周末", "ko": "주말", "ar": "عطلة نهاية الأسبوع" },
+    "keywords": {
+      "es": ["sábado y domingo", "días de descanso", "días libres", "descanso semanal", "semana laboral", "días no laborables", "calendario laboral"],
+      "en": ["saturday and sunday", "days off", "rest days", "work week", "non-working days", "free days", "work calendar"]
+    }
+  },
+  "shift-open": {
+    "label": { "es": "Turno disponible", "en": "Open shift", "pt": "Turno disponível", "fr": "Poste à pourvoir", "de": "Offene Schicht", "it": "Turno scoperto", "ja": "空きシフト", "zh": "空缺班次", "ko": "미배정 근무", "ar": "وردية متاحة" },
+    "keywords": {
+      "es": ["turno sin asignar", "tomar turno", "cubrir turno", "vacante", "rol de turnos", "horas extra", "quién puede"],
+      "en": ["unassigned shift", "claim shift", "pick up shift", "vacancy", "shift rota", "extra hours", "available shift"]
+    }
   }
 }

@@ -1,0 +1,549 @@
+{
+  "group": "places-home-4",
+  "i18n": {
+    "map-minus": {
+      "label": {
+        "es": "Quitar mapa",
+        "en": "Remove map",
+        "pt": "Remover mapa",
+        "fr": "Retirer la carte",
+        "de": "Karte entfernen",
+        "it": "Rimuovi mappa",
+        "ja": "地図を削除",
+        "zh": "移除地图",
+        "ko": "지도 삭제",
+        "ar": "إزالة الخريطة"
+      },
+      "keywords": {
+        "es": [
+          "borrar mapa",
+          "mapa sin conexión",
+          "zona descargada",
+          "liberar espacio",
+          "quitar de mis mapas",
+          "administrar descargas",
+          "almacenamiento"
+        ],
+        "en": [
+          "delete map",
+          "offline map",
+          "downloaded area",
+          "free up space",
+          "remove from my maps",
+          "manage downloads",
+          "storage"
+        ]
+      }
+    },
+    "map-pin-heart": {
+      "label": {
+        "es": "Lugar guardado",
+        "en": "Saved place",
+        "pt": "Local salvo",
+        "fr": "Lieu enregistré",
+        "de": "Gespeicherter Ort",
+        "it": "Luogo salvato",
+        "ja": "保存した場所",
+        "zh": "收藏的地点",
+        "ko": "저장한 장소",
+        "ar": "مكان محفوظ"
+      },
+      "keywords": {
+        "es": [
+          "favoritos",
+          "lista de deseos",
+          "me gusta",
+          "quiero ir",
+          "lugares por visitar",
+          "mis lugares",
+          "planear viaje"
+        ],
+        "en": [
+          "favorites",
+          "wishlist",
+          "want to go",
+          "places to visit",
+          "bookmark",
+          "my places",
+          "trip planning"
+        ]
+      }
+    },
+    "route-x": {
+      "label": {
+        "es": "Ruta no disponible",
+        "en": "Route unavailable",
+        "pt": "Rota indisponível",
+        "fr": "Itinéraire indisponible",
+        "de": "Route nicht verfügbar",
+        "it": "Percorso non disponibile",
+        "ja": "ルート利用不可",
+        "zh": "无可用路线",
+        "ko": "경로 없음",
+        "ar": "المسار غير متاح"
+      },
+      "keywords": {
+        "es": [
+          "no se encontró ruta",
+          "viaje cancelado",
+          "cancelar recorrido",
+          "camino cerrado",
+          "destino inaccesible",
+          "error de navegación",
+          "sin conexión entre puntos"
+        ],
+        "en": [
+          "no route found",
+          "trip canceled",
+          "cancel route",
+          "road closed",
+          "unreachable destination",
+          "navigation error",
+          "no path"
+        ]
+      }
+    },
+    "hovercraft": {
+      "label": {
+        "es": "Aerodeslizador",
+        "en": "Hovercraft",
+        "pt": "Hovercraft",
+        "fr": "Aéroglisseur",
+        "de": "Luftkissenboot",
+        "it": "Hovercraft",
+        "ja": "ホバークラフト",
+        "zh": "气垫船",
+        "ko": "호버크라프트",
+        "ar": "مركبة حوّامة"
+      },
+      "keywords": {
+        "es": [
+          "hovercraft",
+          "colchón de aire",
+          "vehículo anfibio",
+          "cruce rápido",
+          "transporte de pasajeros",
+          "rescate en hielo",
+          "paseo turístico"
+        ],
+        "en": [
+          "air-cushion vehicle",
+          "hover ferry",
+          "amphibious craft",
+          "fast crossing",
+          "passenger service",
+          "ice rescue",
+          "hover tour"
+        ]
+      }
+    },
+    "paddle-steamer": {
+      "label": {
+        "es": "Barco de vapor",
+        "en": "Paddle steamer",
+        "pt": "Barco a vapor",
+        "fr": "Bateau à aubes",
+        "de": "Raddampfer",
+        "it": "Battello a vapore",
+        "ja": "外輪船",
+        "zh": "明轮船",
+        "ko": "외륜 증기선",
+        "ar": "باخرة بعجلة مجدافية"
+      },
+      "keywords": {
+        "es": [
+          "vapor de ruedas",
+          "rueda de paletas",
+          "barco fluvial",
+          "crucero por el río",
+          "paseo turístico",
+          "barco antiguo",
+          "chimeneas"
+        ],
+        "en": [
+          "paddle wheeler",
+          "riverboat",
+          "sternwheeler",
+          "steamboat",
+          "river cruise",
+          "heritage boat",
+          "sightseeing cruise"
+        ]
+      }
+    },
+    "inflatable-boat": {
+      "label": {
+        "es": "Lancha inflable",
+        "en": "Inflatable boat",
+        "pt": "Bote inflável",
+        "fr": "Bateau pneumatique",
+        "de": "Schlauchboot",
+        "it": "Gommone",
+        "ja": "ゴムボート",
+        "zh": "充气艇",
+        "ko": "고무보트",
+        "ar": "قارب مطاطي"
+      },
+      "keywords": {
+        "es": [
+          "lancha neumática",
+          "semirrígida",
+          "bote auxiliar",
+          "traslado a tierra",
+          "tour en lancha",
+          "avistamiento de ballenas",
+          "rescate"
+        ],
+        "en": [
+          "RIB",
+          "rigid inflatable",
+          "dinghy",
+          "tender",
+          "shore transfer",
+          "boat tour",
+          "whale watching"
+        ]
+      }
+    },
+    "airboat": {
+      "label": {
+        "es": "Hidrodeslizador",
+        "en": "Airboat",
+        "pt": "Aerobarco",
+        "fr": "Hydroglisseur",
+        "de": "Propellerboot",
+        "it": "Idroscivolante",
+        "ja": "エアボート",
+        "zh": "风扇船",
+        "ko": "에어보트",
+        "ar": "قارب هوائي"
+      },
+      "keywords": {
+        "es": [
+          "aerobote",
+          "airboat",
+          "paseo por el pantano",
+          "manglar",
+          "humedal",
+          "cocodrilos",
+          "tour de naturaleza"
+        ],
+        "en": [
+          "fan boat",
+          "swamp boat",
+          "swamp tour",
+          "wetland tour",
+          "bayou",
+          "alligator spotting",
+          "eco tour"
+        ]
+      }
+    },
+    "hydrofoil": {
+      "label": {
+        "es": "Hidroala",
+        "en": "Hydrofoil",
+        "pt": "Hidrofólio",
+        "fr": "Hydroptère",
+        "de": "Tragflügelboot",
+        "it": "Aliscafo",
+        "ja": "水中翼船",
+        "zh": "水翼船",
+        "ko": "수중익선",
+        "ar": "زورق بأجنحة مائية"
+      },
+      "keywords": {
+        "es": [
+          "hidrofoil",
+          "aliscafo",
+          "ferry rápido",
+          "alta velocidad",
+          "cruce a la isla",
+          "transporte de pasajeros",
+          "aletas sumergidas"
+        ],
+        "en": [
+          "foil ferry",
+          "fast ferry",
+          "jetfoil",
+          "high-speed crossing",
+          "island hop",
+          "passenger service",
+          "foiling"
+        ]
+      }
+    },
+    "map-pin-anchor": {
+      "label": {
+        "es": "Puerto en el mapa",
+        "en": "Harbor on map",
+        "pt": "Porto no mapa",
+        "fr": "Port sur la carte",
+        "de": "Hafen auf der Karte",
+        "it": "Porto sulla mappa",
+        "ja": "地図上の港",
+        "zh": "地图上的港口",
+        "ko": "지도 위 항구",
+        "ar": "ميناء على الخريطة"
+      },
+      "keywords": {
+        "es": [
+          "fondeadero",
+          "zona de anclaje",
+          "amarre",
+          "marina cercana",
+          "dónde atracar",
+          "carta náutica",
+          "ubicación"
+        ],
+        "en": [
+          "anchorage",
+          "mooring spot",
+          "nearby marina",
+          "port location",
+          "where to dock",
+          "nautical chart",
+          "pin"
+        ]
+      }
+    },
+    "drive-through": {
+      "label": {
+        "es": "Drive-thru",
+        "en": "Drive-thru",
+        "pt": "Drive-thru",
+        "fr": "Service au volant",
+        "de": "Drive-in-Schalter",
+        "it": "Drive-through",
+        "ja": "ドライブスルー",
+        "zh": "免下车取餐",
+        "ko": "드라이브 스루",
+        "ar": "خدمة السيارات"
+      },
+      "keywords": {
+        "es": [
+          "autoservicio",
+          "pedir desde el auto",
+          "ventanilla de entrega",
+          "sin bajarte del auto",
+          "comida rápida",
+          "carril para autos",
+          "modo de entrega"
+        ],
+        "en": [
+          "drive-through",
+          "order from the car",
+          "pickup window",
+          "fast food",
+          "car lane",
+          "pickup mode",
+          "quick service"
+        ]
+      }
+    },
+    "pizza-box": {
+      "label": {
+        "es": "Caja de pizza",
+        "en": "Pizza box",
+        "pt": "Caixa de pizza",
+        "fr": "Boîte à pizza",
+        "de": "Pizzakarton",
+        "it": "Cartone della pizza",
+        "ja": "ピザの箱",
+        "zh": "披萨盒",
+        "ko": "피자 박스",
+        "ar": "علبة بيتزا"
+      },
+      "keywords": {
+        "es": [
+          "pizza a domicilio",
+          "pizzería",
+          "pedir pizza",
+          "para llevar",
+          "repartidor",
+          "pizza familiar",
+          "reunión con amigos"
+        ],
+        "en": [
+          "pizza delivery",
+          "pizzeria",
+          "order pizza",
+          "takeaway",
+          "delivery driver",
+          "large pizza",
+          "pizza night"
+        ]
+      }
+    },
+    "bread-basket": {
+      "label": {
+        "es": "Canasta de pan",
+        "en": "Bread basket",
+        "pt": "Cesta de pães",
+        "fr": "Corbeille à pain",
+        "de": "Brotkorb",
+        "it": "Cestino del pane",
+        "ja": "パンかご",
+        "zh": "面包篮",
+        "ko": "빵 바구니",
+        "ar": "سلة الخبز"
+      },
+      "keywords": {
+        "es": [
+          "panera",
+          "pan de cortesía",
+          "servicio de pan",
+          "bolillos",
+          "baguette",
+          "pan dulce",
+          "entrada"
+        ],
+        "en": [
+          "complimentary bread",
+          "bread service",
+          "dinner rolls",
+          "baguette",
+          "table bread",
+          "starter",
+          "breakfast pastries"
+        ]
+      }
+    },
+    "map-pin-utensils": {
+      "label": {
+        "es": "Ubicación del restaurante",
+        "en": "Restaurant location",
+        "pt": "Local do restaurante",
+        "fr": "Emplacement du restaurant",
+        "de": "Restaurant-Standort",
+        "it": "Posizione del ristorante",
+        "ja": "レストランの場所",
+        "zh": "餐厅位置",
+        "ko": "식당 위치",
+        "ar": "موقع المطعم"
+      },
+      "keywords": {
+        "es": [
+          "restaurantes cercanos",
+          "dónde comer",
+          "cerca de mí",
+          "mapa",
+          "cómo llegar",
+          "sucursal",
+          "comida cerca"
+        ],
+        "en": [
+          "restaurants nearby",
+          "places to eat",
+          "near me",
+          "map",
+          "directions",
+          "branch locator",
+          "food near me"
+        ]
+      }
+    },
+    "takeout-bag-clock": {
+      "label": {
+        "es": "Pedido programado",
+        "en": "Scheduled order",
+        "pt": "Pedido agendado",
+        "fr": "Commande programmée",
+        "de": "Geplante Bestellung",
+        "it": "Ordine programmato",
+        "ja": "時間指定の注文",
+        "zh": "预约取餐",
+        "ko": "예약 주문",
+        "ar": "طلب مجدول"
+      },
+      "keywords": {
+        "es": [
+          "pedir por adelantado",
+          "hora de recogida",
+          "programar pedido",
+          "recoger más tarde",
+          "pedido anticipado",
+          "horario de entrega",
+          "para llevar"
+        ],
+        "en": [
+          "order ahead",
+          "pickup time",
+          "schedule for later",
+          "pick up later",
+          "preorder",
+          "time slot",
+          "advance order"
+        ]
+      }
+    },
+    "reservation-x": {
+      "label": {
+        "es": "Reservación cancelada",
+        "en": "Canceled reservation",
+        "pt": "Reserva cancelada",
+        "fr": "Réservation annulée",
+        "de": "Reservierung storniert",
+        "it": "Prenotazione annullata",
+        "ja": "予約キャンセル",
+        "zh": "预订已取消",
+        "ko": "예약 취소",
+        "ar": "حجز ملغى"
+      },
+      "keywords": {
+        "es": [
+          "cancelar reservación",
+          "no llegó",
+          "no se presentó",
+          "mesa liberada",
+          "cancelación",
+          "cargo por cancelación",
+          "anular"
+        ],
+        "en": [
+          "cancel booking",
+          "no-show",
+          "did not show up",
+          "table released",
+          "cancellation",
+          "cancellation fee",
+          "late cancel"
+        ]
+      }
+    },
+    "map-pin-coffee": {
+      "label": {
+        "es": "Ubicación de la cafetería",
+        "en": "Café location",
+        "pt": "Local da cafeteria",
+        "fr": "Emplacement du café",
+        "de": "Café-Standort",
+        "it": "Posizione della caffetteria",
+        "ja": "カフェの場所",
+        "zh": "咖啡馆位置",
+        "ko": "카페 위치",
+        "ar": "موقع المقهى"
+      },
+      "keywords": {
+        "es": [
+          "cafeterías cercanas",
+          "café cerca de mí",
+          "buscar sucursal",
+          "mapa",
+          "dónde tomar café",
+          "localizador de tiendas",
+          "cómo llegar"
+        ],
+        "en": [
+          "coffee near me",
+          "nearby cafés",
+          "coffee shop",
+          "store locator",
+          "map",
+          "find a branch",
+          "directions"
+        ]
+      }
+    }
+  }
+}

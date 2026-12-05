@@ -1,0 +1,549 @@
+{
+  "group": "places-home-6",
+  "i18n": {
+    "campfire-cooking": {
+      "label": {
+        "es": "Cocinar en la fogata",
+        "en": "Campfire cooking",
+        "pt": "Cozinhar na fogueira",
+        "fr": "Cuisine au feu de camp",
+        "de": "Kochen am Lagerfeuer",
+        "it": "Cucina sul fuoco",
+        "ja": "焚き火料理",
+        "zh": "篝火烹饪",
+        "ko": "모닥불 요리",
+        "ar": "الطبخ على نار المخيم"
+      },
+      "keywords": {
+        "es": [
+          "olla",
+          "trípode",
+          "cocina al aire libre",
+          "comida de campamento",
+          "leña",
+          "guiso",
+          "fuego abierto"
+        ],
+        "en": [
+          "cooking pot",
+          "tripod",
+          "outdoor cooking",
+          "camp meal",
+          "dutch oven",
+          "open fire",
+          "bushcraft"
+        ]
+      }
+    },
+    "map-pin-fish": {
+      "label": {
+        "es": "Lugar de pesca",
+        "en": "Fishing spot",
+        "pt": "Ponto de pesca",
+        "fr": "Coin de pêche",
+        "de": "Angelplatz",
+        "it": "Posto di pesca",
+        "ja": "釣りスポット",
+        "zh": "钓点",
+        "ko": "낚시 포인트",
+        "ar": "موقع صيد السمك"
+      },
+      "keywords": {
+        "es": [
+          "mapa de pesca",
+          "dónde pescar",
+          "pescar cerca de mí",
+          "pin",
+          "ubicación",
+          "presa",
+          "río"
+        ],
+        "en": [
+          "fishing map",
+          "where to fish",
+          "fishing near me",
+          "map pin",
+          "fishing hotspot",
+          "lake",
+          "river"
+        ]
+      }
+    },
+    "tipi": {
+      "label": {
+        "es": "Tipi",
+        "en": "Tipi",
+        "pt": "Tenda tipi",
+        "fr": "Tipi",
+        "de": "Tipi",
+        "it": "Tepee",
+        "ja": "ティピーテント",
+        "zh": "圆锥帐篷",
+        "ko": "티피 텐트",
+        "ar": "خيمة مخروطية"
+      },
+      "keywords": {
+        "es": [
+          "tepee",
+          "glamping",
+          "tienda cónica",
+          "hospedaje rústico",
+          "estancia única",
+          "tipo de alojamiento",
+          "campamento"
+        ],
+        "en": [
+          "teepee",
+          "tepee",
+          "glamping",
+          "cone tent",
+          "unique stay",
+          "accommodation type",
+          "campsite"
+        ]
+      }
+    },
+    "juicer": {
+      "label": {
+        "es": "Extractor de jugos",
+        "en": "Juicer",
+        "pt": "Extrator de suco",
+        "fr": "Extracteur de jus",
+        "de": "Entsafter",
+        "it": "Estrattore di succo",
+        "ja": "ジューサー",
+        "zh": "榨汁机",
+        "ko": "착즙기",
+        "ar": "عصارة كهربائية"
+      },
+      "keywords": {
+        "es": [
+          "jugo verde",
+          "prensado en frío",
+          "extracción lenta",
+          "jugo natural",
+          "jugos detox",
+          "frutas y verduras",
+          "pequeño electrodoméstico"
+        ],
+        "en": [
+          "juice extractor",
+          "cold-press",
+          "slow juicer",
+          "green juice",
+          "fresh juice",
+          "juice cleanse",
+          "small appliance"
+        ]
+      }
+    },
+    "waffle-maker": {
+      "label": {
+        "es": "Wafflera",
+        "en": "Waffle maker",
+        "pt": "Máquina de waffle",
+        "fr": "Gaufrier",
+        "de": "Waffeleisen",
+        "it": "Piastra per waffle",
+        "ja": "ワッフルメーカー",
+        "zh": "华夫饼机",
+        "ko": "와플 메이커",
+        "ar": "صانعة الوافل"
+      },
+      "keywords": {
+        "es": [
+          "plancha para waffles",
+          "gofrera",
+          "desayuno",
+          "brunch",
+          "postres",
+          "cocina",
+          "pequeño electrodoméstico"
+        ],
+        "en": [
+          "waffle iron",
+          "Belgian waffle",
+          "breakfast",
+          "brunch",
+          "dessert",
+          "countertop",
+          "small appliance"
+        ]
+      }
+    },
+    "patio-heater": {
+      "label": {
+        "es": "Calentador de terraza",
+        "en": "Patio heater",
+        "pt": "Aquecedor externo",
+        "fr": "Chauffage de terrasse",
+        "de": "Heizpilz",
+        "it": "Fungo riscaldante",
+        "ja": "屋外ヒーター",
+        "zh": "户外取暖器",
+        "ko": "파라솔 히터",
+        "ar": "مدفأة خارجية"
+      },
+      "keywords": {
+        "es": [
+          "calentador tipo hongo",
+          "calefacción exterior",
+          "patio",
+          "jardín",
+          "mesas afuera",
+          "restaurante",
+          "gas LP"
+        ],
+        "en": [
+          "outdoor heater",
+          "mushroom heater",
+          "heated terrace",
+          "outdoor seating",
+          "garden",
+          "restaurant",
+          "propane"
+        ]
+      }
+    },
+    "house-arrow-left": {
+      "label": {
+        "es": "Llegar a casa",
+        "en": "Arrive home",
+        "pt": "Chegar em casa",
+        "fr": "Arrivée à la maison",
+        "de": "Nach Hause kommen",
+        "it": "Arrivo a casa",
+        "ja": "帰宅",
+        "zh": "到家",
+        "ko": "귀가",
+        "ar": "الوصول إلى المنزل"
+      },
+      "keywords": {
+        "es": [
+          "modo en casa",
+          "presencia detectada",
+          "ya llegué",
+          "automatización",
+          "geocerca",
+          "hogar inteligente",
+          "check-in"
+        ],
+        "en": [
+          "home mode",
+          "presence detected",
+          "coming home",
+          "automation",
+          "geofence",
+          "smart home",
+          "check-in"
+        ]
+      }
+    },
+    "house-arrow-right": {
+      "label": {
+        "es": "Salir de casa",
+        "en": "Leave home",
+        "pt": "Sair de casa",
+        "fr": "Départ de la maison",
+        "de": "Haus verlassen",
+        "it": "Uscita di casa",
+        "ja": "外出",
+        "zh": "离家",
+        "ko": "외출",
+        "ar": "مغادرة المنزل"
+      },
+      "keywords": {
+        "es": [
+          "modo ausente",
+          "fuera de casa",
+          "todos salieron",
+          "automatización",
+          "geocerca",
+          "apagar todo",
+          "check-out"
+        ],
+        "en": [
+          "away mode",
+          "everyone left",
+          "nobody home",
+          "automation",
+          "geofence",
+          "turn everything off",
+          "check-out"
+        ]
+      }
+    },
+    "house-humidity": {
+      "label": {
+        "es": "Humedad interior",
+        "en": "Indoor humidity",
+        "pt": "Umidade interna",
+        "fr": "Humidité intérieure",
+        "de": "Raumluftfeuchtigkeit",
+        "it": "Umidità interna",
+        "ja": "室内湿度",
+        "zh": "室内湿度",
+        "ko": "실내 습도",
+        "ar": "الرطوبة الداخلية"
+      },
+      "keywords": {
+        "es": [
+          "casa",
+          "porcentaje de humedad",
+          "sensor de humedad",
+          "termostato",
+          "hogar inteligente",
+          "aire seco",
+          "moho"
+        ],
+        "en": [
+          "home",
+          "humidity percentage",
+          "humidity sensor",
+          "thermostat",
+          "smart home",
+          "dry air",
+          "mold"
+        ]
+      }
+    },
+    "dragon-fruit": {
+      "label": {
+        "es": "Pitahaya",
+        "en": "Dragon fruit",
+        "pt": "Pitaia",
+        "fr": "Fruit du dragon",
+        "de": "Drachenfrucht",
+        "it": "Frutto del drago",
+        "ja": "ドラゴンフルーツ",
+        "zh": "火龙果",
+        "ko": "용과",
+        "ar": "فاكهة التنين"
+      },
+      "keywords": {
+        "es": [
+          "pitaya",
+          "fruta del dragón",
+          "fruta tropical",
+          "smoothie bowl",
+          "fruta exótica",
+          "agua fresca",
+          "superalimento"
+        ],
+        "en": [
+          "pitaya",
+          "pitahaya",
+          "tropical fruit",
+          "smoothie bowl",
+          "exotic fruit",
+          "superfood",
+          "cactus fruit"
+        ]
+      }
+    },
+    "pistachio": {
+      "label": {
+        "es": "Pistache",
+        "en": "Pistachio",
+        "pt": "Pistache",
+        "fr": "Pistache",
+        "de": "Pistazie",
+        "it": "Pistacchio",
+        "ja": "ピスタチオ",
+        "zh": "开心果",
+        "ko": "피스타치오",
+        "ar": "فستق حلبي"
+      },
+      "keywords": {
+        "es": [
+          "pistacho",
+          "frutos secos",
+          "nueces",
+          "botana",
+          "alérgeno",
+          "helado",
+          "repostería"
+        ],
+        "en": [
+          "tree nut",
+          "nuts",
+          "snack",
+          "allergen",
+          "gelato",
+          "baking",
+          "baklava"
+        ]
+      }
+    },
+    "tomatillo": {
+      "label": {
+        "es": "Tomate verde",
+        "en": "Tomatillo",
+        "pt": "Tomatillo",
+        "fr": "Tomatille",
+        "de": "Tomatillo",
+        "it": "Tomatillo",
+        "ja": "トマティーヨ",
+        "zh": "墨西哥酸浆",
+        "ko": "토마티요",
+        "ar": "توماتيلو"
+      },
+      "keywords": {
+        "es": [
+          "tomatillo",
+          "tomate de cáscara",
+          "miltomate",
+          "salsa verde",
+          "cocina mexicana",
+          "chilaquiles verdes",
+          "enchiladas"
+        ],
+        "en": [
+          "husk tomato",
+          "salsa verde",
+          "green salsa",
+          "Mexican cooking",
+          "physalis",
+          "enchiladas",
+          "tomate verde"
+        ]
+      }
+    },
+    "lupin": {
+      "label": {
+        "es": "Altramuz",
+        "en": "Lupin",
+        "pt": "Tremoço",
+        "fr": "Lupin",
+        "de": "Lupine",
+        "it": "Lupino",
+        "ja": "ルピナス",
+        "zh": "羽扇豆",
+        "ko": "루핀",
+        "ar": "حبوب الترمس"
+      },
+      "keywords": {
+        "es": [
+          "lupino",
+          "chocho",
+          "alérgeno",
+          "alergia alimentaria",
+          "legumbre",
+          "harina sin gluten",
+          "14 alérgenos"
+        ],
+        "en": [
+          "lupine",
+          "lupini beans",
+          "allergen",
+          "food allergy",
+          "legume",
+          "gluten-free flour",
+          "14 allergens"
+        ]
+      }
+    },
+    "kohlrabi": {
+      "label": {
+        "es": "Colinabo",
+        "en": "Kohlrabi",
+        "pt": "Couve-rábano",
+        "fr": "Chou-rave",
+        "de": "Kohlrabi",
+        "it": "Cavolo rapa",
+        "ja": "コールラビ",
+        "zh": "球茎甘蓝",
+        "ko": "콜라비",
+        "ar": "كرنب أبو ركبة"
+      },
+      "keywords": {
+        "es": [
+          "kohlrabi",
+          "col rábano",
+          "verdura",
+          "hortaliza",
+          "caja de verduras",
+          "ensalada",
+          "cocina asiática"
+        ],
+        "en": [
+          "German turnip",
+          "cabbage turnip",
+          "vegetable",
+          "veg box",
+          "slaw",
+          "stir-fry",
+          "brassica"
+        ]
+      }
+    },
+    "fennel": {
+      "label": {
+        "es": "Hinojo",
+        "en": "Fennel",
+        "pt": "Erva-doce",
+        "fr": "Fenouil",
+        "de": "Fenchel",
+        "it": "Finocchio",
+        "ja": "フェンネル",
+        "zh": "球茎茴香",
+        "ko": "펜넬",
+        "ar": "شمر"
+      },
+      "keywords": {
+        "es": [
+          "anís",
+          "bulbo",
+          "verdura",
+          "hortaliza",
+          "ensalada",
+          "cocina mediterránea",
+          "finocchio"
+        ],
+        "en": [
+          "anise",
+          "finocchio",
+          "bulb",
+          "vegetable",
+          "salad",
+          "Mediterranean",
+          "fronds"
+        ]
+      }
+    },
+    "stairwell": {
+      "label": {
+        "es": "Acceso a escaleras",
+        "en": "Stairwell",
+        "pt": "Acesso à escada",
+        "fr": "Accès à l’escalier",
+        "de": "Treppenhaus",
+        "it": "Accesso alle scale",
+        "ja": "階段室",
+        "zh": "楼梯间",
+        "ko": "계단실",
+        "ar": "بيت الدرج"
+      },
+      "keywords": {
+        "es": [
+          "escalera de emergencia",
+          "salida",
+          "señalética",
+          "puerta",
+          "no usar el elevador",
+          "evacuación",
+          "cambio de piso"
+        ],
+        "en": [
+          "stair access",
+          "fire stairs",
+          "exit",
+          "wayfinding",
+          "door",
+          "use the stairs",
+          "evacuation"
+        ]
+      }
+    }
+  }
+}

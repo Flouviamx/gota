@@ -851,6 +851,8 @@ add('room-plus', ['agregar habitación', 'nuevo cuarto', 'ambientes', 'casa inte
 const SILL = hl(18.25, 3, 21);
 const FRAME = roundline([[4.75, 18.25], [4.75, 3.25], [19.25, 3.25], [19.25, 18.25]], [0, 2.5, 2.5, 0]);
 add('windowpane', ['ventana', 'luz natural', 'cristal', 'instalación de ventanas', 'window', 'windowpane'], [FRAME, SILL, vl(12, 3.25, 18.25), hl(10.75, 4.75, 19.25)]);
+// The windowpane with the engine's alert: a window left open, as security and heating apps flag it
+add('windowpane-alert', ['ventana abierta', 'alerta de ventana', 'sensor de ventana', 'calefacción', 'window alert', 'window left open', 'open window detection'], [FRAME, SILL, vl(12, 3.25, 18.25), hl(10.75, 4.75, 19.25)], { badge: badge('alert') });
 // Casement: one sash swung outward on its hinges, its free edge nearer and taller.
 add('casement-window', ['ventana abatible', 'ventana abierta', 'ventilación', 'abatible', 'casement window', 'open window'], [
   roundline([[3.25, 18.25], [3.25, 3.25], [14.75, 3.25], [14.75, 18.25]], [0, 2.25, 2.25, 0]),
@@ -1414,6 +1416,7 @@ for (const name of ['deck-chair', 'pergola', 'room-plus']) icons[name].fill = fa
 {
   const w = icons.windowpane.d;
   icons.windowpane.fill = { solid: [shut(w[0])], cut: [w[2], w[3]], wire: [w[1]] };
+  icons['windowpane-alert'].fill = icons.windowpane.fill;
   const b = icons['broken-window'].d;
   icons['broken-window'].fill = { solid: [shut(b[0])], cut: [b[2], b[3], b[4]], wire: [b[1]] };
   const c = icons['casement-window'].d;
@@ -1542,6 +1545,7 @@ const PARTS = {
   'coat-hooks': { rail: [0], hooks: [1, 2, 3], bag: [4, 5] },
   doormat: { door: [0] },
   'garage-open': { roof: [0], walls: [1], door: [2, 3] },
+  'windowpane-alert': { frame: [0], sill: [1], panes: [2, 3] },
   'room-plus': { walls: [0], door: [1], swing: [2] },
   'casement-window': { frame: [0, 2], sill: [1], sash: [3] },
   'door-sliding': { panel: [0], floor: [1] },
@@ -1584,6 +1588,8 @@ const MOTION = {
   'barn-door': { effect: 'slide', parts: ['rollers', 'door'], vector: [-1.5, 0] },
   'casement-window': { effect: 'wiggle', parts: ['sash'], origin: [14.75, 11] },
   'door-handle': { effect: 'wiggle', parts: ['badge'], origin: [12, 9.5] },
+  // The alert rocks on its base
+  'windowpane-alert': { effect: 'wiggle', parts: ['badge'], origin: [17.25, 21.5] },
   // Water falls; smoke and steam rise; the flood's wave moves
   'roof-leak': { effect: 'slide', parts: ['drop'], vector: [0, 1.5] },
   'rain-gutter': { effect: 'slide', parts: ['drop'], vector: [0, 1.5] },

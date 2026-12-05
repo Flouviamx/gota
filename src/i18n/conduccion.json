@@ -817,5 +817,131 @@
       "es": ["rebasar", "adelantar", "maniobra", "poner direccional", "carril izquierdo", "incorporarse", "navegación"],
       "en": ["overtake", "pass", "switch lanes", "maneuver", "signal", "merge", "navigation"]
     }
+  },
+  "steering-wheel-lock": {
+    "label": { "es": "Bloqueo del volante", "en": "Steering lock", "pt": "Trava do volante", "fr": "Antivol de direction", "de": "Lenkradschloss", "it": "Bloccasterzo", "ja": "ハンドルロック", "zh": "方向盘锁", "ko": "핸들 잠금", "ar": "قفل عجلة القيادة" },
+    "keywords": {
+      "es": ["antirrobo", "volante trabado", "no gira el volante", "inmovilizador", "robo de autos", "bastón para volante", "seguridad del auto"],
+      "en": ["anti-theft", "locked steering", "wheel won't turn", "immobilizer", "car theft", "steering wheel club", "steering column lock"]
+    }
+  },
+  "gearbox-alert": {
+    "label": { "es": "Falla de la transmisión", "en": "Transmission fault", "pt": "Falha na transmissão", "fr": "Défaut de transmission", "de": "Getriebestörung", "it": "Guasto al cambio", "ja": "トランスミッション警告", "zh": "变速箱故障", "ko": "변속기 경고", "ar": "عطل في ناقل الحركة" },
+    "keywords": {
+      "es": ["luz de la transmisión", "testigo de la caja", "se patina la transmisión", "modo de emergencia", "transmisión sobrecalentada", "revisar transmisión", "taller mecánico"],
+      "en": ["transmission warning light", "gearbox fault", "limp mode", "slipping gears", "transmission overheating", "transmission service", "malfunction"]
+    }
+  },
+  "glow-plug": {
+    "label": { "es": "Precalentamiento diésel", "en": "Glow plug", "pt": "Pré-aquecimento diesel", "fr": "Préchauffage diesel", "de": "Vorglühen", "it": "Candelette di preriscaldo", "ja": "予熱表示灯", "zh": "预热指示灯", "ko": "예열 표시등", "ar": "التسخين المسبق للديزل" },
+    "keywords": {
+      "es": ["bujía de precalentamiento", "testigo del espiral", "esperar para arrancar", "arranque en frío", "motor diésel", "camioneta diésel", "bujías incandescentes"],
+      "en": ["diesel preheat", "preheat light", "coil light", "wait to start", "cold start", "diesel engine", "diesel truck"]
+    }
+  },
+  "headlight-daytime": {
+    "label": { "es": "Luces diurnas", "en": "Daytime running lights", "pt": "Luz de rodagem diurna", "fr": "Feux de jour", "de": "Tagfahrlicht", "it": "Luci diurne", "ja": "デイライト", "zh": "日间行车灯", "ko": "주간 주행등", "ar": "أضواء التشغيل النهارية" },
+    "keywords": {
+      "es": ["DRL", "luces LED de día", "encendido automático", "faros", "testigo", "ser visto", "visibilidad"],
+      "en": ["DRL", "day lights", "LED light strip", "automatic lights", "headlights", "tell-tale", "visibility"]
+    }
+  },
+  "side-mirror-heated": {
+    "label": { "es": "Espejos con calefacción", "en": "Heated mirrors", "pt": "Retrovisores aquecidos", "fr": "Rétroviseurs chauffants", "de": "Spiegelheizung", "it": "Specchietti riscaldati", "ja": "ミラーヒーター", "zh": "后视镜加热", "ko": "사이드 미러 열선", "ar": "تدفئة المرايا الجانبية" },
+    "keywords": {
+      "es": ["espejo calefactable", "desempañar espejos", "quitar la escarcha", "espejo empañado", "clima del auto", "invierno", "app del auto"],
+      "en": ["mirror defrost", "defog mirrors", "icy mirrors", "misted mirror", "winter", "car app", "climate control"]
+    }
+  },
+  "power-window": {
+    "label": { "es": "Vidrios eléctricos", "en": "Power windows", "pt": "Vidros elétricos", "fr": "Lève-vitres électriques", "de": "Fensterheber", "it": "Alzacristalli elettrici", "ja": "パワーウインドウ", "zh": "电动车窗", "ko": "파워 윈도우", "ar": "النوافذ الكهربائية" },
+    "keywords": {
+      "es": ["subir la ventana", "bajar el vidrio", "seguro de ventanas", "bloqueo para niños", "cristal de la puerta", "ventanas del auto", "elevador de vidrios"],
+      "en": ["window up", "window down", "window lock", "child lock", "roll down", "door controls", "car window"]
+    }
+  },
+  "air-distribution": {
+    "label": { "es": "Distribución del aire", "en": "Air distribution", "pt": "Distribuição do ar", "fr": "Répartition de l’air", "de": "Luftverteilung", "it": "Distribuzione dell’aria", "ja": "吹き出し口切り替え", "zh": "出风模式", "ko": "풍향 조절", "ar": "توزيع الهواء" },
+    "keywords": {
+      "es": ["salidas de aire", "aire a la cara", "aire a los pies", "modo pies", "clima del auto", "ventilación", "aire acondicionado"],
+      "en": ["airflow direction", "face vents", "foot vents", "bi-level", "climate control", "ventilation", "AC"]
+    }
+  },
+  "hill-descent-control": {
+    "label": { "es": "Control de descenso en pendientes", "en": "Hill descent control", "pt": "Controle de descida", "fr": "Aide à la descente", "de": "Bergabfahrhilfe", "it": "Controllo in discesa", "ja": "ヒルディセントコントロール", "zh": "陡坡缓降", "ko": "경사로 저속 주행 장치", "ar": "التحكم في نزول المنحدرات" },
+    "keywords": {
+      "es": ["HDC", "bajada pronunciada", "cuesta abajo", "todoterreno", "frenado automático", "4x4", "asistencia al conductor"],
+      "en": ["HDC", "steep descent", "downhill", "off-road", "automatic braking", "4x4", "driver assistance"]
+    }
+  },
+  "car-key-plus": {
+    "label": { "es": "Agregar llave del auto", "en": "Add car key", "pt": "Adicionar chave do carro", "fr": "Ajouter une clé de voiture", "de": "Autoschlüssel hinzufügen", "it": "Aggiungi chiave dell’auto", "ja": "車のキーを追加", "zh": "添加车钥匙", "ko": "자동차 키 추가", "ar": "إضافة مفتاح السيارة" },
+    "keywords": {
+      "es": ["llave digital", "compartir llave", "celular como llave", "llave en la cartera digital", "invitar conductor", "acceso al auto", "llave para un familiar"],
+      "en": ["digital key", "share key", "phone as key", "wallet car key", "invite driver", "car access", "key for family"]
+    }
+  },
+  "ev-connector-ccs": {
+    "label": { "es": "Conector CCS", "en": "CCS connector", "pt": "Conector CCS", "fr": "Connecteur CCS", "de": "CCS-Stecker", "it": "Connettore CCS", "ja": "CCSコネクタ", "zh": "CCS充电接口", "ko": "CCS 커넥터", "ar": "موصل CCS" },
+    "keywords": {
+      "es": ["Combo 2", "CCS2", "CCS1", "carga rápida", "carga en CD", "filtrar estaciones", "tipo de enchufe", "electrolinera"],
+      "en": ["Combo 2", "CCS2", "CCS1", "DC fast charging", "rapid charger", "filter stations", "plug type", "electric car"]
+    }
+  },
+  "ev-connector-chademo": {
+    "label": { "es": "Conector CHAdeMO", "en": "CHAdeMO connector", "pt": "Conector CHAdeMO", "fr": "Connecteur CHAdeMO", "de": "CHAdeMO-Stecker", "it": "Connettore CHAdeMO", "ja": "CHAdeMOコネクタ", "zh": "CHAdeMO充电接口", "ko": "CHAdeMO 커넥터", "ar": "موصل CHAdeMO" },
+    "keywords": {
+      "es": ["carga rápida", "carga en CD", "estándar japonés", "carga bidireccional", "filtrar estaciones", "tipo de enchufe", "electrolinera"],
+      "en": ["DC fast charging", "Japanese standard", "bidirectional charging", "V2G", "filter stations", "plug type", "electric car"]
+    }
+  },
+  "ev-connector-nacs": {
+    "label": { "es": "Conector NACS", "en": "NACS connector", "pt": "Conector NACS", "fr": "Connecteur NACS", "de": "NACS-Stecker", "it": "Connettore NACS", "ja": "NACSコネクタ", "zh": "NACS充电接口", "ko": "NACS 커넥터", "ar": "موصل NACS" },
+    "keywords": {
+      "es": ["SAE J3400", "estándar norteamericano", "carga rápida", "carga en CD", "filtrar estaciones", "tipo de enchufe", "adaptador", "electrolinera"],
+      "en": ["SAE J3400", "North American standard", "DC fast charging", "filter stations", "plug type", "adapter", "electric car"]
+    }
+  },
+  "ev-charger-check": {
+    "label": { "es": "Carga terminada", "en": "Charging complete", "pt": "Recarga concluída", "fr": "Recharge terminée", "de": "Laden abgeschlossen", "it": "Ricarica completata", "ja": "充電完了", "zh": "充电完成", "ko": "충전 완료", "ar": "اكتمل الشحن" },
+    "keywords": {
+      "es": ["cargador disponible", "estación libre", "auto cargado", "fin de la carga", "desconectar", "electrolinera", "auto eléctrico"],
+      "en": ["charger available", "free charger", "car charged", "charging done", "unplug", "charging app", "electric car"]
+    }
+  },
+  "gas-station-alert": {
+    "label": { "es": "Combustible bajo", "en": "Low fuel", "pt": "Reserva de combustível", "fr": "Réserve de carburant", "de": "Tankreserve", "it": "Riserva di carburante", "ja": "燃料残量警告", "zh": "油量不足", "ko": "연료 부족", "ar": "مستوى الوقود منخفض" },
+    "keywords": {
+      "es": ["tanque en reserva", "se acaba la gasolina", "poca gasolina", "cargar gasolina", "testigo de gasolina", "autonomía", "tanque vacío"],
+      "en": ["fuel reserve", "running out of gas", "empty tank", "refuel", "fuel warning light", "range left", "fuel gauge"]
+    }
+  },
+  "map-pin-fuel": {
+    "label": { "es": "Gasolinera en el mapa", "en": "Gas station on map", "pt": "Posto no mapa", "fr": "Station-service sur la carte", "de": "Tankstelle auf der Karte", "it": "Distributore sulla mappa", "ja": "地図上のガソリンスタンド", "zh": "地图上的加油站", "ko": "지도 위 주유소", "ar": "محطة وقود على الخريطة" },
+    "keywords": {
+      "es": ["gasolineras cercanas", "cargar en el camino", "precio de la gasolina", "cerca de mí", "pin", "dónde cargar gasolina", "parada en la ruta"],
+      "en": ["gas near me", "fuel stop", "petrol station", "fuel prices", "pin", "nearby", "along the route"]
+    }
+  },
+  "parking-check": {
+    "label": { "es": "Estacionamiento pagado", "en": "Parking paid", "pt": "Estacionamento pago", "fr": "Stationnement payé", "de": "Parkgebühr bezahlt", "it": "Sosta pagata", "ja": "駐車料金支払い済み", "zh": "停车费已支付", "ko": "주차 결제 완료", "ar": "تم دفع رسوم الوقوف" },
+    "keywords": {
+      "es": ["sesión activa", "lugar reservado", "pago confirmado", "boleto pagado", "app de estacionamiento", "comprobante", "cajón apartado"],
+      "en": ["session active", "spot reserved", "payment confirmed", "validated parking", "parking app", "parking receipt", "booked spot"]
+    }
+  },
+  "map-pin-parking": {
+    "label": { "es": "Estacionamiento en el mapa", "en": "Parking on map", "pt": "Estacionamento no mapa", "fr": "Parking sur la carte", "de": "Parkplatz auf der Karte", "it": "Parcheggio sulla mappa", "ja": "地図上の駐車場", "zh": "地图上的停车场", "ko": "지도 위 주차장", "ar": "موقف سيارات على الخريطة" },
+    "keywords": {
+      "es": ["estacionamientos cercanos", "dónde estacionarse", "pensión de autos", "cerca de mí", "pin", "lugar disponible", "estacionamiento público"],
+      "en": ["parking near me", "where to park", "car park", "garage", "pin", "find a spot", "parking lot"]
+    }
+  },
+  "driver-license-clock": {
+    "label": { "es": "Licencia de manejo por vencer", "en": "Driver’s license expiring", "pt": "Carteira de motorista a vencer", "fr": "Permis de conduire bientôt expiré", "de": "Führerschein läuft ab", "it": "Patente in scadenza", "ja": "運転免許の期限間近", "zh": "驾驶证即将到期", "ko": "운전면허 만료 임박", "ar": "رخصة القيادة على وشك الانتهاء" },
+    "keywords": {
+      "es": ["renovar licencia", "vigencia", "fecha de vencimiento", "documentos del conductor", "recordatorio", "chofer de plataforma", "flotilla"],
+      "en": ["renew license", "expiry date", "renewal due", "driver documents", "reminder", "rideshare driver", "fleet compliance"]
+    }
   }
 }

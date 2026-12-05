@@ -1,0 +1,39 @@
+{
+  "group": "places-home-2",
+  "count": 17,
+  "names": [
+    "car-minus",
+    "car-x",
+    "car-heart",
+    "car-gear",
+    "moped-electric",
+    "bicycle-lock",
+    "backhoe-loader",
+    "telehandler",
+    "site-dumper",
+    "concrete-pump-truck",
+    "logging-truck",
+    "monster-truck",
+    "dune-buggy",
+    "motorcycle-sidecar",
+    "pedicab",
+    "penny-farthing",
+    "trailer-teardrop"
+  ],
+  "dropped": [
+    {
+      "name": "motor-grader",
+      "reason": "Every profile tried (cab and engine on the rear wheel, the long frame as a line, an arch or a slim beam to the front wheel, the curved or slanted blade under it) read at 24 px as a pram, a faucet or a pistol; the cab box plus the long arm and the wheel at its end is a shape already taken."
+    },
+    {
+      "name": "asphalt-paver",
+      "reason": "Track, low body, hopper bin ahead, canopy on posts and screed behind read as stacked boxes or a table with a chair at 24 px, the exact risk named at approval; without the canopy nothing says paver."
+    },
+    {
+      "name": "auto-rickshaw",
+      "reason": "In profile, canopy plus tub plus small front wheel read as a car, a van, a stroller or a golf cart (with a fork and an exposed front wheel, as a pram); head-on, the canopy and the single front tire read as a face or a plug."
+    }
+  ],
+  "qaWarnings": 0,
+  "notes": "All in C:/Users/PC/Desktop/flouvia-icons/src/icons/vehiculos.mjs, each in its family's section (car badges after car-search, buggy after car-offroad, monster after pickup-truck, trucks after fire-truck, machines after boom-lift, sidecar after motorcycle-dirt, moped-electric in the moped block, bicycle-lock after bicycle-electric, pedicab after tricycle, penny-farthing after balance-bike, teardrop after trailer-enclosed), with MOTION, variants (slash off on the badge siblings) and a custom 16 px drawing for backhoe-loader. Only one existing line changed (the off([...], { slash: false }) list, extended). qa.mjs vehiculos: 123 checked, 0 warnings; weights-sheet: every icon holds from 0.9 to 2.1; build --check vehiculos: only the 17 i18n entries are missing (for the languages agent). Departures to know: bicycle-lock's seat-tube top sits 0.25 further back than the base bicycle's (as bicycle-kids's 77-degree stay), because the padlock's mask shut the sector between the stays inside the rear wheel at bold; logging-truck has no stakes (crossing stakes made a # grid; the logs read by their end faces), a deviation from the approved description; motorcycle-sidecar draws the tub in front of the motorcycle with a raised back and no wheel of its own, which is what keeps it clean at every weight. For critics: penny-farthing may still evoke a stopwatch at 18 px (a saddle or a hub dot made it worse); pedicab sits near a pram but the bicycle front half carries it. Other agents' files modified in the tree (conduccion, ia, social) were not touched."
+}

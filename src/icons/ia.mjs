@@ -12,7 +12,7 @@
 // datos' field. Badges are the engine's, and any piece that sits on top of another is a custom badge
 // the engine clears with exact clearance: nothing is trimmed by hand.
 import { arc, badge, circ, cursor, dot, drop, f, flipPath, halfChord, head, line, polar, rot, roundpoly, sq, turnPath } from '../../engine/geometry.mjs';
-import { transform } from '../../engine/variants.mjs';
+import { snapper, transform } from '../../engine/variants.mjs';
 import comercio from './comercio.mjs';
 import datos from './datos.mjs';
 import dispositivos from './dispositivos.mjs';
@@ -1707,6 +1707,21 @@ icons['confidence-score'].motion = { effect: 'wiggle', parts: ['needle'], origin
 icons['brain-gear'].motion = { effect: 'spin', parts: ['badge'], origin: [17.25, 17.25] };
 // A value: the needle sweeps the dial, from its left end (180°) at 0 to its right end (360°) at 1
 icons['confidence-score'].value = { turn: { parts: ['needle'], origin: [12, 15], from: 180, to: 360, at: 315 } };
+
+// Round 12, text-to-3d at 16 px: the family's text and arc as the snap leaves them, and the cube on
+// the pixel grid, seven pixels across its output box (columns and rows 8 to 14): its sides and its
+// front edge on pixel columns, its top edges two across for one down. Snapped, the half-size core
+// cube's edges fell between pixels and ran into a gray blob; drawn with a square front (file-3d's
+// cavalier cube), it read as two overlapping squares.
+{
+  const icon = icons['text-to-3d'];
+  const sn = snapper(icon.d);
+  const g = (c, r) => [0.75 + 1.5 * c, 0.75 + 1.5 * r];
+  const flow = icon.d.slice(0, 4).map(sn);
+  const cube = roundpoly([g(11, 8), g(14, 9.5), g(14, 12.5), g(11, 14), g(8, 12.5), g(8, 9.5)], 0.3);
+  const edges = [line(g(8, 9.5), g(11, 11), g(14, 9.5)), line(g(11, 11), g(11, 14))];
+  icon.small = { d: [...flow, cube, ...edges], fill: { solid: [cube], cut: edges, lines: flow } };
+}
 
 // ---------------------------------------------------------------------------------------------
 // Levels (DESIGN.md › Levels and values): from least to most

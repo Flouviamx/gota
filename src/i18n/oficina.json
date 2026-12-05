@@ -803,5 +803,75 @@
       "es": ["sello de fecha", "recibido", "acuse", "sellar documento", "registro de entrada", "oficialía de partes", "correspondencia"],
       "en": ["dater", "received", "receipt", "stamp document", "date received", "mailroom", "logged"]
     }
+  },
+  "task-clock": {
+    "label": { "es": "Recordatorio de tarea", "en": "Task reminder", "pt": "Lembrete de tarefa", "fr": "Rappel de tâche", "de": "Aufgabenerinnerung", "it": "Promemoria attività", "ja": "タスクのリマインダー", "zh": "任务提醒", "ko": "작업 알림", "ar": "تذكير بالمهمة" },
+    "keywords": {
+      "es": ["hora de entrega", "vence hoy", "recordarme", "pendiente con hora", "avisar", "programar tarea", "to-do"],
+      "en": ["due time", "due today", "remind me", "timed to-do", "notify", "schedule task", "to-do"]
+    }
+  },
+  "meeting-room-check": {
+    "label": { "es": "Sala reservada", "en": "Room booked", "pt": "Sala reservada", "fr": "Salle réservée", "de": "Raum gebucht", "it": "Sala prenotata", "ja": "会議室予約済み", "zh": "会议室已预订", "ko": "회의실 예약됨", "ar": "تم حجز القاعة" },
+    "keywords": {
+      "es": ["reserva confirmada", "sala de juntas", "sala apartada", "junta agendada", "sala de reuniones", "check-in", "espacio"],
+      "en": ["booking confirmed", "meeting room", "room reserved", "meeting scheduled", "conference room", "check in", "space booked"]
+    }
+  },
+  "task-recurring": {
+    "label": { "es": "Tarea recurrente", "en": "Recurring task", "pt": "Tarefa recorrente", "fr": "Tâche récurrente", "de": "Wiederkehrende Aufgabe", "it": "Attività ricorrente", "ja": "繰り返しタスク", "zh": "重复任务", "ko": "반복 작업", "ar": "مهمة متكررة" },
+    "keywords": {
+      "es": ["se repite", "cada semana", "diaria", "rutina", "pendiente periódico", "hábito", "repetir tarea"],
+      "en": ["repeats", "every week", "daily", "routine", "periodic to-do", "habit", "repeat task"]
+    }
+  },
+  "printer-plus": {
+    "label": { "es": "Agregar impresora", "en": "Add printer", "pt": "Adicionar impressora", "fr": "Ajouter une imprimante", "de": "Drucker hinzufügen", "it": "Aggiungi stampante", "ja": "プリンターを追加", "zh": "添加打印机", "ko": "프린터 추가", "ar": "إضافة طابعة" },
+    "keywords": {
+      "es": ["instalar impresora", "nueva impresora", "conectar impresora", "dispositivos", "controlador", "impresora en red", "configurar"],
+      "en": ["install printer", "new printer", "connect printer", "devices", "driver", "network printer", "set up"]
+    }
+  },
+  "decimal-increase": {
+    "label": { "es": "Aumentar decimales", "en": "Increase decimals", "pt": "Aumentar casas decimais", "fr": "Ajouter une décimale", "de": "Dezimalstelle hinzufügen", "it": "Aumenta decimali", "ja": "小数点以下の桁数を増やす", "zh": "增加小数位数", "ko": "자릿수 늘림", "ar": "زيادة المنازل العشرية" },
+    "keywords": {
+      "es": ["más decimales", "precisión", "formato de número", "hoja de cálculo", "excel", "cifras", "mostrar centavos"],
+      "en": ["more decimal places", "precision", "number format", "spreadsheet", "excel", "digits", "show cents"]
+    }
+  },
+  "decimal-decrease": {
+    "label": { "es": "Disminuir decimales", "en": "Decrease decimals", "pt": "Diminuir casas decimais", "fr": "Réduire les décimales", "de": "Dezimalstelle löschen", "it": "Riduci decimali", "ja": "小数点以下の桁数を減らす", "zh": "减少小数位数", "ko": "자릿수 줄임", "ar": "إنقاص المنازل العشرية" },
+    "keywords": {
+      "es": ["menos decimales", "redondear", "formato de número", "hoja de cálculo", "excel", "simplificar cifras", "enteros"],
+      "en": ["fewer decimal places", "round", "number format", "spreadsheet", "excel", "simplify numbers", "whole numbers"]
+    }
+  },
+  "data-validation": {
+    "label": { "es": "Validación de datos", "en": "Data validation", "pt": "Validação de dados", "fr": "Validation des données", "de": "Datenüberprüfung", "it": "Convalida dati", "ja": "データの入力規則", "zh": "数据验证", "ko": "데이터 유효성 검사", "ar": "التحقق من صحة البيانات" },
+    "keywords": {
+      "es": ["lista desplegable", "restringir valores", "regla de celda", "rango permitido", "entrada válida", "hoja de cálculo", "excel"],
+      "en": ["dropdown list", "restrict values", "cell rule", "allowed range", "valid input", "spreadsheet", "excel"]
+    }
+  },
+  "conditional-format": {
+    "label": { "es": "Formato condicional", "en": "Conditional formatting", "pt": "Formatação condicional", "fr": "Mise en forme conditionnelle", "de": "Bedingte Formatierung", "it": "Formattazione condizionale", "ja": "条件付き書式", "zh": "条件格式", "ko": "조건부 서식", "ar": "التنسيق الشرطي" },
+    "keywords": {
+      "es": ["resaltar celdas", "reglas de color", "escala de colores", "barras de datos", "semáforo", "hoja de cálculo", "excel"],
+      "en": ["highlight cells", "color rules", "color scale", "data bars", "traffic light", "spreadsheet", "excel"]
+    }
+  },
+  "ballpoint-pen": {
+    "label": { "es": "Bolígrafo", "en": "Ballpoint pen", "pt": "Caneta esferográfica", "fr": "Stylo à bille", "de": "Kugelschreiber", "it": "Penna a sfera", "ja": "ボールペン", "zh": "圆珠笔", "ko": "볼펜", "ar": "قلم حبر جاف" },
+    "keywords": {
+      "es": ["pluma", "pluma de bolita", "escribir", "anotar", "papelería", "firmar", "útiles de oficina"],
+      "en": ["pen", "click pen", "write", "take notes", "stationery", "sign", "office supplies"]
+    }
+  },
+  "index-card": {
+    "label": { "es": "Tarjeta de notas", "en": "Index card", "pt": "Ficha pautada", "fr": "Fiche bristol", "de": "Karteikarte", "it": "Cartoncino per appunti", "ja": "情報カード", "zh": "索引卡", "ko": "인덱스 카드", "ar": "بطاقة ملاحظات" },
+    "keywords": {
+      "es": ["ficha de trabajo", "ficha bibliográfica", "tarjeta blanca", "tarjetas de estudio", "repasar", "apuntes", "fichero"],
+      "en": ["note card", "flashcard", "study cards", "revise", "notes", "card file", "ruled card"]
+    }
   }
 }

@@ -957,5 +957,26 @@
       "es": ["certeza", "probabilidad", "puntaje", "seguridad de la respuesta", "porcentaje", "umbral", "fiabilidad"],
       "en": ["certainty", "probability", "how sure", "percentage", "threshold", "reliability", "likelihood"]
     }
+  },
+  "agent-minus": {
+    "label": { "es": "Quitar agente", "en": "Remove agent", "pt": "Remover agente", "fr": "Retirer l’agent", "de": "Agent entfernen", "it": "Rimuovi agente", "ja": "エージェントを削除", "zh": "移除智能体", "ko": "에이전트 제거", "ar": "إزالة الوكيل" },
+    "keywords": {
+      "es": ["eliminar agente", "desactivar bot", "borrar agente", "dar de baja", "quitar bot", "deshabilitar", "retirar agente"],
+      "en": ["delete agent", "deactivate bot", "remove bot", "disable", "uninstall agent", "retire", "turn off agent"]
+    }
+  },
+  "brain-gear": {
+    "label": { "es": "Configuración de IA", "en": "AI settings", "pt": "Configurações de IA", "fr": "Paramètres d’IA", "de": "KI-Einstellungen", "it": "Impostazioni IA", "ja": "AI設定", "zh": "AI 设置", "ko": "AI 설정", "ar": "إعدادات الذكاء الاصطناعي" },
+    "keywords": {
+      "es": ["funciones de ia", "preferencias", "activar ia", "modelo", "privacidad de datos", "personalizar asistente", "inteligencia artificial"],
+      "en": ["ai features", "preferences", "turn on ai", "model", "data privacy", "customize assistant", "artificial intelligence"]
+    }
+  },
+  "text-to-3d": {
+    "label": { "es": "Generar modelo 3D", "en": "Generate 3D model", "pt": "Gerar modelo 3D", "fr": "Générer un modèle 3D", "de": "3D-Modell generieren", "it": "Genera modello 3D", "ja": "3Dモデルを生成", "zh": "生成 3D 模型", "ko": "3D 모델 생성", "ar": "إنشاء نموذج ثلاثي الأبعاد" },
+    "keywords": {
+      "es": ["texto a 3d", "objeto con ia", "desde un prompt", "asset 3d", "malla", "modelado con ia", "render"],
+      "en": ["text to 3d", "ai 3d model", "from a prompt", "3d asset", "mesh", "ai modeling", "render"]
+    }
   }
 }
